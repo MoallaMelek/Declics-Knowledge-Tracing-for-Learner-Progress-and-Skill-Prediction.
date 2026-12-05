@@ -1,0 +1,122 @@
+/* Couche d'explication du Laboratoire : statuts, glossaire, encadrés de lecture et graphiques SVG.
+   Couleurs des séries validées (dataviz validate_palette, mode clair) : réseau / modèle étudié #2E6FA6,
+   contrôle / référence #B08414. Les statuts portent toujours un libellé, jamais la couleur seule. */
+:root {
+  --series-a: #2E6FA6;
+  --series-b: #B08414;
+  --st-good-wash: #E1F0E8;
+  --st-moderate-wash: #E3ECF5;
+  --st-weak-wash: #ECEFF3;
+  --st-uncertain-wash: #ECE8F6;
+  --st-bad-wash: #F8EADD;
+}
+
+/* ---------- Niveaux de lecture ---------- */
+.level { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); font-weight: 700; color: var(--ink-3); letter-spacing: .02em; }
+.level b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink-3); font-size: .75rem; }
+
+/* ---------- Statuts ---------- */
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--s2); border-radius: var(--radius); font-size: var(--t-sm); font-weight: 700; white-space: nowrap; line-height: 1.5; }
+.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.status-good { background: var(--st-good-wash); color: var(--revealed-text); }
+.status-good::before { background: var(--revealed); }
+.status-moderate { background: var(--st-moderate-wash); color: var(--cover-deep); }
+.status-moderate::before { background: var(--cover-deep); }
+.status-weak { background: var(--st-weak-wash); color: var(--ink-2); }
+.status-weak::before { background: var(--st-flat); }
+.status-uncertain { background: var(--st-uncertain-wash); color: #4F3E8C; }
+.status-uncertain::before { background: transparent; box-shadow: inset 0 0 0 2px var(--st-variable); }
+.status-bad { background: var(--st-bad-wash); color: #8A430B; }
+.status-bad::before { background: var(--st-declining); }
+
+.dir { font-size: var(--t-xs); font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+a.term { color: inherit; text-decoration: underline dotted var(--ink-3); text-underline-offset: .25em; }
+a.term:hover { text-decoration-style: solid; }
+
+/* ---------- Encadrés de lecture ---------- */
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); margin-top: var(--s4); }
+.note { padding: var(--s4); border-radius: var(--radius); background: var(--paper); }
+.note h4 { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin-bottom: var(--s2); }
+.note p { font-size: var(--t-sm); color: var(--ink); }
+.note-key { background: var(--sheet); box-shadow: inset 3px 0 0 var(--ink); }
+.note-key h4 { color: var(--ink); }
+.note-caveat { box-shadow: inset 3px 0 0 var(--st-declining); }
+.note-caveat h4 { color: #8A430B; }
+.note-decision { box-shadow: inset 3px 0 0 var(--revealed); }
+.note-decision h4 { color: var(--revealed-text); }
+.note-why { box-shadow: inset 3px 0 0 var(--cover-deep); }
+.note-why h4 { color: var(--cover-deep); }
+
+/* ---------- Glossaire ---------- */
+.glossary { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--s3); }
+.gloss { padding: var(--s4); background: var(--sheet); border-radius: var(--radius); scroll-margin-top: calc(var(--bar-h) + 16px); }
+.gloss:target { box-shadow: 0 0 0 2px var(--cover-deep); }
+.gloss dt { display: grid; gap: 2px; }
+.gloss-name { font-weight: 700; }
+.gloss dd { margin: var(--s2) 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+.gloss dd p + p { margin-top: var(--s2); }
+.gloss-read { color: var(--ink); }
+.gloss-more summary { min-height: 32px; font-size: var(--t-sm); }
+
+/* ---------- Légende des séries ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: var(--t-sm); color: var(--ink-2); margin: var(--s2) 0; }
+.legend span { display: inline-flex; align-items: center; gap: var(--s2); }
+.legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.legend .key-a { background: var(--series-a); }
+.legend .key-b { background: var(--series-b); }
+.legend .key-ci { width: 22px; height: 0; border-radius: 0; border-top: 2px solid var(--ink-2); }
+.legend .key-zero { width: 0; height: 14px; border-radius: 0; border-left: 2px solid var(--ink); }
+
+/* ---------- SVG ---------- */
+.viz { width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.viz .tick, .viz .axis-note { font-size: 12px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.viz .axis-note { font-weight: 700; fill: var(--ink-2); }
+.viz .row-label { font-size: 13px; fill: var(--ink-2); }
+.viz .row-label.is-em { fill: var(--ink); font-weight: 700; }
+.viz .grid { stroke: var(--line); stroke-width: 1; }
+.viz .zero { stroke: var(--ink); stroke-width: 1.5; }
+.viz .sep { stroke: var(--line); stroke-dasharray: 2 3; }
+.viz .hit { fill: transparent; }
+.viz .mark { cursor: default; outline: none; }
+.viz .mark:focus-visible .hit { stroke: var(--focus); stroke-width: 2; }
+.viz .mark:hover .hit, .viz .mark:focus .hit { fill: rgba(31, 74, 114, .05); }
+.forest .ci { stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.forest .pt { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 2; }
+.forest .st-good .pt { fill: var(--revealed); stroke: var(--revealed); }
+.forest .st-good .ci { stroke: var(--revealed); }
+.forest .st-weak .pt { fill: var(--st-flat); stroke: var(--st-flat); }
+.forest .st-moderate .pt { fill: var(--series-a); stroke: var(--series-a); }
+.forest .st-bad .pt { fill: var(--st-declining); stroke: var(--st-declining); }
+.forest .st-bad .ci { stroke: var(--st-declining); }
+.forest .st-uncertain .pt { fill: var(--sheet); stroke: var(--st-variable); stroke-width: 2.5; }
+.forest .st-uncertain .ci { stroke: var(--st-variable); }
+.forest .is-em .ci { stroke-width: 3; }
+.dumbbell .link { stroke-width: 3; stroke-linecap: round; }
+.dumbbell .link-a { stroke: rgba(46, 111, 166, .35); }
+.dumbbell .link-b { stroke: rgba(176, 132, 20, .35); }
+.dumbbell .pt-a { fill: var(--series-a); stroke: var(--sheet); stroke-width: 2; }
+.dumbbell .pt-b { fill: var(--series-b); stroke: var(--sheet); stroke-width: 2; }
+.dumbbell .is-em .pt-a, .dumbbell .is-em .pt-b { r: 7px; }
+.hbars .bar { fill: var(--st-flat); }
+.hbars .is-subject .bar { fill: var(--series-a); }
+.hbars .is-bad .bar { fill: var(--st-declining); }
+.hbars .value { font-size: 12.5px; fill: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.viz-tip { position: absolute; z-index: 60; max-width: 300px; padding: var(--s2) var(--s3); background: var(--ink); color: var(--sheet); border-radius: var(--radius); font-size: var(--t-sm); line-height: 1.4; pointer-events: none; box-shadow: var(--lift); }
+
+.figure { margin: 0; }
+.figure figcaption { font-size: var(--t-sm); color: var(--ink-2); margin-top: var(--s2); max-width: 80ch; }
+.figure-q { font-weight: 700; color: var(--ink); font-size: var(--t-md); margin-bottom: var(--s2); }
+
+/* ---------- Divulgation de niveau 3 ---------- */
+details.deep { margin-top: var(--s4); border-top: 1px solid var(--line); padding-top: var(--s2); }
+details.deep > summary { font-size: var(--t-sm); }
+details.deep[open] > summary { margin-bottom: var(--s3); }
+
+/* Lignes de tableau : best-in-column, cellules de statut. */
+td.best, th.best { font-weight: 800; color: var(--ink); }
+td .status { font-size: var(--t-xs); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.viz-box { width: 100%; min-width: 0; }
+.viz-box .viz { width: 100%; height: auto; }

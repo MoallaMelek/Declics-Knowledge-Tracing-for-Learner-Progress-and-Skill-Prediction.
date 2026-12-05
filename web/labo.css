@@ -26,24 +26,43 @@
 .route li:nth-child(6)::before { background: var(--revealed); }
 .route p { margin-top: var(--s2); color: var(--ink-2); font-size: var(--t-sm); }
 
-.bench { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-.bench-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) minmax(160px, 1fr); gap: var(--s5); align-items: center; padding: var(--s4) var(--s5); background: var(--sheet); border-radius: var(--radius); }
-.bench-name h3 { font-size: var(--t-md); }
-.bench-read { font-size: var(--t-sm); color: var(--ink-2); }
-.bench-bars { display: grid; gap: var(--s2); }
-.bar { display: grid; grid-template-columns: 72px minmax(0, 1fr) 140px; gap: var(--s3); align-items: center; font-size: var(--t-sm); }
-.bar-label { color: var(--ink-2); font-weight: 700; }
-.bar-track { height: 10px; background: var(--paper-2); border-radius: 5px; overflow: hidden; }
-.bar-fill { display: block; height: 100%; border-radius: 5px; }
-.is-neural .bar-fill { background: var(--ink); }
-.is-control .bar-fill { background: var(--cover-2); }
-.bar-value { font-variant-numeric: tabular-nums; text-align: right; }
+.bench { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.bench-row { display: grid; grid-template-columns: minmax(190px, .9fr) minmax(0, 1.7fr) minmax(200px, 1fr); gap: var(--s5); align-items: start; padding: var(--s5); background: var(--sheet); border-radius: var(--radius); }
+.bench-name { display: grid; gap: var(--s2); justify-items: start; }
+.bench-name h3 { font-size: var(--t-lg); }
+.bench-read { display: grid; gap: var(--s2); font-size: var(--t-sm); color: var(--ink-2); }
+.bench-delta { color: var(--ink); }
+.bench-delta strong { font: 700 var(--t-xl)/1 var(--sans); font-variant-numeric: tabular-nums; margin-right: var(--s1); }
+.bench-bars { min-width: 0; }
 .bench + .fine { margin-top: var(--s4); max-width: 90ch; }
+.bench ~ details.deep h3 { margin: var(--s6) 0 var(--s2); font-size: var(--t-md); }
+.bench ~ details.deep .figure { margin-top: var(--s4); padding: var(--s5); background: var(--sheet); border-radius: var(--radius); }
+
+/* Niveau 1 : cartes de verdict. */
+.brief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--s3); }
+.brief-card { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); background: var(--sheet); border-radius: var(--radius); }
+.brief-card header { display: grid; gap: var(--s2); justify-items: start; }
+.brief-card h3 { font-size: var(--t-md); }
+.brief-big { font: 500 var(--t-lg)/1.35 var(--sans); color: var(--ink); }
+.brief-nums { font-size: var(--t-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.brief-take { font-size: var(--t-sm); color: var(--ink-2); border-top: 1px solid var(--line); padding-top: var(--s3); }
+.brief-temporal { background: var(--paper-2); }
+.rules { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s2); font-size: var(--t-sm); }
+.rules .status { margin-right: var(--s2); }
+details.deep .fine { margin-top: var(--s3); }
 
 .model-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s3); }
 .model { display: grid; gap: var(--s2); align-content: start; padding: var(--s5); background: var(--sheet); border-radius: var(--radius); }
 .model h3 { font-size: var(--t-md); }
 .model-metric strong { font-variant-numeric: tabular-nums; }
+.model-read { margin: 0; display: grid; gap: var(--s3); padding: var(--s3) 0; border-block: 1px solid var(--line); }
+.model-read dt { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: baseline; font-size: var(--t-sm); }
+.model-read dt strong { font-variant-numeric: tabular-nums; }
+.model-read dd { margin: 2px 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+.reliability { max-width: 340px; margin-top: var(--s3); }
+.reliability .diag { stroke: var(--ink-3); stroke-dasharray: 4 4; }
+.reliability .rel-line { fill: none; stroke: var(--series-a); stroke-width: 2; }
+.reliability .rel-pt { fill: var(--series-a); stroke: var(--sheet); stroke-width: 1.5; }
 .model details ul { margin: var(--s2) 0 0; padding-left: var(--s5); font-size: var(--t-sm); color: var(--ink-2); }
 
 .limits-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s5); }
@@ -64,11 +83,10 @@
 @media (max-width: 900px) {
   .lab-head, .limits-grid { grid-template-columns: 1fr; }
   .route { grid-template-columns: 1fr 1fr; }
-  .bench-row { grid-template-columns: 1fr; gap: var(--s3); }
+  .bench-row { grid-template-columns: 1fr; gap: var(--s4); }
 }
 @media (max-width: 560px) {
   .route { grid-template-columns: 1fr; }
-  .bar { grid-template-columns: 64px minmax(0, 1fr); }
-  .bar-value { grid-column: 2; text-align: left; }
   .archive-list li { flex-direction: column; }
 }
+.reliability-box { max-width: 340px; }

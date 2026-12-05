@@ -8,7 +8,8 @@
 <title>DÉCLIC · Laboratoire</title>
 <meta name="description" content="Inspecter le modèle O08 : état réel du système, calcul d'une prévision, bancs d'essai Phase 7, modèles évalués, limites et anciennes interfaces.">
 <link rel="stylesheet" href="/web/declic.css?v=9.0">
-<link rel="stylesheet" href="/web/labo.css?v=9.0">
+<link rel="stylesheet" href="/web/labo.css?v=9.1">
+<link rel="stylesheet" href="/web/lab/explain.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -29,30 +30,74 @@
   <section class="wrap page-head lab-head">
     <div>
       <h1>Inspecter le modèle et ses preuves</h1>
-      <p class="lede">Pour un professeur ou un jury : l’état réel du système, le rejeu des réseaux O08 entraînés sur de vrais parcours, ce que montrent les bancs d’essai et ce qui reste à prouver. Rien ici n’est nécessaire pour apprendre avec DÉCLIC.</p>
+      <p class="lede">Pour un professeur ou un jury : ce que les réseaux O08 prévoient réellement, de combien ils battent (ou non) des méthodes simples, ce que signifie chaque chiffre et ce qui reste à prouver. Les conclusions d’abord, le détail technique ensuite. Rien ici n’est nécessaire pour apprendre avec DÉCLIC.</p>
       <div class="actions"><a class="btn btn-primary" href="/web/living.html">Ouvrir le rejeu O08</a><a class="btn btn-secondary" href="/web/living.html?source=singpad&amp;learner=01&amp;cutoff=5&amp;stage=gru&amp;research=1#observatory">Le calcul d’une prévision</a></div>
     </div>
     <nav class="toc" aria-label="Sur cette page">
-      <a href="#system-title">État du système</a>
+      <a href="#brief-title">En bref : ce qu’il faut retenir</a>
+      <a href="#read-title">Lire les chiffres</a>
+      <a href="#bench-title">Réseau contre contrôle</a>
+      <a href="#models-title">Modèles servis</a>
       <a href="#pipeline-title">Le trajet d’une prévision</a>
-      <a href="#bench-title">Bancs d’essai Phase 7</a>
-      <a href="#models-title">Modèles évalués</a>
+      <a href="#system-title">État du système</a>
       <a href="#limits-title">Limites</a>
       <a href="#tools-title">Outils de recherche</a>
       <a href="#archives">Anciennes interfaces</a>
     </nav>
   </section>
 
-  <section class="wrap block" aria-labelledby="system-title">
+
+
+  <section class="wrap block" aria-labelledby="brief-title">
     <div class="block-head">
-      <h2 id="system-title">État du système</h2>
-      <p class="sub">Lu en direct sur <code>/api/readiness</code> : ce qui est réellement chargé sur ce serveur, à l’instant.</p>
+      <p class="level"><b>1</b> Résumé et décision</p>
+      <h2 id="brief-title">En bref : ce qu’il faut retenir</h2>
+      <p class="sub">Les réseaux O08 contre la meilleure méthode simple, sur chaque base, puis l’effet du temps entre les séances. Chaque verdict est recalculé ici à partir des valeurs publiées ; les règles sont décrites sous les cartes.</p>
     </div>
-    <div id="system" class="sheet pad" aria-live="polite"><p class="loading">Lecture de l’état du serveur…</p></div>
+    <div id="brief" class="brief" aria-live="polite"><p class="loading">Chargement des résultats publiés…</p></div>
+    <details class="deep">
+      <summary>Comment les verdicts sont attribués</summary>
+      <ul class="rules">
+        <li><span class="status status-good">Avantage net</span> le réseau gagne sur les trois découpages et son erreur moyenne est au moins 3 % plus basse.</li>
+        <li><span class="status status-moderate">Avantage modeste</span> le réseau gagne sur les trois découpages, avec un écart moyen inférieur à 3 %.</li>
+        <li><span class="status status-uncertain">Égalité pratique / incertain</span> les découpages se partagent ou l’écart moyen est inférieur à 1 %.</li>
+        <li><span class="status status-bad">Le contrôle fait mieux</span> la méthode simple a l’erreur moyenne la plus basse avec un écart d’au moins 1 %.</li>
+        <li>Pour les écarts appariés du laboratoire temporel, seul l’intervalle à 95 % décide : entièrement sous zéro = gain robuste, contenant zéro = indiscernable de zéro.</li>
+      </ul>
+      <p class="fine">Les bancs Phase 7 ne publient pas d’intervalle de confiance par base. « Cohérent sur trois découpages » n’est donc pas un test statistique, d’autant que les découpages se recouvrent.</p>
+    </details>
+  </section>
+
+  <section class="wrap block" aria-labelledby="read-title">
+    <div class="block-head">
+      <p class="level"><b>1</b> Clés de lecture</p>
+      <h2 id="read-title">Lire les chiffres</h2>
+      <p class="sub">Les mesures utilisées dans tout le laboratoire. Chaque nom de métrique dans la page renvoie ici.</p>
+    </div>
+    <div id="glossary"></div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="bench-title">
+    <div class="block-head">
+      <p class="level"><b>2</b> Comparaison détaillée</p>
+      <h2 id="bench-title">Réseau contre contrôle · bancs d’essai Phase 7</h2>
+      <p class="sub">La question : un réseau de neurones prévoit-il mieux que la meilleure méthode simple (moyenne historique, fréquence, régression ridge, arbres boostés) ? Trois découpages par apprenant (graines 42, 17, 83). Pour chacun, le réseau et le contrôle sont choisis sur la validation, avant toute lecture du test. Les deux mesures sont des erreurs : <strong>plus bas = mieux</strong>.</p>
+    </div>
+    <div id="bench" aria-live="polite"><p class="loading">Chargement des résultats publiés…</p></div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="models-title">
+    <div class="block-head">
+      <p class="level"><b>2</b> Ce qui tourne réellement</p>
+      <h2 id="models-title">Modèles évalués et servis</h2>
+      <p class="sub">Les modèles présents dans le registre de ce serveur, avec la cible exacte qu’ils prévoient et la traduction de leur score de test en langage courant. Ils servent le Rejeu O08 du Laboratoire ; les séances d’apprentissage utilisent un autre moteur.</p>
+    </div>
+    <div id="models" aria-live="polite"><p class="loading">Chargement du registre…</p></div>
   </section>
 
   <section class="wrap block" aria-labelledby="pipeline-title">
     <div class="block-head">
+      <p class="level"><b>2</b> Comment une prévision est calculée</p>
       <h2 id="pipeline-title">Le trajet d’une prévision</h2>
       <p class="sub">Dans le Parcours, la vue chercheur montre chacune de ces étapes pour la séance choisie, à partir des tenseurs réellement construits et des activations enregistrées sur une copie isolée du modèle servi.</p>
     </div>
@@ -70,24 +115,18 @@
     </div>
   </section>
 
-  <section class="wrap block" aria-labelledby="bench-title">
+  <section class="wrap block" aria-labelledby="system-title">
     <div class="block-head">
-      <h2 id="bench-title">Bancs d’essai Phase 7</h2>
-      <p class="sub">Trois découpages par apprenant (graines 42, 17, 83). Pour chacun, le réseau et le contrôle sont choisis sur la validation, avant toute lecture du test. Plus bas = meilleur.</p>
+      <p class="level"><b>3</b> Détail technique</p>
+      <h2 id="system-title">État du système</h2>
+      <p class="sub">Lu en direct sur <code>/api/readiness</code> : ce qui est réellement chargé sur ce serveur, à l’instant.</p>
     </div>
-    <div id="bench" aria-live="polite"><p class="loading">Chargement des résultats publiés…</p></div>
-  </section>
-
-  <section class="wrap block" aria-labelledby="models-title">
-    <div class="block-head">
-      <h2 id="models-title">Modèles évalués et servis</h2>
-      <p class="sub">Les modèles présents dans le registre de ce serveur, avec la cible exacte qu’ils prévoient.</p>
-    </div>
-    <div id="models" aria-live="polite"><p class="loading">Chargement du registre…</p></div>
+    <div id="system" class="sheet pad" aria-live="polite"><p class="loading">Lecture de l’état du serveur…</p></div>
   </section>
 
   <section class="wrap block" aria-labelledby="limits-title">
     <div class="block-head">
+      <p class="level"><b>!</b> Limites</p>
       <h2 id="limits-title">Ce qui reste à prouver</h2>
       <p class="sub">Publié par le serveur avec les résultats ; rien n’est masqué pour la démonstration.</p>
     </div>
@@ -129,6 +168,7 @@
     <nav aria-label="Pied de page"><a href="/">Accueil</a><a href="/web/living.html">Rejeu O08</a><a href="/web/carnet.html">Carnet piano</a></nav>
   </div>
 </footer>
-<script src="/web/labo.js?v=9.0" defer></script>
+<script src="/web/lab/explain.js?v=1" defer></script>
+<script src="/web/labo.js?v=9.1" defer></script>
 </body>
 </html>
