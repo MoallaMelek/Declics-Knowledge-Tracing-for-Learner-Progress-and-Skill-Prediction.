@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#EEF1F4">
-  <meta name="description" content="Benchmarks O08. Comparer les prévisions du GRU avec et sans variables temporelles sur SingPAD.">
+  <meta name="description" content="Benchmarks O08. Qu’apporte le temps entre les séances ? Le GRU avec et sans variables temporelles sur SingPAD, expliqué.">
   <title>DÉCLIC · Temporal Intelligence Lab</title>
   <link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/web/declic.css?v=9.0">
-  <link rel="stylesheet" href="/web/labo.css?v=9.0">
-  <link rel="stylesheet" href="/web/temporal/lab.css">
-  <script src="/web/temporal/lab.js" defer></script>
+  <link rel="stylesheet" href="/web/labo.css?v=9.1">
+  <link rel="stylesheet" href="/web/lab/explain.css?v=1">
+  <link rel="stylesheet" href="/web/temporal/lab.css?v=2">
+  <script src="/web/lab/explain.js?v=1" defer></script>
+  <script src="/web/temporal/lab.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -28,59 +30,148 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="wrap page-head temporal-head">
-  <nav class="temporal-jump" aria-label="Sections du laboratoire temporel"><a href="#data">Données</a><a href="#explorer">Reprise</a><a href="#compare">Comparaison</a><a href="#ablation">Ablations</a><a href="#arch">Architecture</a><a href="#conclusion">Conclusions</a></nav>
+  <p class="temporal-section-label"><a href="/web/labo.html">Laboratoire</a> · Axe O08 · Temporal Intelligence Lab</p>
   <div class="hero">
-    <div><p class="temporal-section-label">Laboratoire · Axe O08</p><h1>Temporal Intelligence Lab</h1><p>Quelle information sur la reprise aide à prédire la réussite d’une note après une pause de pratique&nbsp;?</p></div>
-    <div class="result"><strong id="headline"></strong><p id="overview"></p></div>
+    <div>
+      <h1>Qu’apporte le temps entre les séances&nbsp;?</h1>
+      <p class="lede">Le <strong>Time-Aware EnhancedGRU</strong> reçoit, en plus de l’historique des réussites, la durée des pauses. Prévoit-il mieux la réussite des notes chantées, en particulier après une interruption&nbsp;? Réponse sur 1&nbsp;042 élèves réels de SingPAD.</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <p class="result-label">Verdict actuel</p>
+      <div id="headline"></div>
+      <p id="overview"></p>
+    </div>
   </div>
   <div class="numbers" id="numbers"></div><p id="temporal-load" role="status" hidden></p>
+  <nav class="temporal-jump" aria-label="Sections du laboratoire temporel"><a href="#verdict">Réponse courte</a><a href="#arch">Comment le modèle voit le temps</a><a href="#scale">Taille de l’effet</a><a href="#gaps">Selon la pause</a><a href="#data">Données</a><a href="#explorer">Reprise simulée</a><a href="#compare">Toutes les métriques</a><a href="#conclusion">Conclusions</a><a href="#lexicon">Lexique</a></nav>
 </section>
+
 <div class="wrap temporal-body">
-  <section class="panel" id="data">
-    <div class="head"><h2>Explorer les données temporelles</h2><div class="controls"><label class="controls">Jeu de données <select id="dataset"><option value="singpad">SingPAD</option><option value="yousician">Yousician</option><option value="amme">AMME</option></select></label><label class="controls" id="metricControl">Graphique <select id="dataMetric"><option value="score">Réussite brute</option><option value="volume">Part des groupes</option></select></label></div></div>
-    <p class="sub" id="dataInfo"></p>
-    <canvas class="chart" id="dataChart" aria-hidden="true"></canvas>
-    <div class="table-wrap"><table id="dataTable"><caption class="sub">Performance observée selon la pause écoulée</caption><thead><tr><th scope="col">Pause</th><th scope="col">Élèves</th><th scope="col">Groupes</th><th scope="col">Poids</th><th scope="col">Score moyen</th></tr></thead><tbody></tbody></table></div>
-    <p class="sub" id="dataDetails"></p>
+  <section class="panel" id="verdict" aria-labelledby="verdict-title">
+    <p class="level"><b>1</b> Réponse courte</p>
+    <h2 id="verdict-title">Le temps améliore-t-il la prévision&nbsp;?</h2>
+    <div class="qa" id="qa"></div>
+    <figure class="figure">
+      <p class="figure-q">Écart de log-loss du modèle temporel par rapport à l’EnhancedGRU original, sur les mêmes notes de test</p>
+      <div class="legend" aria-hidden="true"><span><i class="key-zero"></i>Zéro : aucune différence</span><span><i class="key-ci"></i>Intervalle de confiance à 95 %</span></div>
+      <div id="verdictChart"></div>
+      <figcaption>À gauche de zéro, le modèle temporel fait mieux. Chaque trait est l’intervalle obtenu en rééchantillonnant les 157 élèves du test 1&nbsp;500 fois. Un trait qui traverse zéro signifie que l’écart ne se distingue pas du hasard du tirage des élèves.</figcaption>
+    </figure>
   </section>
-  <section class="panel" id="explorer">
-    <div class="head"><h2>Explorer une reprise hypothétique</h2><label class="controls">Profil synthétique <select id="profile"></select></label></div>
-    <p class="sub">Les deux modèles entraînés prévoient la réussite à partir d’un historique synthétique. Seule la durée avant la reprise varie. Les métriques SingPAD plus bas proviennent du véritable jeu de test.</p>
-    <div class="slider-line"><label for="pause">Durée de la pause</label><input id="pause" type="range" min="0" value="0"><output id="pauseValue" for="pause"></output><button id="observed" type="button">Rétablir le scénario initial</button></div>
-    <div class="grid"><div class="tile">EnhancedGRU original<div class="readout secondary" id="originalP"></div></div><div class="tile">Time-Aware EnhancedGRU<div class="readout" id="temporalP"></div></div></div>
-    <p class="notice" id="scenarioStatus" aria-live="polite"></p>
-    <canvas class="chart" id="scenarioChart" aria-hidden="true"></canvas>
-    <p class="sub">Les durées sont espacées uniformément à l’écran. Les probabilités illustrent la sensibilité des modèles sur des entrées synthétiques. Un effet réel sur un élève demanderait une autre étude.</p>
-  </section>
-  <section class="panel" id="compare">
-    <div class="head"><h2>Comparer les modèles</h2><label class="controls">Graine <select id="seed"></select></label></div>
-    <p class="sub" id="split"></p>
-    <div class="table-wrap"><table id="modelTable"><thead><tr><th scope="col">Modèle</th><th scope="col">Log-loss val.</th><th scope="col">Log-loss test ↓</th><th scope="col">Brier ↓</th><th scope="col">AUC ↑</th><th scope="col">ECE ↓</th></tr></thead><tbody></tbody></table></div>
-    <h3>Performance selon la durée de pause</h3>
-    <div class="table-wrap"><table id="gapTable"><thead><tr><th scope="col">Pause</th><th scope="col">Élèves</th><th scope="col">Groupes</th><th scope="col">Notes</th><th scope="col">Original</th><th scope="col">Temporel</th><th scope="col">Δ et IC 95 %</th></tr></thead><tbody></tbody></table></div>
-  </section>
-  <section class="panel" id="ablation">
-    <h2>Ablations et ajouts contrôlés</h2><p class="sub">Chaque ligne compare le test à l’EnhancedGRU d’origine. Un Δ négatif indique une log-loss plus faible. Les intervalles rééchantillonnent les élèves.</p>
-    <div class="table-wrap"><table id="ablationTable"><thead><tr><th scope="col">Modification</th><th scope="col">Δ log-loss</th><th scope="col">IC 95 %</th></tr></thead><tbody></tbody></table></div>
-    <div id="secondary" hidden><h3>Extensions exploratoires · graine 42</h3><div class="table-wrap"><table id="secondaryTable"><thead><tr><th scope="col">Variante</th><th scope="col">Référence</th><th scope="col">Test</th><th scope="col">Δ log-loss</th><th scope="col">IC 95 %</th></tr></thead><tbody></tbody></table></div></div>
-  </section>
-  <section class="panel" id="arch">
-    <h2>Du dernier exercice à la prédiction</h2>
-    <div class="grid">
-      <div class="tile"><h3>EnhancedGRU</h3><ol class="steps"><li><strong>Historique.</strong> Réussites et échecs précédents, cumuls, exercice précédent encodé.</li><li><strong>GRU.</strong> Met à jour l’état à partir des groupes successifs.</li><li><strong>Prédiction.</strong> L’état, les cumuls et l’exercice prévu donnent un score par compétence. Une sigmoïde le transforme en probabilité.</li></ol></div>
-      <div class="tile"><h3>Time-Aware EnhancedGRU</h3><ol class="steps"><li><strong>À l’ouverture de l’exercice.</strong> Pause depuis le dernier groupe, ancienneté par compétence, rythme des sept derniers jours et masques de disponibilité.</li><li><strong>GRU enrichi.</strong> Reçoit ces variables avec l’encodage historique. Les durées passent par <code>log(1 + jours)</code>.</li><li><strong>Même tête de prédiction.</strong> L’architecture laisse le réseau apprendre dans quel sens le temps joue.</li></ol></div>
+
+  <section class="panel" id="arch" aria-labelledby="arch-title">
+    <p class="level"><b>2</b> Comprendre</p>
+    <h2 id="arch-title">Comment le modèle voit le temps</h2>
+    <p class="sub">Un parcours SingPAD est une suite de groupes d’enregistrements. Ce qui sépare deux groupes peut être de l’ordre de la minute (même séance) ou de plusieurs mois. Trois informations temporelles sont distinguées ; le modèle original n’en voit aucune.</p>
+    <figure class="figure schema-wrap">
+      <svg class="schema" viewBox="0 0 760 228" role="img" aria-labelledby="schema-t schema-d">
+        <title id="schema-t">Ligne du temps d’un élève</title>
+        <desc id="schema-d">Quatre groupes déjà joués, séparés par des intervalles passés, puis une pause avant le groupe à prévoir. L’historique classique ne voit que l’ordre des résultats ; le modèle temporel reçoit aussi les durées.</desc>
+        <line x1="30" y1="92" x2="730" y2="92" class="axis"/>
+        <g class="sess"><circle cx="70" cy="92" r="11"/><circle cx="130" cy="92" r="11"/><circle cx="270" cy="92" r="11"/><circle cx="330" cy="92" r="11"/></g>
+        <g class="target"><circle cx="660" cy="92" r="13"/><text x="660" y="97" text-anchor="middle">?</text></g>
+        <text x="70" y="62" text-anchor="middle" class="t-small">groupe 1</text><text x="330" y="62" text-anchor="middle" class="t-small">groupe 4</text><text x="660" y="62" text-anchor="middle" class="t-strong">groupe à prévoir</text>
+        <path d="M70 120 V132 H330 V120" class="brace brace-hist"/><text x="200" y="152" text-anchor="middle" class="t-hist">① historique classique : l’ordre des réussites</text>
+        <path d="M142 80 Q200 52 258 80" class="gap gap-past"/><text x="200" y="40" text-anchor="middle" class="t-past">② intervalle passé</text>
+        <path d="M342 80 Q495 22 646 80" class="gap gap-query"/><text x="495" y="30" text-anchor="middle" class="t-query">③ pause avant la reprise</text>
+        <rect x="370" y="104" width="260" height="22" rx="3" class="idle"/><text x="500" y="119" text-anchor="middle" class="t-idle">④ si la pause dépasse 30 jours : inactivité longue</text>
+        <text x="30" y="192" class="t-small">Le modèle original reçoit ①. Le modèle temporel reçoit ① + ② + ③ (durées transformées en log(1 + jours)),</text><text x="30" y="212" class="t-small">plus l’ancienneté par compétence et le rythme des 7 derniers jours.</text>
+      </svg>
+      <figcaption>Schéma illustratif, pas à l’échelle.</figcaption>
+    </figure>
+    <dl class="concepts">
+      <div><dt>① Historique classique</dt><dd>Réussites et échecs des groupes précédents, cumuls, exercice précédent. C’est tout ce que voit l’EnhancedGRU original : il sait <em>dans quel ordre</em> les choses se sont passées, pas <em>quand</em>.</dd></div>
+      <div><dt>② Intervalles passés</dt><dd>Les durées entre groupes déjà joués (variante « dernière pause historique », héritée de la phase 7). Elles décrivent le rythme habituel de l’élève.</dd></div>
+      <div><dt>③ Pause avant la reprise</dt><dd>Le temps écoulé entre le dernier groupe et celui à prévoir, connu au moment d’ouvrir l’exercice. C’est la variable qui pourrait capter un oubli ou un échauffement.</dd></div>
+      <div><dt>④ Inactivité longue</dt><dd>Ce n’est pas une variable à part : c’est la pause ③ quand elle dépasse 30 jours. Elle est analysée séparément plus bas parce que c’est là qu’un effet du temps serait le plus attendu.</dd></div>
+    </dl>
+    <div class="arch-grid">
+      <div class="tile"><h3>GRU standard (DKT)</h3><p class="fine">Référence classique du Knowledge Tracing.</p><ol class="steps"><li>Réussites et échecs du pas précédent.</li><li>Un GRU met à jour un état caché.</li><li>Une sortie par compétence.</li></ol></div>
+      <div class="tile"><h3>EnhancedGRU (original)</h3><p class="fine">Le modèle servi dans le Rejeu O08.</p><ol class="steps"><li><strong>Historique.</strong> Réussites, échecs, cumuls, exercice précédent encodé.</li><li><strong>GRU.</strong> Met à jour l’état à partir des groupes successifs.</li><li><strong>Prédiction.</strong> L’état, les cumuls et l’exercice prévu donnent un score par compétence ; une sigmoïde le transforme en probabilité.</li></ol></div>
+      <div class="tile tile-subject"><h3>Time-Aware EnhancedGRU</h3><p class="fine">Le même, avec le temps en entrée.</p><ol class="steps"><li><strong>À l’ouverture de l’exercice.</strong> Pause depuis le dernier groupe, ancienneté par compétence, rythme des sept derniers jours et masques de disponibilité.</li><li><strong>GRU enrichi.</strong> Reçoit ces variables avec l’encodage historique. Les durées passent par <code>log(1 + jours)</code>.</li><li><strong>Même tête de prédiction.</strong> Le réseau apprend seul dans quel sens le temps joue ; rien ne lui impose qu’une pause fasse baisser la réussite.</li></ol></div>
     </div>
     <p class="sub" id="archExtra"></p>
   </section>
-  <section class="panel" id="conclusion">
-    <h2>Conclusions scientifiques</h2><div id="conclusions"></div>
+
+  <section class="panel" id="scale" aria-labelledby="scale-title">
+    <p class="level"><b>2</b> Mettre en perspective</p>
+    <h2 id="scale-title">Quelle taille fait cet effet&nbsp;?</h2>
+    <p class="sub">Un écart ne veut rien dire sans repère. Voici, sur la même échelle, ce que change chaque modification de l’EnhancedGRU original.</p>
+    <figure class="figure">
+      <div id="scaleChart"></div>
+      <figcaption id="scaleCaption"></figcaption>
+    </figure>
+    <div class="reading-grid" id="scaleNotes"></div>
+  </section>
+
+  <section class="panel" id="gaps" aria-labelledby="gaps-title">
+    <p class="level"><b>2</b> Où ça aide, où ça n’aide pas</p>
+    <h2 id="gaps-title">Selon la durée de la pause</h2>
+    <p class="sub">Si le temps compte, son effet devrait apparaître après les longues pauses. Chaque point compare les deux modèles sur les seules notes qui suivent une pause de cette durée.</p>
+    <figure class="figure">
+      <div class="legend" aria-hidden="true"><span><i class="key-zero"></i>Zéro</span><span><i class="key-ci"></i>IC 95 % par découpage</span></div>
+      <div id="gapChart"></div>
+      <figcaption id="gapCaption"></figcaption>
+    </figure>
+    <div class="reading-grid" id="gapNotes"></div>
+  </section>
+
+  <section class="panel" id="data" aria-labelledby="data-title">
+    <div class="head"><div><p class="level"><b>2</b> Les données brutes</p><h2 id="data-title">Les élèves réussissent-ils moins après une pause&nbsp;?</h2></div><div class="controls"><label class="controls">Jeu de données <select id="dataset"><option value="singpad">SingPAD</option><option value="yousician">Yousician</option><option value="amme">AMME</option></select></label><label class="controls" id="metricControl">Graphique <select id="dataMetric"><option value="score">Réussite brute</option><option value="volume">Part des groupes</option></select></label></div></div>
+    <p class="sub" id="dataInfo"></p>
+    <div id="dataChart" class="data-chart"></div>
+    <div class="reading-grid" id="dataNotes"></div>
+    <details class="deep"><summary>Tableau des données</summary>
+      <div class="table-wrap"><table id="dataTable"><caption class="sub">Performance observée selon la pause écoulée</caption><thead><tr><th scope="col">Pause</th><th scope="col">Élèves</th><th scope="col">Groupes</th><th scope="col">Poids</th><th scope="col">Score moyen</th></tr></thead><tbody></tbody></table></div>
+    </details>
+    <p class="sub" id="dataDetails"></p>
+  </section>
+
+  <section class="panel" id="explorer" aria-labelledby="explorer-title">
+    <div class="head"><div><p class="level"><b>2</b> Sensibilité du modèle</p><h2 id="explorer-title">Explorer une reprise hypothétique</h2></div><label class="controls">Profil synthétique <select id="profile"></select></label></div>
+    <p class="sub">Les deux modèles entraînés prévoient la réussite à partir d’un historique <strong>synthétique</strong>, fixé à la main. Seule la durée avant la reprise varie. Cela montre comment chaque modèle réagit au temps, pas ce qui arrive à un vrai élève.</p>
+    <div class="slider-line"><label for="pause">Durée de la pause</label><input id="pause" type="range" min="0" value="0"><output id="pauseValue" for="pause"></output><button id="observed" type="button">Rétablir le scénario initial</button></div>
+    <div class="grid"><div class="tile">EnhancedGRU original<div class="readout secondary" id="originalP"></div><p class="fine">Ne voit pas le temps.</p></div><div class="tile">Time-Aware EnhancedGRU<div class="readout" id="temporalP"></div><p class="fine" id="temporalDiff"></p></div></div>
+    <p class="notice" id="scenarioStatus" aria-live="polite"></p>
+    <div class="legend" aria-hidden="true"><span><i class="key-b"></i>EnhancedGRU original</span><span><i class="key-a"></i>Time-Aware EnhancedGRU</span></div>
+    <div id="scenarioChart"></div>
+    <p class="fine">Les durées sont espacées régulièrement à l’écran, pas proportionnellement. Zone ocre : durée hors de la plage vue à l’entraînement.</p>
+    <div class="reading-grid" id="scenarioNotes"></div>
+  </section>
+
+  <section class="panel" id="compare" aria-labelledby="compare-title">
+    <div class="head"><div><p class="level"><b>3</b> Détail technique</p><h2 id="compare-title">Toutes les métriques</h2></div><label class="controls">Graine <select id="seed"></select></label></div>
+    <p class="sub" id="split"></p>
+    <p class="sub">En gras, la meilleure valeur de chaque colonne. Les écarts entre les cinq premières lignes se jouent souvent à la quatrième décimale : lisez la colonne Δ et ses intervalles plutôt que les valeurs brutes. Définitions dans le <a href="#lexicon">lexique</a>.</p>
+    <div class="table-wrap"><table id="modelTable"><thead><tr><th scope="col">Modèle</th><th scope="col" class="num">Log-loss val.</th><th scope="col" class="num"><a class="term" href="#metric-log_loss">Log-loss test</a> ↓</th><th scope="col" class="num">Δ vs original</th><th scope="col" class="num"><a class="term" href="#metric-brier">Brier</a> ↓</th><th scope="col" class="num"><a class="term" href="#metric-auc">AUC</a> ↑</th><th scope="col" class="num"><a class="term" href="#metric-ece">ECE</a> ↓</th></tr></thead><tbody></tbody></table></div>
+    <details class="deep" id="ablation"><summary>Ablations et ajouts contrôlés, avec intervalles</summary>
+      <p class="sub">Chaque ligne compare le test à l’EnhancedGRU d’origine. Un Δ négatif indique une log-loss plus faible. Les intervalles rééchantillonnent les élèves.</p>
+      <div class="table-wrap"><table id="ablationTable"><thead><tr><th scope="col">Modification</th><th scope="col" class="num">Δ log-loss</th><th scope="col" class="num">Δ relatif</th><th scope="col" class="num">IC 95 %</th><th scope="col">Lecture</th></tr></thead><tbody></tbody></table></div>
+      <div id="secondary" hidden><h3>Extensions exploratoires · graine 42</h3><div class="table-wrap"><table id="secondaryTable"><thead><tr><th scope="col">Variante</th><th scope="col">Référence</th><th scope="col" class="num">Test</th><th scope="col" class="num">Δ log-loss</th><th scope="col" class="num">IC 95 %</th><th scope="col">Lecture</th></tr></thead><tbody></tbody></table></div></div>
+    </details>
+    <details class="deep"><summary>Performance selon la durée de pause, valeurs exactes</summary>
+      <div class="table-wrap"><table id="gapTable"><thead><tr><th scope="col">Pause</th><th scope="col" class="num">Élèves</th><th scope="col" class="num">Groupes</th><th scope="col" class="num">Notes</th><th scope="col" class="num">Original</th><th scope="col" class="num">Temporel</th><th scope="col" class="num">Δ et IC 95 %</th><th scope="col">Lecture</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+
+  <section class="panel" id="conclusion" aria-labelledby="conclusion-title">
+    <p class="level"><b>1</b> Décision</p>
+    <h2 id="conclusion-title">Conclusions scientifiques</h2>
+    <div class="reading-grid" id="conclusionNotes"></div>
+    <details class="deep"><summary>Résultat par découpage</summary><div id="conclusions"></div></details>
     <p class="sub">Dans SingPAD, l’heure du groupe sert d’approximation pour l’heure de la demande. Un usage prospectif doit mesurer cette heure à l’ouverture réelle. Difficulté, contenu et profil peuvent expliquer une partie des différences observées. Les découpages se recouvrent entre graines.</p>
+  </section>
+
+  <section class="panel" id="lexicon" aria-labelledby="lexicon-title">
+    <p class="level"><b>?</b> Lexique</p>
+    <h2 id="lexicon-title">Lire les chiffres de cette page</h2>
+    <div id="glossary"></div>
   </section>
 </div>
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <p><strong>Temporal Intelligence Lab.</strong> Étude rétrospective du facteur temporel dans le suivi des compétences O08.</p>
+    <p><strong>Temporal Intelligence Lab.</strong> Étude rétrospective du facteur temporel dans le suivi des compétences O08. Protocole et tableau de référence : <code>docs/TEMPORAL_INTELLIGENCE_LAB.md</code>.</p>
     <nav aria-label="Liens de bas de page"><a href="/">Accueil</a><a href="/web/labo.html">Laboratoire</a><a href="/web/simulation.html">Élèves virtuels</a></nav>
   </div>
 </footer>

@@ -7,9 +7,9 @@
 
 [![Validation](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction./actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction./actions/workflows/validate.yml)
 
-**12 exercices sans instrument · 53 niveaux** · **36 entraînements neuronaux** · **3 bases musicales réelles** · **507 tests Python** · **28 scénarios navigateur en CI**
+**12 exercices sans instrument · 53 niveaux** · **36 entraînements neuronaux** · **3 bases musicales réelles** · **542 tests Python** · **28 scénarios navigateur en CI**
 
-[Apprendre sans instrument](#apprendre-sans-instrument-phase-10) · [Lancer](#lancer-en-deux-minutes) · [Visite guidée](#visite-guidée) · [Ce que montre l’interface](#quatre-types-dinformation-jamais-mélangés) · [Résultats](#ce-qui-a-réellement-été-entraîné) · [Avant / après](#avant--après-la-refonte-phase-9) · [Guides](#guides-pour-léquipe-et-la-soutenance)
+[Apprendre sans instrument](#apprendre-sans-instrument-phase-10) · [Lancer](#lancer-en-deux-minutes) · [Visite guidée](#visite-guidée) · [Ce que montre l’interface](#quatre-types-dinformation-jamais-mélangés) · [Résultats](#ce-qui-a-réellement-été-entraîné) · [Lire le Laboratoire](#lire-le-laboratoire) · [Avant / après](#avant--après-la-refonte-phase-9) · [Guides](#guides-pour-léquipe-et-la-soutenance)
 
 </div>
 
@@ -42,7 +42,7 @@ Avant chaque question, une prévision O08 de votre réussite est enregistrée, p
 | **Séance** | Évaluation initiale (30 questions), puis séances d’environ 10 minutes composées à partir de vos résultats ; reprise si vous quittez en cours |
 | **Parcours** | Carte de maîtrise des 53 niveaux, forces et points à travailler, erreurs récurrentes, historique, **O08 sur mes données** |
 | **Exercices** | 12 fiches en 10 champs : objectif, compétence, niveaux à difficulté vérifiable, prérequis, consignes, entrées, résultat, correction, métriques, références |
-| **Laboratoire** | Rejeu O08 des réseaux entraînés sur données réelles, bancs d'essai, limites, élèves virtuels et [étude du temps de reprise](docs/TEMPORAL_INTELLIGENCE_LAB.md) |
+| **Laboratoire** | Verdicts d’abord : le réseau contre la meilleure méthode simple sur chaque base, chaque métrique expliquée (sens de lecture, repère, écart), puis le détail. Rejeu O08, [effet du temps entre les séances](docs/TEMPORAL_INTELLIGENCE_LAB.md), élèves virtuels, limites |
 
 **Ce qu’il faut savoir :**
 - Les réseaux O08 entraînés (SingPAD, Yousician) **ne reçoivent pas** vos réponses : leur contrat d’entrée ne les accepte pas, et c’est voulu.
@@ -269,6 +269,22 @@ L’extension Yousician enrichie par le contexte n’améliore pas clairement la
 
 **Notebook exécuté des modèles servis :** [`notebooks/DECLIC_resultats.ipynb`](notebooks/DECLIC_resultats.ipynb) relit les exports des entraînements Colab (checkpoint vérifié par le registre, architecture, courbes de validation, test contre contrôles, bootstrap, calibration, comparaison DKT / GRU / attention, sous-groupes). Ses sorties sont enregistrées ; il ne réentraîne rien. Les notebooks `DECLIC_<base>.ipynb` restent des modèles vides à lancer sur Colab, car leurs sorties brutes sont privées. Régénérer : `python scripts/build_results_notebook.py`.
 
+## Lire le Laboratoire
+
+Le Laboratoire répond d’abord aux questions, puis montre les chiffres ([audit et choix de la refonte](docs/LAB_UX_AUDIT.md)) :
+
+| Question | Réponse affichée |
+|---|---|
+| Le réseau prévoit-il mieux qu’une méthode simple ? | **SingPAD** : avantage modeste (log-loss −1,2 %, meilleur sur les 3 découpages). **Yousician** : égalité pratique. **AMME** : la méthode simple fait mieux (59 apprenants, résultat fragile). |
+| Le temps entre les séances aide-t-il ? | **Gain non démontré** : écart de −0,10 % à +0,03 % de log-loss selon le découpage, les trois intervalles à 95 % contiennent zéro. L’effet est environ 25 fois plus petit que l’écart avec un GRU standard. |
+| Que veut dire chaque chiffre ? | Un lexique relié à chaque métrique : ce qu’elle mesure, plus haut ou plus bas = mieux, à quoi la comparer. |
+
+Trois niveaux de lecture : résumé et décision, comparaison détaillée par découpage, puis toutes les tables (contrôles candidats, variantes, recalibrage, robustesse, intervalles exacts). Les verdicts suivent des règles affichées sur la page ; aucune métrique publiée n’est modifiée.
+
+<p align="center">
+  <img src="docs/assets/lab-ux/temporal-apres.jpg" width="860" alt="Temporal Intelligence Lab : la question « Qu’apporte le temps entre les séances ? », le verdict « Gain non démontré », quatre encadrés de réponse et les intervalles de confiance des trois découpages autour de zéro.">
+</p>
+
 ## Avant / après la refonte (Phase 9)
 
 L’interface comptait sept pages, cinq navigations et quatre identités visuelles ; même ses développeurs s’y perdaient. Elle est devenue une seule application. Le moteur scientifique de la Phase 8 (gardes de causalité, identité des générations, reçus HMAC, cache limité aux séances visitées) est conservé tel quel et reste couvert par ses tests.
@@ -313,7 +329,7 @@ $env:DECLIC_PYTHON = (Resolve-Path .venv\Scripts\python.exe).Path
 npm ci; npx playwright install chromium; npm run test:browser
 ```
 
-La CI exécute les 427 tests Python, les harnais Node du moteur (causalité, synchronisation des vues, absence de fuite du futur, carnet) et **16 scénarios Chromium réels** sur le montage d’intégration synthétique avec les vrais poids entraînés : navigation entre les quatre destinations, première visite et révélation au clavier, comparaison épinglée, rejeu, reprises après coupure réseau ou arrêt du serveur, réponses obsolètes, reçus expirés, clavier et mobile. Pour rejouer ces scénarios sur les données privées réelles de la machine de livraison : `$env:DECLIC_E2E_REAL='1'` et `$env:DECLIC_PREPARED_DATA` vers le dossier préparé.
+La CI exécute les 542 tests Python, les harnais Node du moteur (causalité, synchronisation des vues, absence de fuite du futur, carnet) et **16 scénarios Chromium réels** sur le montage d’intégration synthétique avec les vrais poids entraînés : navigation entre les quatre destinations, première visite et révélation au clavier, comparaison épinglée, rejeu, reprises après coupure réseau ou arrêt du serveur, réponses obsolètes, reçus expirés, clavier et mobile. Pour rejouer ces scénarios sur les données privées réelles de la machine de livraison : `$env:DECLIC_E2E_REAL='1'` et `$env:DECLIC_PREPARED_DATA` vers le dossier préparé.
 
 ## Guides pour l’équipe et la soutenance
 
