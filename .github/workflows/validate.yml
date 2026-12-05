@@ -25,6 +25,8 @@ jobs:
           node --check web/o08.js
           node --check web/home.js
           node --check web/labo.js
+          node --check web/lab/explain.js
+          node --check web/temporal/lab.js
           for f in web/living/*.js web/learn/*.js; do node --check "$f"; done
           node --check tests/browser/learner_e2e.cjs
           node --check web/simulation/sim.js
