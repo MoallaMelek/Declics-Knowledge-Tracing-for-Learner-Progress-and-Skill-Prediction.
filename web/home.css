@@ -1,0 +1,56 @@
+/* Accueil. La couverture bleue d'une édition de partitions porte la promesse ; la page ouverte, la grammaire. */
+.cover { background: var(--cover); padding: var(--s8) 0 var(--s8); }
+.cover-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+.cover h1 { font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.5rem); line-height: 1; letter-spacing: -.025em; max-width: 13ch; font-weight: 500; }
+.cover .lede { margin-top: var(--s5); max-width: 46ch; font-size: var(--t-lg); color: var(--ink); }
+.cover .actions { margin-top: var(--s6); }
+.cover .btn-secondary { background: transparent; border-color: var(--ink); }
+.cover .btn-secondary:hover { background: rgba(255, 255, 255, .45); }
+
+.system { margin-top: var(--s5); display: flex; gap: var(--s2); align-items: baseline; max-width: 52ch; font-size: var(--t-sm); color: var(--ink); }
+.system::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); transform: translateY(-1px); }
+.system[data-state='ok']::before { background: var(--revealed); }
+.system[data-state='warn']::before { background: var(--forecast); }
+.system[data-state='down']::before { background: var(--danger); }
+
+/* Comment ça marche : cinq étapes, la boucle de l'apprenant. */
+.steps { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s3); background: var(--sheet); border-radius: var(--radius);
+  box-shadow: 0 2px 0 rgba(15, 27, 49, .06), 0 28px 48px -32px rgba(15, 27, 49, .55); }
+.steps li { display: grid; grid-template-columns: 36px 1fr; gap: var(--s3); align-items: start; }
+.steps b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--paper-2); font: 600 var(--t-lg)/1 var(--serif); }
+.steps h2 { font: 700 var(--t-md)/1.3 var(--sans); }
+.steps p { color: var(--ink-2); font-size: var(--t-sm); }
+.steps li:last-child b { background: var(--forecast-wash); color: var(--forecast-text); }
+.me { margin-top: var(--s4); font-weight: 700; }
+.me:empty { display: none; }
+
+/* Trois portes, de poids différents : l'action principale domine. */
+.doors { padding-top: var(--s8); }
+.door-list { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.door { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s5); padding: var(--s5); background: var(--sheet); border-radius: var(--radius); }
+.door p { margin-top: var(--s2); color: var(--ink-2); max-width: 58ch; }
+.door .btn { align-self: flex-start; }
+.door-main { grid-row: span 2; padding: var(--s6); background: var(--ink); color: var(--sheet); }
+.door-main h3 { color: var(--sheet); font: 500 var(--t-2xl)/1.1 var(--serif); letter-spacing: -.012em; }
+.door-main p { color: #D4DBE5; font-size: var(--t-lg); }
+.door-main .btn-primary { background: var(--cover); color: var(--ink); }
+.door-main .btn-primary:hover { background: var(--sheet); }
+
+.limits { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--s7); padding-top: var(--s9); }
+.limits h2 { max-width: 14ch; }
+.limits .fine { margin-top: var(--s3); max-width: 36ch; }
+.limits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+.limits li { padding-left: var(--s5); position: relative; color: var(--ink-2); max-width: 64ch; }
+.limits li::before { content: ''; position: absolute; left: 0; top: .6em; width: 10px; height: 3px; background: var(--ink); }
+.limits li strong { display: block; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .cover-grid, .limits { grid-template-columns: 1fr; }
+  .door-list { grid-template-columns: 1fr; }
+  .door-main { grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .cover { padding: var(--s6) 0; }
+  .cover .actions .btn { width: 100%; }
+  .steps { padding: var(--s4); }
+}

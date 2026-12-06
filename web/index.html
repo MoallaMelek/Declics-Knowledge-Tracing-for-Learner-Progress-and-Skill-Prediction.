@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#EEF1F4">
+<link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
+<title>DÉCLIC · Apprendre la musique sans instrument</title>
+<meta name="description" content="DÉCLIC : des exercices d'oreille, de rythme et de lecture faisables sans instrument, corrigés automatiquement, avec un parcours qui mesure votre progression et des prévisions O08 vérifiées.">
+<script>
+  // Anciennes adresses du carnet (/?page=practice…) : elles mènent désormais au Carnet piano.
+  (function () { var p = new URLSearchParams(location.search).get('page');
+    if (p && ['home', 'practice', 'progress', 'notebook'].indexOf(p) >= 0) location.replace('/web/carnet.html?page=' + p); })();
+</script>
+<link rel="preload" href="/web/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/web/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/declic.css?v=10.0">
+<link rel="stylesheet" href="/web/home.css?v=10.0">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-bar">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="DÉCLIC, accueil"><b>déclic</b><span>apprentissage musical</span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="/" aria-current="page">Accueil</a>
+      <a href="/web/seance.html">Séance</a>
+      <a href="/web/parcours.html">Parcours</a>
+      <a href="/web/exercices.html">Exercices</a>
+      <a href="/web/labo.html">Laboratoire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="cover" aria-labelledby="title">
+    <div class="wrap cover-grid">
+      <div class="cover-text">
+        <h1 id="title">Entraîner son oreille, sans instrument.</h1>
+        <p class="lede">Des exercices courts d’écoute, de rythme et de lecture, joués par votre navigateur et corrigés aussitôt. DÉCLIC garde vos résultats, vous propose l’étape suivante et vérifie si ses prévisions sur vous étaient justes.</p>
+        <div class="actions">
+          <a id="cta" class="btn btn-primary" href="/web/seance.html">Commencer une séance
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-secondary" href="/web/parcours.html">Voir mon parcours</a>
+        </div>
+        <p id="me" class="me" aria-live="polite"></p>
+        <p id="system" class="system" role="status" aria-live="polite">Vérification de l’état du serveur…</p>
+      </div>
+      <ol class="steps" aria-label="Comment ça marche">
+        <li><b>1</b><div><h2>Profil</h2><p>Un prénom suffit. Tout reste sur cet ordinateur.</p></div></li>
+        <li><b>2</b><div><h2>Évaluation initiale</h2><p>Dix minutes pour situer votre oreille, votre rythme et votre lecture.</p></div></li>
+        <li><b>3</b><div><h2>Séances</h2><p>Des questions choisies d’après vos résultats, corrigées une à une.</p></div></li>
+        <li><b>4</b><div><h2>Parcours</h2><p>Vos niveaux, vos erreurs récurrentes et l’étape suivante.</p></div></li>
+        <li><b>5</b><div><h2>Prévisions O08</h2><p>Avant chaque réponse, une prévision est enregistrée, puis comparée au résultat.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap doors" aria-labelledby="doors-title">
+    <h2 id="doors-title">Ce que vous pouvez faire ici</h2>
+    <ol class="door-list">
+      <li class="door door-main">
+        <div>
+          <h3>Apprendre sans instrument</h3>
+          <p>Hauteur, intervalles, accords, mémoire mélodique, clavier à l’écran, pulsation, rythme, lecture de notes et fonctions tonales : 12 exercices, du débutant à l’avancé.</p>
+        </div>
+        <a class="btn btn-primary" href="/web/seance.html">Commencer</a>
+      </li>
+      <li class="door">
+        <div>
+          <h3>Choisir un exercice précis</h3>
+          <p>La bibliothèque détaille chaque exercice : objectif, niveaux et ce qui les rend plus difficiles, correction, métriques et références scientifiques.</p>
+        </div>
+        <a class="btn btn-secondary" href="/web/exercices.html">Ouvrir la bibliothèque</a>
+      </li>
+      <li class="door">
+        <div>
+          <h3>Inspecter les réseaux O08</h3>
+          <p>Pour un professeur ou un jury : le rejeu des réseaux entraînés sur de vrais parcours de chant et d’ukulélé, leurs bancs d’essai et leurs limites.</p>
+        </div>
+        <a class="btn btn-secondary" href="/web/labo.html">Entrer au laboratoire</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap limits" aria-labelledby="limits-title">
+    <div>
+      <h2 id="limits-title">Ce que DÉCLIC ne prétend pas faire</h2>
+      <p class="fine">Ces limites sont aussi affichées là où elles comptent.</p>
+    </div>
+    <ul>
+      <li><strong>Pas d’analyse de votre voix ni d’un instrument.</strong> Vous répondez avec la souris, le clavier et la barre d’espace ; aucun micro n’est utilisé.</li>
+      <li><strong>Pas de validation par un enseignant.</strong> Les exercices s’appuient sur des méthodes publiées ; certains seuils sont des choix provisoires de DÉCLIC, signalés comme tels.</li>
+      <li><strong>Les réseaux O08 entraînés restent dans leur domaine.</strong> Ils ne reçoivent pas vos réponses : vos prévisions viennent d’un modèle de référence transparent, présenté comme tel.</li>
+      <li><strong>Un apprenant n’est pas une étude.</strong> Vos résultats testent le système sur vous ; ils ne prouvent pas son efficacité pour d’autres.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>DÉCLIC · axe 7 · O08</strong> — compétences de l’apprenant et performance future. Projet académique de Deep Learning, ESPRIT.</p>
+    <nav aria-label="Pied de page">
+      <a href="/web/guide.html">Guide sans instrument</a><a href="/web/exercices.html">Exercices</a><a href="/web/labo.html">Laboratoire</a><a href="/web/labo.html#archives">Anciennes interfaces</a>
+    </nav>
+  </div>
+</footer>
+<script src="/web/learn/core.js?v=10.0" defer></script>
+<script src="/web/home.js?v=10.0" defer></script>
+</body>
+</html>
