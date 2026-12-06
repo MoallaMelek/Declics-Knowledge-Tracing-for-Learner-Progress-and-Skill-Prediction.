@@ -341,7 +341,7 @@ La CI exécute les 542 tests Python, les harnais Node du moteur (causalité, syn
 | Comprendre les choix et les limites | [Rapport scientifique et technique](docs/PHASE7_REPORT.md) |
 | Examiner toutes les mesures | [Résultats détaillés](docs/PHASE7_RESULTS.md) |
 | Refaire l’étude | [Reproduction et exploitation](docs/PHASE7_REPRODUCTION.md) |
-| Présenter en classe | [Parcours de démonstration](docs/PHASE7_DEMO_GUIDE.md) · [Oral en français](docs/PHASE7_PRESENTATION_FR.md) |
+| Présenter en classe | [Guide de validation O08 actuel](docs/O08_VALIDATION_QUICK_GUIDE.md) · [Parcours de démonstration](docs/PHASE7_DEMO_GUIDE.md) · [Oral en français](docs/PHASE7_PRESENTATION_FR.md) |
 | Préparer les questions du professeur | [Questions et réponses](docs/PHASE7_QA_FR.md) |
 | Partager une synthèse en anglais | [Executive summary](docs/PHASE7_EXECUTIVE_SUMMARY_EN.md) |
 | Vérifier la livraison | [Preuves et vérifications](docs/PHASE7_VERIFICATION.md) · [Corrections de l’audit](docs/STABILIZATION_LEDGER.md) |
