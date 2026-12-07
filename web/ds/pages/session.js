@@ -144,6 +144,11 @@
   const reasonFromServed = (item, s) => reasonFr({exercise: item.exercise, level: item.level, reason: s.block_reason || ''});
 
   // ------------------------------------------------------------------ une question
+  /* Le déroulé de chaque tâche d'écoute : ce que l'on va entendre, dans l'ordre. Il est fixe pour un exercice donné
+     (identique d'une question à l'autre), ne bouge pas pendant l'audio et ne montre ni nombre de notes ni contenu. */
+  const FRAME = {'hauteur-comparaison': ['1er son', '2e son'], 'hauteur-seuil': ['1er son', '2e son'], intervalles: ['Une note', 'Une autre'], accords: ['Un accord'],
+    melodies: ['Mélodie A', 'Mélodie B'], rythmes: ['Rythme A', 'Rythme B'], degres: ['La tonalité', 'La dernière note'], cadences: ['Une suite d’accords']};
+  const frame = ex => FRAME[ex] ? h('ol', {class: 'frame', 'aria-label': 'Ce que tu vas entendre'}, FRAME[ex].map(label => h('li', {text: label}))) : null;
   function itemScreen(item, progress) {
     const s = item.served, ex = item.exercise;
     const started = performance.now();
@@ -205,8 +210,8 @@
     const bindKeys = (fn) => { document.addEventListener('keydown', fn); cleanup.push(() => document.removeEventListener('keydown', fn)); };
 
     if (item.response_type === 'choice') {
-      // Scène d'écoute : un grand champ uni et un bouton central, identiques d'un essai à l'autre (aucun indice).
-      body.append(...(s.audio.length ? [h('div', {class: 'scene'}, player())] : []), h('div', {class: `options${s.options.length > 4 ? ' is-many' : ''}`, role: 'group', 'aria-label': 'Réponses possibles'},
+      // Scène d'écoute : le déroulé de la tâche et le bouton d'écoute, identiques d'un essai à l'autre (aucun indice).
+      body.append(...(s.audio.length ? [h('div', {class: 'scene'}, frame(ex), player())] : []), h('div', {class: `options${s.options.length > 4 ? ' is-many' : ''}`, role: 'group', 'aria-label': 'Réponses possibles'},
         s.options.map((o, i) => h('button', {type: 'button', class: 'opt', 'data-value': o.value, onclick: ev => { ev.currentTarget.classList.add('is-picked'); submit({choice: o.value}); }},
           i < 9 ? h('kbd', {text: String(i + 1)}) : null, h('span', {text: DS.tu(o.label)})))));
       bindKeys(e => { const n = Number(e.key); if (n >= 1 && n <= Math.min(9, s.options.length) && !e.repeat) submit({choice: s.options[n - 1].value}); });
