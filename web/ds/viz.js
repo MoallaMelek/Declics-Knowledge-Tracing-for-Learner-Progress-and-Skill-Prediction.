@@ -167,12 +167,14 @@
      à la page Compétences d'ouvrir le détail sur place ; sinon chaque ligne mène à la page Compétences. */
   function skillMap(p, thresholds, {row = null, foldUnknown = false} = {}) {
     const entries = id => p.mastery.filter(m => DS.SKILL_OF[m.exercise] === id);
+    const nextSkill = p.next_plan && p.next_plan[0] ? DS.SKILL_OF[p.next_plan[0].exercise] : null;
     const line = (s, group) => {
       const seg = levelSegments(entries(s.id), p.frontier);
       const value = group === 'inconnu'
         ? h('span', {class: 'smap-val is-thin'}, s.attempts ? `${s.attempts} réponse${s.attempts > 1 ? 's' : ''} sur 6` : 'pas encore travaillée')
-        : h('span', {class: 'smap-val'}, successBar(s), h('strong', {text: fmt.pct(s.recent_rate)}), h('small', {text: `sur ${s.recent_count}`}));
-      const parts = [h('i', {class: 'fam-mark', 'aria-hidden': 'true'}), h('span', {class: 'smap-name'}, h('span', {text: s.label}), h('small', {text: `${seg.done} / ${seg.total} niveaux`})), seg.node, value];
+        : h('span', {class: 'smap-val'}, successBar(s), h('strong', {text: fmt.pct(s.recent_rate)}), h('small', {text: `sur ${s.recent_count}`}),
+          s.recent_count < 10 ? h('em', {class: 'smap-thin', text: 'peu de réponses, à confirmer'}) : null);
+      const parts = [h('i', {class: 'fam-mark', 'aria-hidden': 'true'}), h('span', {class: 'smap-name'}, h('span', {text: s.label}), h('small', {text: `${seg.done} / ${seg.total} niveaux${s.id === nextSkill ? ' · proposé maintenant' : ''}`})), seg.node, value];
       return row ? row(s, group, parts) : h('a', {class: 'smap-row', href: `/web/competences.html#s-${s.id}`, 'data-family': DS.family(s.id)}, parts);
     };
     const groups = GROUPS.map(([key, title, why]) => [key, title, why, p.skills.filter(s => skillGroup(s, thresholds) === key)
@@ -183,7 +185,8 @@
       foldUnknown ? groups.filter(g => g[0] === 'inconnu').map(([, title, , list]) => h('p', {class: 'smap-folded'}, h('strong', {text: `${title} : `}),
         list.map((s, i) => [i ? ', ' : '', h('a', {href: `/web/competences.html#s-${s.id}`, text: s.label}), ` (${s.attempts} sur 6)`]))) : null,
       h('p', {class: 'fine smap-key'}, h('span', {class: 'segs', 'aria-hidden': 'true'}, h('span', {class: 'seg-ex'}, h('i', {class: 'done'}), h('i', {class: 'now'}), h('i', {class: 'part'}), h('i', {class: 'todo'}))),
-        ' Niveaux : acquis, prochaine étape, en cours, à venir. Barre : réussite sur les 20 dernières réponses au plus ; le trait marque le hasard. Ce n’est pas une note : monter de niveau fait baisser la réussite.'));
+        ' Niveaux : acquis, prochaine étape, en cours, à venir. Barre : réussite sur les 20 dernières réponses au plus ; le trait marque le hasard. Ce n’est pas une note : monter de niveau fait baisser la réussite.'),
+      h('p', {class: 'fine smap-key'}, `« Ça tient » : au moins ${Math.round(thresholds.strength_above_chance * 100)} % du chemin entre le hasard et le sans-faute. « À renforcer » : moins de ${Math.round(thresholds.weakness_above_chance * 100)} %. Il faut 6 réponses pour classer. Ce classement porte sur les réponses récentes : il ne vaut pas un niveau acquis.`));
   }
 
   /* Comparaison à exercice ET niveau égaux : les premières réponses à ce niveau contre les plus récentes, en deux

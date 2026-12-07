@@ -811,4 +811,4 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .rv-chords.is-cadence li:nth-child(-n+2):not(.is-tension) { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .rv-chords.is-cadence li:nth-child(n+3) { border-bottom: 4px solid var(--text); }
 .rv-why { margin-top: var(--s3); font-weight: 700; font-size: var(--t-sm); }
-
+.smap-thin { display: block; font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.2; }
