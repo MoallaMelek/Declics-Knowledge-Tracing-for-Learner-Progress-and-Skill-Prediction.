@@ -139,6 +139,7 @@ html { scrollbar-color: var(--line-strong) var(--ivory); }
 
 /* ---------- Barre haute (une seule navigation, partout) ---------- */
 .app-bar { position: sticky; top: 0; z-index: 50; background: var(--ivory); border-bottom: 1px solid var(--line); padding-top: var(--safe-t); }
+.app-bar:has(.popover) { z-index: 70; }
 .app-bar-in { width: min(var(--page), 100% - 2 * var(--s5)); margin-inline: auto; min-height: var(--bar-h); display: flex; align-items: center; gap: var(--s5); }
 .wordmark { display: inline-flex; align-items: center; gap: var(--s2); color: var(--forest); text-decoration: none; font: 600 1.7rem/1 var(--serif); letter-spacing: -.02em; min-height: 44px; }
 .wordmark .beat { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); transform: translateY(2px); }
@@ -174,11 +175,12 @@ html { scrollbar-color: var(--line-strong) var(--ivory); }
 
 /* Barre inférieure mobile */
 .bottom-nav { display: none; }
-@media (max-width: 760px) {
+@media (min-width: 901px) and (max-width: 1180px) { .main-nav { margin-left: 0; } .main-nav a { padding: 0 var(--s2); } .main-nav a svg { display: none; } .app-bar-in { gap: var(--s3); } .lab-link { padding: 0 var(--s2); } }
+@media (max-width: 900px) {
   .main-nav, .lab-link, .profile-btn .pname { display: none; }
   .profile-btn { padding: 0 var(--s2); }
   .app-bar-in { width: calc(100% - 2 * var(--s4)); gap: var(--s3); }
-  .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--ivory); border-top: 1px solid var(--line-strong);
+  .bottom-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--ivory); border-top: 1px solid var(--line-strong);
     padding-bottom: var(--safe-b); }
   .bottom-nav a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: var(--nav-h); font-size: .78rem; padding: 6px 2px; position: relative; }
   .bottom-nav a svg { width: 24px; height: 24px; }
@@ -280,7 +282,7 @@ details.more > .more-body { padding: var(--s2) 0 var(--s4); display: grid; gap: 
 .problem { background: var(--danger-wash); border-radius: var(--r-2); padding: var(--s5); display: grid; gap: var(--s3); justify-items: start; color: #4B1712; }
 .problem h2 { font-size: var(--t-lg); font-family: var(--sans); font-weight: 700; color: var(--danger); }
 .toast { position: fixed; left: 50%; bottom: calc(var(--s5) + var(--safe-b)); transform: translateX(-50%); background: var(--forest); color: var(--on-forest); padding: var(--s3) var(--s5); border-radius: var(--r-1); box-shadow: var(--lift); z-index: 90; animation: pop var(--d-ui) var(--ease); max-width: calc(100vw - 32px); }
-@media (max-width: 760px) { .toast { bottom: calc(var(--nav-h) + var(--safe-b) + var(--s3)); } }
+@media (max-width: 900px) { .toast { bottom: calc(var(--nav-h) + var(--safe-b) + var(--s3)); } }
 
 /* ---------- Dialogue (confirmations) ---------- */
 dialog.dlg { border: 0; border-radius: var(--r-2); padding: var(--s5); width: min(480px, 100vw - 32px); background: var(--surface); color: var(--ink); box-shadow: var(--lift); }
@@ -440,7 +442,8 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 /* ---------- Pied de page & divers ---------- */
 .foot { border-top: 1px solid var(--line); margin-top: var(--s8); padding-block: var(--s5); color: var(--ink-3); font-size: var(--t-sm); }
 .foot-in { width: min(var(--page), 100% - 2 * var(--s5)); margin-inline: auto; display: flex; gap: var(--s5); flex-wrap: wrap; justify-content: space-between; }
-@media (max-width: 760px) { .foot { padding-bottom: calc(var(--nav-h) + var(--safe-b) + var(--s5)); } .foot-in { width: calc(100% - 2 * var(--s4)); } }
+.foot-in a { display: inline-flex; align-items: center; min-height: 32px; }
+@media (max-width: 900px) { .foot { padding-bottom: calc(var(--nav-h) + var(--safe-b) + var(--s5)); } .foot-in { width: calc(100% - 2 * var(--s4)); } }
 .lab-banner { background: var(--ivory-2); border-bottom: 1px solid var(--line); }
 .lab-banner-in { width: min(var(--page), 100% - 2 * var(--s5)); margin-inline: auto; min-height: 44px; display: flex; gap: var(--s4); align-items: center; flex-wrap: wrap; font-size: var(--t-sm); }
 
@@ -450,3 +453,5 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
   .bars i { animation: none; height: 14px; }
 }
 @media print { .app-bar, .bottom-nav, .session-bar { display: none; } }
+@media (max-width: 380px) { .bottom-nav a { font-size: .66rem; padding-inline: 0; } .bottom-nav a span { overflow: hidden; text-overflow: clip; max-width: 100%; } }
+@media (max-width: 340px) { .bottom-nav a { font-size: .62rem; } }

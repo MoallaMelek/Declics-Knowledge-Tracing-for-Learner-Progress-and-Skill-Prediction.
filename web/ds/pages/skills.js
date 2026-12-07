@@ -22,7 +22,7 @@
     const rated = p.skills.filter(s => s.status === 'evalue').length;
     return h('div', {class: 'page'}, header(),
       h('p', {class: 'lead', text: rated ? `${rated} compétence${rated > 1 ? 's' : ''} sur ${cat.skills.length} ${rated > 1 ? 'ont' : 'a'} assez de réponses pour être lue${rated > 1 ? 's' : ''}. Les autres se précisent au fil de tes séances.` : 'Pas encore assez de réponses pour lire tes compétences : il en faut au moins 6 par compétence.'}),
-      h('ul', {class: 'divide', style: 'margin-top:24px'}, cat.skills.map(sk => skillRow(sk, bySkill[sk.id], cat, mastery, p, strong, weak))),
+      h('h2', {class: 'sr-only', text: 'Compétences par domaine'}), h('ul', {class: 'divide', style: 'margin-top:24px'}, cat.skills.map(sk => skillRow(sk, bySkill[sk.id], cat, mastery, p, strong, weak))),
       h('aside', {class: 'notice', style: 'margin-top:32px'}, h('strong', {text: 'Comment lire ces chiffres. '}),
         'La réussite est calculée sur tes 20 dernières réponses de la compétence. Le trait doré repère ce que donnerait le hasard (par exemple 50 % quand il y a deux choix). ' +
         'Quand tu passes à un niveau plus difficile, la réussite baisse normalement : ce n’est pas une régression.'));

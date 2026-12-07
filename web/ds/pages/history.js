@@ -29,7 +29,7 @@
         : h('div', {class: 'empty'}, h('p', {text: 'Aucune séance ne correspond à ces filtres.'})));
     }
     draw();
-    return h('div', {class: 'page'}, head, h('div', {class: 'toolbar'}, select('kind', KINDS, 'Type de séance'), select('status', STATUSES, 'État de la séance'), count), list);
+    return h('div', {class: 'page'}, head, h('div', {class: 'toolbar'}, select('kind', KINDS, 'Type de séance'), select('status', STATUSES, 'État de la séance'), count), h('h2', {class: 'sr-only', text: 'Liste des séances'}), list);
   }
 
   function row(s) {
