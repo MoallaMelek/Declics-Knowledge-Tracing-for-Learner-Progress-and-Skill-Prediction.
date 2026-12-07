@@ -49,8 +49,9 @@
   // ------------------------------------------------------------ avant / récemment, au même niveau
   function comparison(attempts) {
     const {compared, short} = DS.viz.sameLevel(attempts);
+    const ordered = [...compared].sort((a, b) => (a.trend === 'flat') - (b.trend === 'flat'));   // les écarts nets d'abord
     return h('section', {class: 'prog-sec', id: 'comparer', 'aria-labelledby': 'p-cmp'}, h('h2', {id: 'p-cmp', text: 'Avant et récemment, au même niveau'}),
-      h('div', {class: 'panel stack'}, compared.length ? DS.viz.compareRows(compared)
+      h('div', {class: 'panel stack'}, ordered.length ? DS.viz.compareRows(ordered, 4)
         : h('p', {text: 'Rien à comparer sur cette période : il faut au moins 16 réponses au même exercice et au même niveau.'}),
         short.length ? h('p', {class: 'fine', text: `Pas assez de réponses pour comparer : ${short.map(x => `${DS.titleOf(x.exercise)} niveau ${x.level} (${x.count})`).join(', ')}.`}) : null));
   }

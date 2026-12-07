@@ -215,10 +215,10 @@
   }
   const TREND_TEXT = {up: 'plus de justes récemment', down: 'moins de justes récemment', flat: 'écart trop faible pour conclure'};
   const span = x => x.from === x.to ? dayLabel(x.from) : `${dayLabel(x.from)} au ${dayLabel(x.to)}`;
-  function compareRows(rows) {
+  function compareRows(rows, shown = rows.length) {
     const {h, titleOf} = DS;
-    return h('div', {class: 'cmp'},
-      h('ul', {}, rows.map(c => {
+    const rest = rows.slice(shown);
+    const row = c => {
         const a = c.first.r / c.first.n * 100, b = c.last.r / c.last.n * 100;
         const text = `${titleOf(c.exercise)}, niveau ${c.level}. Au début : ${c.first.r} justes sur ${c.first.n} (${span(c.first)}). Récemment : ${c.last.r} sur ${c.last.n} (${span(c.last)}). ${TREND_TEXT[c.trend]}.`;
         return h('li', {class: `cmp-row is-${c.trend}`, 'data-family': DS.family(c.exercise), title: text},
@@ -228,7 +228,10 @@
             h('i', {class: 'cmp-then', style: `left:${a}%`}), h('i', {class: 'cmp-now', style: `left:${b}%`})),
           h('p', {class: 'cmp-values', 'aria-hidden': 'true'}, h('span', {text: `${c.first.r}/${c.first.n}`}), ' puis ', h('strong', {text: `${c.last.r}/${c.last.n}`})),
           h('p', {class: 'cmp-verdict', 'aria-hidden': 'true', text: TREND_TEXT[c.trend]}));
-      })),
+    };
+    return h('div', {class: 'cmp'},
+      h('ul', {}, rows.slice(0, shown).map(row)),
+      rest.length ? h('details', {class: 'more'}, h('summary', {text: rest.length > 1 ? `Voir les ${rest.length} autres niveaux comparés` : 'Voir l’autre niveau comparé'}), h('ul', {}, rest.map(row))) : null,
       h('p', {class: 'fine cmp-key'}, h('i', {class: 'cmp-then', 'aria-hidden': 'true'}), ' tes premières réponses à ce niveau ', h('i', {class: 'cmp-now', 'aria-hidden': 'true'}),
         ' les plus récentes. Échelle de 0 à 100 % de justes ; à deux choix, le hasard donne environ 50 %. Petit échantillon : c’est une observation, pas une preuve de maîtrise.'));
   }
