@@ -270,4 +270,6 @@ app.add_middleware(O08BodyLimit,max_bytes=65536,prefixes=('/api/learn',),label='
 from .web_cache import RevalidateWeb
 app.add_middleware(RevalidateWeb)
 
+from .multimodal.api import router as _multimodal_router
+app.include_router(_multimodal_router)
 app.mount('/web',StaticFiles(directory=ROOT/'web'),name='web')
