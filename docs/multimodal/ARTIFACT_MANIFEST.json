@@ -1,0 +1,611 @@
+{
+ "purpose": "Binary artefacts excluded from git (.gitignore); verify a copy by SHA-256 before use.",
+ "generated": "2026-12-07",
+ "count": 151,
+ "files": {
+  "artifacts/multimodal/temporal-20261207-v1/prepared.json.gz": {
+   "sha256": "78e04925b3686fd6cd324651e2af91a9a7482905f3cf48ea55e3519f4c91241a",
+   "bytes": 123344
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-17/gru/checkpoint-1796602478682935800.pt": {
+   "sha256": "94157de1303bdedcdde51fe8a316d043eb4be5e44a48dde185fc1350acc92389",
+   "bytes": 232709
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-17/gru/checkpoint-1796602478809954400.pt": {
+   "sha256": "1a615e5d9c0afb4ac4dd2847690fae7cfad2490a5d9dc299c557b74c54593644",
+   "bytes": 230917
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-17/gru/model.pt": {
+   "sha256": "a07f777ca5fa7428ae4730835294233111f1653bd61bc3487cce1f3dd1483ff1",
+   "bytes": 54571
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-17/past_gaps/checkpoint-1796602481215424900.pt": {
+   "sha256": "2af8b02a8fa8530f1f3bbf8a9c2ab0cf2edda0eeaa1c303dd1e51e221ae36a54",
+   "bytes": 232709
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-17/past_gaps/checkpoint-1796602481361468900.pt": {
+   "sha256": "68dbc8002e0e727aec61aa13a6389fd955fc218db1dcee339855fac81e9f483b",
+   "bytes": 230917
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-17/past_gaps/model.pt": {
+   "sha256": "eb5d0d37ad4b75f70713d6c0bdab37859b4aeaf8a0e71ea21e64a8db0ae107f6",
+   "bytes": 54571
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-42/gru/checkpoint-1796602470988323600.pt": {
+   "sha256": "d0ee30acad27d9a23c7c927cd68a02bf0c85e9dcc7721a751d4c3f9d6cf61d19",
+   "bytes": 232773
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-42/gru/checkpoint-1796602471317749600.pt": {
+   "sha256": "7648c3ef347e01d5d602e528179d15efd8737713899fcf15ab8f4de8ea9871f0",
+   "bytes": 230981
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-42/gru/model.pt": {
+   "sha256": "b373400cd1cf40f826a7b7b6da05dc60028c889f49b9a22b4edf0449a4d3e5ed",
+   "bytes": 54571
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-42/past_gaps/checkpoint-1796602475559688600.pt": {
+   "sha256": "a0c802f57d95a8857a66f392a874f55a313dc38f4e4b1c1f1c17e1ab328c1143",
+   "bytes": 232773
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-42/past_gaps/checkpoint-1796602475707403800.pt": {
+   "sha256": "83046999a1d27d69575f1e3e9c9dc51cdab7804aaa5c27ebb757102f997ed3b6",
+   "bytes": 230981
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-42/past_gaps/model.pt": {
+   "sha256": "7171b684fe07474ce5c1ea44f9d40981e4de3775fb72146d64009ac7313afa35",
+   "bytes": 54571
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-83/gru/checkpoint-1796602485055187300.pt": {
+   "sha256": "2cc437855d9a591e127b05c7d12bdb6dac0a0045af244542b157671879a06d16",
+   "bytes": 232645
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-83/gru/checkpoint-1796602485210116100.pt": {
+   "sha256": "801ec8acc4b021d120994deb10b9e9d69ea8a99fcb4551c81458828b4f11889b",
+   "bytes": 230853
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-83/gru/model.pt": {
+   "sha256": "514d02fbee7d3605e14c7cf88add681c447d1df3a194f5c0b78da224e907b3d9",
+   "bytes": 54571
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-83/past_gaps/checkpoint-1796602488075332500.pt": {
+   "sha256": "abcd2f6109d90c5bd3805cbd3f3ac63af6fa23a86015def8e6053882b8e73253",
+   "bytes": 232645
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-83/past_gaps/checkpoint-1796602488230783900.pt": {
+   "sha256": "c09cc7fb7bff19768f1ceaadc87652e6e54adcfa3bcb6119ca8181e03c7aa5c2",
+   "bytes": 230853
+  },
+  "artifacts/multimodal/temporal-20261207-v1/seed-83/past_gaps/model.pt": {
+   "sha256": "7990280a669a00a4a16898a395dc5b4b8293122ae1b114607fdaff847681472a",
+   "bytes": 54571
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P001-H-s42.pt": {
+   "sha256": "aad5e2c745ff32fae164990b2461ca358535895afadd423c3a1cc599fab87968",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P001-H-s43.pt": {
+   "sha256": "846e625e2718e00a438fff3bfa6e7d4c15f96492e3fa5b1ada975d24a41a9429",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P001-H-s44.pt": {
+   "sha256": "ca71b2de8862189776583506687d7ba685388727da62933aeaa23552da583215",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P001-HS-s42.pt": {
+   "sha256": "5338a70c573795c0a362706dbc0de334fd25f50d146bf0d0c689bc23b747a9d4",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P001-HS-s43.pt": {
+   "sha256": "729112e5a570983573011bc91888878d581548eb2198cec07b59e89c078a81c4",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P001-HS-s44.pt": {
+   "sha256": "dca20cf54f93330c1c50a9d0ef4bdb4770d9a399b49914e4bad362c138b20290",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P002-H-s42.pt": {
+   "sha256": "5858278b90049310d8ab10bf5db60eb31be6a53c8ee7f1e4ad02cd3b91764103",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P002-H-s43.pt": {
+   "sha256": "77318c508ab536f1177e1bf9597000b485cc8bf04151bfceafe4c8e66231609e",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P002-H-s44.pt": {
+   "sha256": "826b803d854baa4d936d44b3c820d7070e2fde3b6b4cb0238ef6887320f0688d",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P002-HS-s42.pt": {
+   "sha256": "26235a85f8cdcf8143954fde57afd4fd81008d6286ab076b3ce3868aa154279b",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P002-HS-s43.pt": {
+   "sha256": "8faafd9829ea5fe572bd560726999bdd5ec3c1c2dfb4e2474f36ef7dd61bdfc8",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P002-HS-s44.pt": {
+   "sha256": "e1cd2f2cc09c5635c0399beda8d609cd35241d7c6e401c3a5044c753c648b774",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P003-H-s42.pt": {
+   "sha256": "75293d3fc5a2bc900d31af3ae15c25e7d489d30d8534ce069065626cfba9fa11",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P003-H-s43.pt": {
+   "sha256": "d81ca89e5b0f53a53d72812e2567a0ee3dd904e58455a033a4362f14a7f68489",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P003-H-s44.pt": {
+   "sha256": "6ddbf502d2dfc2ebedc69073daf889a7a62e2d46b1ededb96001cb25815c49d1",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P003-HS-s42.pt": {
+   "sha256": "c6f39b4b8c4c081fa49ea6fa43901abfaf763b7b308bf9f371db2a02d1593493",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P003-HS-s43.pt": {
+   "sha256": "99f8ff4dd909c191849d28ba01efa14973887ad661476be6666e75d68c732637",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P003-HS-s44.pt": {
+   "sha256": "0dc12f9e90f66ac45e5a86073fd77101c18f0383ddc4cdf33bf62c72fdf61c2d",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P004-H-s42.pt": {
+   "sha256": "6cc21f183a95918a1bfa8cc4cb1f7a4ec84b334a3b25c7c4f06105776fc853f3",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P004-H-s43.pt": {
+   "sha256": "cf72ec771b420909ab8bd493874a8b92d68d7c8fb26a9fa92f62e3430a1238e0",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P004-H-s44.pt": {
+   "sha256": "e161775f8970817b1b0f99292a08b02b0fb299df82539362dd1528847984eb11",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P004-HS-s42.pt": {
+   "sha256": "5eae4ce4289533cec8814c760098052b3ab850c09adbd48cb5625e9172f3c5ca",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P004-HS-s43.pt": {
+   "sha256": "2dbc3e5ff1a719f80ef528931eea17b5fedc0861d4eb85b52d6b91d59450fa71",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P004-HS-s44.pt": {
+   "sha256": "1e4d720c39ff44c3d839df39eed9e8f1d2430f01dc3627a612d08dc85444c9ad",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P005-H-s42.pt": {
+   "sha256": "9df63abef408f0428daa2b70fb462f8d905f00bfe0a78273c6de53d8fd821a04",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P005-H-s43.pt": {
+   "sha256": "8650da13f2cb89b29a1bad0167e3958707db532a0a11780d01724176676f108e",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P005-H-s44.pt": {
+   "sha256": "d4763c51ee7da3b79a9210b616398ef83413c879c89fc146b9c2b6472121e748",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P005-HS-s42.pt": {
+   "sha256": "a9c300eebd67e3b0d8af0b60b7f4c325b6c5381b5afcd96ba795c704958fe31d",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P005-HS-s43.pt": {
+   "sha256": "ddb55f0e2614a77e43f9a6cc6fa16841a1a7c190c9e913ae74a32f00088f3579",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P005-HS-s44.pt": {
+   "sha256": "3426642f2c9f65eed0708fa3b4f83a529012aec844c26bd81075dd2544c4dc9a",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P006-H-s42.pt": {
+   "sha256": "de4b577e2165b2dc0a6bb5bfbfa10065fb8ee7d561cffac5dc597b7e227678f1",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P006-H-s43.pt": {
+   "sha256": "4fca7558d1c97f9d2fe8b9f0c3a19fbabfe87bc63ce56cab2539bf12f9f6d735",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P006-H-s44.pt": {
+   "sha256": "ca27339a4a4f8fa8344825f8c25aecd6cb900540a3c87a0a413c156a9fcaf5f8",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P006-HS-s42.pt": {
+   "sha256": "35581d2a7f4d8ab6f0ba00ea29695a3cb1a1ad24b370f24af7afef04d6fe5296",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P006-HS-s43.pt": {
+   "sha256": "7018dfc7efb50e06a54ae9c9d93f3222407cec866c3462422e700b0e3cfe75dc",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P006-HS-s44.pt": {
+   "sha256": "23b10f5e9d8507544f7232d7c6b06a3f4d910222aef2acf75c1f7f6a65c1529c",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P007-H-s42.pt": {
+   "sha256": "8a113ac818a9d9f73ab1aefc13afbbfb7b2e61a8d4836bedb19536ebb6f44e61",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P007-H-s43.pt": {
+   "sha256": "f8a581f2063e39e08a213f9d33694cb7e2d4b7f86a939e3c4d35ecbdff58511d",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P007-H-s44.pt": {
+   "sha256": "10d42d1b5804f3644dc4562b8f55016bce9b27324c6176b08cde19880d342381",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P007-HS-s42.pt": {
+   "sha256": "e365d0779d4fb262ce9805eeefef921c5ede54a39e4d5db17e29e310f787c05c",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P007-HS-s43.pt": {
+   "sha256": "71b12d606be49c5998598102d2b11877d22c5a9e0b10cc10f94446f5dd012de3",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P007-HS-s44.pt": {
+   "sha256": "538537d6e9f0a177bf67c5a0cbb90f8f00a80b42d7964ba5ee943dd001dda52d",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P008-H-s42.pt": {
+   "sha256": "a449053f25ae2d7f123cca4d192b51456dc2ddd051f12d12419e42255ed58bb7",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P008-H-s43.pt": {
+   "sha256": "6696612bd15d480401ab15b2f4ef9b16b4755758530efb71303a9fb28ef69048",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P008-H-s44.pt": {
+   "sha256": "1378dc17f51c880781f58a622d23bb9ac04b35307339fc8e1b5c4de08553e9b9",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P008-HS-s42.pt": {
+   "sha256": "a2dba2cd53afdc57eececd3a574a7b4bb8f343ebdd459d9a24ba9d44b31ee1e5",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P008-HS-s43.pt": {
+   "sha256": "acce530ac6be36481acc14470308a360da3dab8c27355026758f1eb91799b00f",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P008-HS-s44.pt": {
+   "sha256": "612917d5348a9aeef2fd62b9e8ff536f65495f30a3447790cf517054d880ef5c",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P009-H-s42.pt": {
+   "sha256": "4f502a440725b85430b1e3d30bdcbe58bf17d65258bcb4761565ae39dea069aa",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P009-H-s43.pt": {
+   "sha256": "311e1b13f0f404665bc01edd76ad1a2e0b23d847076d539071fdaf147f1a32c5",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P009-H-s44.pt": {
+   "sha256": "9abbc7a2874c31be5a1b32ce4377320a8938e9d37a5c251dc178caa036c8b7a0",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P009-HS-s42.pt": {
+   "sha256": "b536579ba1cb2812e16b3f30bbe0d996f0c04b8e45a0d80a37ae4abb3b456b8a",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P009-HS-s43.pt": {
+   "sha256": "66f264bc3569d97323e333e7f354142dd3000c50ba29eda364e43249f2b4e830",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P009-HS-s44.pt": {
+   "sha256": "55ef9032131714bafff175ac5b0689b26d2fa06aa6c49593d372d0cdf80de592",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P010-H-s42.pt": {
+   "sha256": "50769180287dea81a7597e9d549888affdf8c9e4c67af923e7eae760acd86207",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P010-H-s43.pt": {
+   "sha256": "4f5eb77357a38fd2ced3c636631cf6befd7fa08359eb039fcd1ff2f707720617",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P010-H-s44.pt": {
+   "sha256": "c5f051d5ca7777e742370f06319c04ce7017d40fa661efbba00b2e207ad91f9e",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P010-HS-s42.pt": {
+   "sha256": "d8bbf7febc6b5e8e500e75a97f15fd68a2c6c491d2ab25b1a716e3fd1962e6c4",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P010-HS-s43.pt": {
+   "sha256": "a8d59dafd9b3de3d863a52c84306466d4c67f0e1082d26f9717543eb0cdafb6f",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P010-HS-s44.pt": {
+   "sha256": "8115b22d3bca806cccf8aa908b64f0d9fd4f335d3acc69184b4f5e231521754f",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P011-H-s42.pt": {
+   "sha256": "cac81783862c70abb1fb4aec430011c6ba053580ccb9f1e9f008ad5b29e9fa9b",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P011-H-s43.pt": {
+   "sha256": "6a51268cf01bb06343eb8ecddf0a0310eeaf8cde5f7d4d4392fa07f972bdfb1a",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P011-H-s44.pt": {
+   "sha256": "d3572767d34af97f965fe723b2525c1b8ef0fe7af13848c02a44f9614919196d",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P011-HS-s42.pt": {
+   "sha256": "4592f8a983c33aaec3656174cd1fee8e7f099a3d5109d29b23e4453dd6666961",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P011-HS-s43.pt": {
+   "sha256": "54cf4a7c62904ccc2b0ddeb5822adce872910f6917d6f03cc694be891be725fe",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-replica-r1/checkpoints/P011-HS-s44.pt": {
+   "sha256": "07bcd4af28aa6d471b2a21f941f1b5b9990ae74b64f6a63340733f19294e7758",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P001-H-s42.pt": {
+   "sha256": "da111e626f79053541ccc5511df97ceb20aef74b3d2cfb5b2792b85ad230583a",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P001-H-s43.pt": {
+   "sha256": "15be3ac1d0c46cfb70051f974d4163e9bdeb5f3bba00ec3e134d66338a03b178",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P001-H-s44.pt": {
+   "sha256": "f42d84c49d32bea362335c2c8dee0aaa9b6b3407beb95228e0aefa9c5c696f54",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P001-HS-s42.pt": {
+   "sha256": "4f1502a0fd91f3e48c0f1a037ea072edaea35f500caed4111f475e4e4de9df31",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P001-HS-s43.pt": {
+   "sha256": "cc306eac05f3d4b1772e1956c797c010ba5be7f0f1448863aa45fd7c720efb80",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P001-HS-s44.pt": {
+   "sha256": "62b6c888b18f96b593beb75b88e24e67eea861a3554755d067bdf364a10b13cb",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P002-H-s42.pt": {
+   "sha256": "ccecfc3a79f7fccc0bf11f9a93c5e1a47943a337d6ae416f905b557c8520281f",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P002-H-s43.pt": {
+   "sha256": "f8a26d6a65373f2abb9dc1d1c53a6ecdb3db2a1949138850cc0bffff2ff18134",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P002-H-s44.pt": {
+   "sha256": "9b537caea9f3dfc95afdcc554dc8d9868e5fa4cc9c88afc418ab009a43a4cff9",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P002-HS-s42.pt": {
+   "sha256": "6387a144cea59a1f8beed8f3e69858d00e55c84131fac4bbe899e9d9a5e18bd4",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P002-HS-s43.pt": {
+   "sha256": "a1c5e906a1bede95752122da3adb247c85db645c8a4fdcfc483ac913b7f353cb",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P002-HS-s44.pt": {
+   "sha256": "b1db17b3108cf4eee7ae358a68d94a40f981c1f4d8b8d99026a3764643767321",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P003-H-s42.pt": {
+   "sha256": "2bca1fbdd77943aa3f7ca175b4f177384e481bae30f98708bcb2f574d53715ec",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P003-H-s43.pt": {
+   "sha256": "b69e02c323ce4e06fa52624aa20b598b663a79fec10a685468d15e017cb55525",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P003-H-s44.pt": {
+   "sha256": "c46f62e3ba7ba04bb9dce772e94788955eae664194901747d8849992b2dc6c4a",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P003-HS-s42.pt": {
+   "sha256": "eff001b33efa41b53a2ff70caa4b8980cec5a9a495e17dfbe3a75cb101e1b329",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P003-HS-s43.pt": {
+   "sha256": "fba405e466753262cb383ddf47f462139c29589878c5bae7541ad2c28a93308d",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P003-HS-s44.pt": {
+   "sha256": "f592c9b4d21b1df2b0a15a2591650649b1083d363af83bbdf934131054ec02bc",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P004-H-s42.pt": {
+   "sha256": "ef30a608ec4e0267bf58a5d245e7b2e5a5448e0c79a4dac8357fe074e822d3f7",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P004-H-s43.pt": {
+   "sha256": "bbd5ca70cbb8e97bbb38b3fc6a48e67600a6b5208c180c5fb6772feb81fa22aa",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P004-H-s44.pt": {
+   "sha256": "8557b810b5809b23052e963dfdc11726bf7b882e5c8df4daee9f4bd0fd01b0a3",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P004-HS-s42.pt": {
+   "sha256": "ea65c6e193d34420870149b7378d9dcddd7e9c915ee1e159d3446eaed98ae82f",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P004-HS-s43.pt": {
+   "sha256": "b860b40d97f2a56569ebf5c90f00aab4bc177811b3690ef8a4c715b4db6b3b27",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P004-HS-s44.pt": {
+   "sha256": "1d3424e7d529939a594e626c0a26fff000dab26ea86f980d80e4d4751f86438e",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P005-H-s42.pt": {
+   "sha256": "54708c6c4882386c135ceff2985b2c0ab67a8ce26a3cb23aa8a4a4a15a691417",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P005-H-s43.pt": {
+   "sha256": "765d2db774a0209b90bea33071be9075b925b2f3290f0554a91c01401d99e219",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P005-H-s44.pt": {
+   "sha256": "2f34cfd6411b8f388c6c3251d4dd9b104233af37674a89fc48975171809ebdf1",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P005-HS-s42.pt": {
+   "sha256": "d2ed4b6845b05bb20aa67e8f418c0775a30dbd334725f7c02cb89dca019e3f60",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P005-HS-s43.pt": {
+   "sha256": "1bbea27ad645db22ecae67568bf444bd7a99a85f9ee2854bb90f29865f357a02",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P005-HS-s44.pt": {
+   "sha256": "4f23d2833682565db1d1ccb9710615e36be5965adbfab5b6d42a4c1a5fe6c7a6",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P006-H-s42.pt": {
+   "sha256": "ab37582f02c0773c644004c7d5c00c4bcdcca434640ff6eac9857c28ed3242ef",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P006-H-s43.pt": {
+   "sha256": "8119996a348dbcc99a17dfc19c4847bf90629689fa3b8f339c3ae63811a08cca",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P006-H-s44.pt": {
+   "sha256": "f0b6e78357679499730e3d27679456ff3a95e8429540f69cd1874b4bd98b18a9",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P006-HS-s42.pt": {
+   "sha256": "3395c8915d5bd76a1a2ba7dc223d47bd64cd0eb04cfb271281f8925ce3bdf8ec",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P006-HS-s43.pt": {
+   "sha256": "892e6475de7b1e39cf8ecbaa0038d2b1aa1feb98b7b4db84f68ee360fac208a1",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P006-HS-s44.pt": {
+   "sha256": "017ee8495a88df67321f3994554d65ec69b476fd1817a5fc883eb648b3f95175",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P007-H-s42.pt": {
+   "sha256": "10b6cd59366f3827e2028c8c378d1f3fe6f90371e6405557762012072eba171e",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P007-H-s43.pt": {
+   "sha256": "81523e6df93fedadb87b43a25287450e0397943157b4eba5b1a1dcc372c29e2b",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P007-H-s44.pt": {
+   "sha256": "deb86eda4e376c51e2034e40b226385611113e2f8b12e6d4aeae8ee936fc5db9",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P007-HS-s42.pt": {
+   "sha256": "4d3bf4b3ed42a3af31a21153f5ec276c3ff05272a8f08e4dac6d443977a8e23b",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P007-HS-s43.pt": {
+   "sha256": "d56019d098afeab3837d219b5df440e45681a723d199f18ee4cf619757b6ca80",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P007-HS-s44.pt": {
+   "sha256": "f7208dace4a5a216bf120fb527d78640ac192a9d2fb41e6ab87d21d978d0ed50",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P008-H-s42.pt": {
+   "sha256": "594cdc74957050c65353cbb8682ed6267f4f7c0835a05e499ab8601345a51384",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P008-H-s43.pt": {
+   "sha256": "2cce68bfe882b5fa3716dc0a81ee8140d8605c643b6c6600bc9bdcab1a112561",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P008-H-s44.pt": {
+   "sha256": "f103acc2f470e88cb989a93032c72b75d809f02dc31dbb383f552c37c9eacff4",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P008-HS-s42.pt": {
+   "sha256": "60c3ca7e1775b587da485159458a0363e01ec13231ee74afc19a3ad21597fd0a",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P008-HS-s43.pt": {
+   "sha256": "05aa209ecd8ddbb67f5c0f2352507c0894d8b9c265a63f190ffe5ea16ebd318b",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P008-HS-s44.pt": {
+   "sha256": "809e228a391245564f2667d06f655f20658f69d51b0703a99f9408c969e8208e",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P009-H-s42.pt": {
+   "sha256": "6896194a8bda9ad2c05b84e7f32422aeb157d7f80a2c75eba55bce05fa7c0b17",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P009-H-s43.pt": {
+   "sha256": "7aed40eaaea598c10ff6008adc72432aa9607a19b79bfc53b0ea6ca5d281e149",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P009-H-s44.pt": {
+   "sha256": "49c4f86a58d58ebc48955655d73a7ad59b42f7707432664da7f9e81a4f281475",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P009-HS-s42.pt": {
+   "sha256": "ef4149f7241641237f017a73dab5877d73ac6b20ff9c6e85cf212be178b5695b",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P009-HS-s43.pt": {
+   "sha256": "acaa7094aa425f93e7291e107715c8c7c941833b0484c1f5137449e5a32e0cc9",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P009-HS-s44.pt": {
+   "sha256": "f1a4600740b72fc03fb3d15e577cf60b887c73f77a1f4cc4d91e8b083c0a86c5",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P010-H-s42.pt": {
+   "sha256": "68ba5f15366e4b6d00403e6c38be052f2ea2bdfe15c5c14b774e55b01d657564",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P010-H-s43.pt": {
+   "sha256": "fdbba5d75b627f53a299ae84d929cf9e4b149270ce841cd25bf7c28ede92a288",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P010-H-s44.pt": {
+   "sha256": "c193d85cefb32e905b78ed90495ba84ecd0b8f5f30d2ab6e3e50794f21497e18",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P010-HS-s42.pt": {
+   "sha256": "ddfcb3249bdcf60499579cb24c76c80e66cbcd5ca37ec817e4a72233ebbfb8aa",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P010-HS-s43.pt": {
+   "sha256": "395cd6e51808f11811188982acf288665c27eade31e98797d51d367a8d9526e5",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P010-HS-s44.pt": {
+   "sha256": "50268c2b2ef01f695ed7ab602645d98d10bc6c7904b4b809fb5758bddfc586e0",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P011-H-s42.pt": {
+   "sha256": "5da6b96fa0f157dd54f7f7e2a9b16354de0e1b6fdab1549c1f5ddb8efbd97d8a",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P011-H-s43.pt": {
+   "sha256": "ffa484f6519fa26d2832783917fd7916ebb77a10ef76c87cb53b5aec98f7cb7b",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P011-H-s44.pt": {
+   "sha256": "790e6cb3170383b54b146a613872c130a177e9d509af59998fe503f7bb8c70f3",
+   "bytes": 8502
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P011-HS-s42.pt": {
+   "sha256": "963bee865dd830964a226d662a4fa2c0797bac73422dfe730b7eb9c0025fd3ee",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P011-HS-s43.pt": {
+   "sha256": "32392085ac5db7d828f5b9eb6eb18fb4ddbb33a388ecb94415d9c37e568d351d",
+   "bytes": 8901
+  },
+  "artifacts/multimodal/violin-ar-20261207-v1/checkpoints/P011-HS-s44.pt": {
+   "sha256": "5017effcb9d7aa60670488ccb3f9c670c6333fbe8eb01eb8e526d5221f9356b1",
+   "bytes": 8901
+  }
+ }
+}

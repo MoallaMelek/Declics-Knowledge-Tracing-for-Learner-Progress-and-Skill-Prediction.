@@ -1,0 +1,14 @@
+{
+  "purpose": "Post-hoc descriptive analyses of saved predictions; no model was trained or modified.",
+  "inputs": {
+    "artifacts/multimodal/violin-ar-20261207-v1/predictions.csv": "33ce04b1846e59988c5934c3b9beb540c2da486fe14e14ad6863801cc1a9312f",
+    "artifacts/multimodal/violin-ar-20261207-v1/summary.json": "256a5f0aebf24b8a09d7ac6bc79f73d0d17aafc20318c55f2b15fa53bf5fd2ff",
+    "artifacts/multimodal/temporal-verification.json": "758fd038b36395d203c9d8563d078cae3a2586a365677d57eb6d61de8cd26d41",
+    "artifacts/phase7/summary.json": "af24480bea3a1cb55c953a2aac73677453497df839efa1bd97a82a93d1cacf4a"
+  },
+  "outputs": {
+    "seed-variability.json": "061bb15c5873a4279bf7f6c66ab4e18b1b6bd0e03a54b06e6c674c19d56c0d89",
+    "temporal-consistency.json": "dd0e6809ab1f15fe996a315279f0e48ad1f9988d5190d5f0e14750ce9506c1c1"
+  },
+  "post_hoc_bootstrap_rng_seed": 20261208
+}

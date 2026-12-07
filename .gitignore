@@ -30,3 +30,8 @@ venv/
 node_modules/
 *.zip
 *.log
+
+# Multimodal academic study (2026-12): checkpoints and prepared tensors stay out of git;
+# their SHA-256 are listed in docs/multimodal/ARTIFACT_MANIFEST.json and shipped in the transfer bundle.
+artifacts/multimodal/**/*.pt
+artifacts/multimodal/**/prepared.json.gz

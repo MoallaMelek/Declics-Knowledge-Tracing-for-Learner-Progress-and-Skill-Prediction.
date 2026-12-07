@@ -1,0 +1,376 @@
+{
+  "status": "complete",
+  "provenance": "post_hoc_recomputation_of_saved_v1_predictions",
+  "run": "violin-ar-20261207-v1",
+  "protocol_sha256": "5ac17746ce5a92c5dc1ccd93dfff34cdef004b8f9f704a75b7a61c1f100a3c90",
+  "dataset_sha256": "e8a0e7da449859a4409d4021c41c5919c2058d5c10609e6fa73bbc1d2af244fe",
+  "summary_recomputation_max_abs_difference": 0.0,
+  "seed_variability": {
+    "H": {
+      "primary": {
+        "per_seed": {
+          "GRU-H-s42": 0.032410565482738476,
+          "GRU-H-s43": 0.043452432864946454,
+          "GRU-H-s44": 0.03224872866994698
+        },
+        "mean": 0.036037242339210636,
+        "sd": 0.006422253162887252,
+        "min": 0.03224872866994698,
+        "max": 0.043452432864946454
+      },
+      "secondary": {
+        "per_seed": {
+          "GRU-H-s42": 0.03346517521697804,
+          "GRU-H-s43": 0.044018444684690454,
+          "GRU-H-s44": 0.03134146812733233
+        },
+        "mean": 0.036275029343000274,
+        "sd": 0.00678954297549511,
+        "min": 0.03134146812733233,
+        "max": 0.044018444684690454
+      }
+    },
+    "HS": {
+      "primary": {
+        "per_seed": {
+          "GRU-HS-s42": 0.03643789424657517,
+          "GRU-HS-s43": 0.03803259058864421,
+          "GRU-HS-s44": 0.04982295969729911
+        },
+        "mean": 0.04143114817750616,
+        "sd": 0.007311131208209116,
+        "min": 0.03643789424657517,
+        "max": 0.04982295969729911
+      },
+      "secondary": {
+        "per_seed": {
+          "GRU-HS-s42": 0.03364173584114106,
+          "GRU-HS-s43": 0.036562747426214105,
+          "GRU-HS-s44": 0.044727383793003936
+        },
+        "mean": 0.03831062235345303,
+        "sd": 0.005745798264742095,
+        "min": 0.03364173584114106,
+        "max": 0.044727383793003936
+      }
+    }
+  },
+  "per_participant_primary": [
+    {
+      "learner": "P001",
+      "GRU-H-s42": 0.025621426936582148,
+      "GRU-H-s43": 0.031602860434429475,
+      "GRU-H-s44": 0.03293015156544907,
+      "GRU-HS-s42": 0.017720938666241,
+      "GRU-HS-s43": 0.03622255940593941,
+      "GRU-HS-s44": 0.029486347927229234,
+      "constant-train": 0.03751915850897175,
+      "last-observed": 0.007248090866609991,
+      "ridge-H": 0.05852538189630169,
+      "ridge-HS": 0.05909783980588573,
+      "trees-H": 0.03034352765098037,
+      "trees-HS": 0.026812068663735728,
+      "GRU-H-seed-mean": 0.030051479645486896,
+      "GRU-HS-seed-mean": 0.02780994866646988
+    },
+    {
+      "learner": "P002",
+      "GRU-H-s42": 0.010346424588858157,
+      "GRU-H-s43": 0.01057509613779,
+      "GRU-H-s44": 0.004865669468342333,
+      "GRU-HS-s42": 0.0031603641715655037,
+      "GRU-HS-s43": 0.012922848589686668,
+      "GRU-HS-s44": 0.01304160895201751,
+      "constant-train": 0.050831249495217314,
+      "last-observed": 0.006558497421475136,
+      "ridge-H": 0.01696393190890643,
+      "ridge-HS": 0.01734206377536151,
+      "trees-H": 0.005632062586010823,
+      "trees-HS": 0.005962111539311844,
+      "GRU-H-seed-mean": 0.00859573006499683,
+      "GRU-HS-seed-mean": 0.009708273904423227
+    },
+    {
+      "learner": "P003",
+      "GRU-H-s42": 0.014363338022823774,
+      "GRU-H-s43": 0.0765835474283964,
+      "GRU-H-s44": 0.04130535271703764,
+      "GRU-HS-s42": 0.02245593514978453,
+      "GRU-HS-s43": 0.04683104707315272,
+      "GRU-HS-s44": 0.039734993844624006,
+      "constant-train": 0.03905528628501581,
+      "last-observed": 0.04730596092283293,
+      "ridge-H": 0.055515015587064565,
+      "ridge-HS": 0.05593626396343404,
+      "trees-H": 0.006021284341835326,
+      "trees-HS": 0.007535875635624564,
+      "GRU-H-seed-mean": 0.04408407938941927,
+      "GRU-HS-seed-mean": 0.03634065868918709
+    },
+    {
+      "learner": "P004",
+      "GRU-H-s42": 0.01845537646783893,
+      "GRU-H-s43": 0.03007519020809238,
+      "GRU-H-s44": 0.03383839651121204,
+      "GRU-HS-s42": 0.021229965231552766,
+      "GRU-HS-s43": 0.0259235329843909,
+      "GRU-HS-s44": 0.05077596902026241,
+      "constant-train": 0.026194503832114163,
+      "last-observed": 0.01216970617907917,
+      "ridge-H": 0.04174264009135639,
+      "ridge-HS": 0.04174565012591755,
+      "trees-H": 0.02572313172609976,
+      "trees-HS": 0.02572313172609976,
+      "GRU-H-seed-mean": 0.027456321062381116,
+      "GRU-HS-seed-mean": 0.032643155745402025
+    },
+    {
+      "learner": "P005",
+      "GRU-H-s42": 0.025171216240184688,
+      "GRU-H-s43": 0.011567085644262218,
+      "GRU-H-s44": 0.013390086254136943,
+      "GRU-HS-s42": 0.00712680105303011,
+      "GRU-HS-s43": 0.00945524092580595,
+      "GRU-HS-s44": 0.029492579803905003,
+      "constant-train": 0.025442907579989946,
+      "last-observed": 0.05248967591856203,
+      "ridge-H": 0.05225866321657381,
+      "ridge-HS": 0.05225452814434252,
+      "trees-H": 0.009513814812110041,
+      "trees-HS": 0.009020830256278353,
+      "GRU-H-seed-mean": 0.016709462712861282,
+      "GRU-HS-seed-mean": 0.015358207260913687
+    },
+    {
+      "learner": "P006",
+      "GRU-H-s42": 0.11743022261784047,
+      "GRU-H-s43": 0.19632187246010274,
+      "GRU-H-s44": 0.12705397366211385,
+      "GRU-HS-s42": 0.16144878922626943,
+      "GRU-HS-s43": 0.15784070401117772,
+      "GRU-HS-s44": 0.21181391684935064,
+      "constant-train": 0.1759791534476177,
+      "last-observed": 0.03900631229831425,
+      "ridge-H": 0.08593667803928823,
+      "ridge-HS": 0.08679045497105092,
+      "trees-H": 0.14292214116903373,
+      "trees-HS": 0.14517769041105577,
+      "GRU-H-seed-mean": 0.1469353562466857,
+      "GRU-HS-seed-mean": 0.17703447002893258
+    },
+    {
+      "learner": "P007",
+      "GRU-H-s42": 0.01052251521424527,
+      "GRU-H-s43": 0.012595982364349778,
+      "GRU-H-s44": 0.00480904493407483,
+      "GRU-HS-s42": 0.012550278493232314,
+      "GRU-HS-s43": 0.00899919059201007,
+      "GRU-HS-s44": 0.01618088472561116,
+      "constant-train": 0.0456806478486258,
+      "last-observed": 0.004764332734782745,
+      "ridge-H": 0.004372701681415986,
+      "ridge-HS": 0.004432254172127198,
+      "trees-H": 0.011097288380164591,
+      "trees-HS": 0.009937197425593458,
+      "GRU-H-seed-mean": 0.009309180837556627,
+      "GRU-HS-seed-mean": 0.012576784603617849
+    },
+    {
+      "learner": "P008",
+      "GRU-H-s42": 0.04372466213871405,
+      "GRU-H-s43": 0.039582742823852754,
+      "GRU-H-s44": 0.03744929142166541,
+      "GRU-HS-s42": 0.03591257192064688,
+      "GRU-HS-s43": 0.028369827641739107,
+      "GRU-HS-s44": 0.03406159438063071,
+      "constant-train": 0.010917873490209104,
+      "last-observed": 0.024037829114689088,
+      "ridge-H": 0.01934981949497626,
+      "ridge-HS": 0.019440843238128877,
+      "trees-H": 0.014124506710742307,
+      "trees-HS": 0.014124506710742307,
+      "GRU-H-seed-mean": 0.0402522321280774,
+      "GRU-HS-seed-mean": 0.0327813313143389
+    },
+    {
+      "learner": "P009",
+      "GRU-H-s42": 0.04151107342784836,
+      "GRU-H-s43": 0.04537200899665787,
+      "GRU-H-s44": 0.03517626197879746,
+      "GRU-HS-s42": 0.051936238723449255,
+      "GRU-HS-s43": 0.04262640299146607,
+      "GRU-HS-s44": 0.04061449456011344,
+      "constant-train": 0.025102326152673257,
+      "last-observed": 0.037225797491721654,
+      "ridge-H": 0.03195960791652634,
+      "ridge-HS": 0.03191640199964478,
+      "trees-H": 0.02148907639756739,
+      "trees-HS": 0.019438982100832905,
+      "GRU-H-seed-mean": 0.04068644813443457,
+      "GRU-HS-seed-mean": 0.04505904542500958
+    },
+    {
+      "learner": "P010",
+      "GRU-H-s42": 0.02032618153701507,
+      "GRU-H-s43": 0.012356392330033411,
+      "GRU-H-s44": 0.015349592477333168,
+      "GRU-HS-s42": 0.02593427080522262,
+      "GRU-HS-s43": 0.022208771890503992,
+      "GRU-HS-s44": 0.040449313110215296,
+      "constant-train": 0.043391779376516365,
+      "last-observed": 0.019662999325888525,
+      "ridge-H": 0.045786388754594703,
+      "ridge-HS": 0.04604534113382139,
+      "trees-H": 0.022450133044482262,
+      "trees-HS": 0.022450133044482262,
+      "GRU-H-seed-mean": 0.016010722114793884,
+      "GRU-HS-seed-mean": 0.029530785268647303
+    },
+    {
+      "learner": "P011",
+      "GRU-H-s42": 0.029043783118172295,
+      "GRU-H-s43": 0.011343982686443932,
+      "GRU-H-s44": 0.00856819437925399,
+      "GRU-HS-s42": 0.04134068327133239,
+      "GRU-HS-s43": 0.02695837036921364,
+      "GRU-HS-s44": 0.0424008534963308,
+      "constant-train": 0.028564514568678423,
+      "last-observed": 0.03245757209245742,
+      "ridge-H": 0.06819825308506072,
+      "ridge-HS": 0.06848594980423034,
+      "trees-H": 0.022607052969644048,
+      "trees-HS": 0.02614837163474694,
+      "GRU-H-seed-mean": 0.016318653394623406,
+      "GRU-HS-seed-mean": 0.03689996904562561
+    }
+  ],
+  "post_hoc_vs_persistence": [
+    {
+      "model": "GRU-H-s42",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.006689949631246389,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.00808442114674394,
+        0.02453646584178914
+      ],
+      "people_where_model_is_better": 3,
+      "people": 11
+    },
+    {
+      "model": "GRU-H-s43",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.017731817013454367,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.0053548391282206426,
+        0.050053242105481364
+      ],
+      "people_where_model_is_better": 3,
+      "people": 11
+    },
+    {
+      "model": "GRU-H-s44",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.00652811281845489,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.009804650392142867,
+        0.02660474104998444
+      ],
+      "people_where_model_is_better": 6,
+      "people": 11
+    },
+    {
+      "model": "GRU-HS-s42",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.010717278395083078,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.009136146943332361,
+        0.03739203935768705
+      ],
+      "people_where_model_is_better": 3,
+      "people": 11
+    },
+    {
+      "model": "GRU-HS-s43",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.012311974737152119,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.006147213140848703,
+        0.0370903935823077
+      ],
+      "people_where_model_is_better": 3,
+      "people": 11
+    },
+    {
+      "model": "GRU-HS-s44",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.024102343845807027,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        0.0022098847785971113,
+        0.05703082528849081
+      ],
+      "people_where_model_is_better": 2,
+      "people": 11
+    },
+    {
+      "model": "constant-train",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.020522966019928788,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.001492703127711909,
+        0.0502854629371655
+      ],
+      "people_where_model_is_better": 5,
+      "people": 11
+    },
+    {
+      "model": "ridge-H",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.01797111884596838,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        0.0064910833756386946,
+        0.03023214274715569
+      ],
+      "people_where_model_is_better": 4,
+      "people": 11
+    },
+    {
+      "model": "ridge-HS",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.018232801524321083,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        0.006647714651425836,
+        0.03029788787828246
+      ],
+      "people_where_model_is_better": 4,
+      "people": 11
+    },
+    {
+      "model": "trees-H",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.0026361132202052467,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.016917079670115374,
+        0.026713911332141606
+      ],
+      "people_where_model_is_better": 6,
+      "people": 11
+    },
+    {
+      "model": "trees-HS",
+      "versus": "last-observed",
+      "MAE_difference_model_minus_persistence": 0.002673102252917359,
+      "post_hoc_grouped_bootstrap_95_percentile": [
+        -0.016388696251882814,
+        0.027884581477593227
+      ],
+      "people_where_model_is_better": 6,
+      "people": 11
+    }
+  ],
+  "notes": [
+    "Three optimisation seeds measure training instability, not three populations",
+    "Seed-mean per participant averages the three seed errors; it is not an ensemble model",
+    "Comparisons with persistence were not pre-declared; they are descriptive and exploratory",
+    "Eleven people: intervals are wide and do not establish general superiority"
+  ]
+}
