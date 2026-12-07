@@ -1,0 +1,22 @@
+{
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\Users\\moall\\Documents\\Codex\\2026-12-06\\new-chat\\implementation\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "typing_extensions": "4.15.0",
+    "joblib": "1.5.2",
+    "matplotlib": "3.10.7",
+    "pytest": "9.1.1"
+  },
+  "vendored": {
+    "tabm": "0.0.3",
+    "rtdl_num_embeddings": "0.0.12"
+  },
+  "device": "CPU",
+  "requested_threads": 2,
+  "runtime_cost_scope": "Concurrent desktop workload, not isolated wall-time benchmark. User screenshot during first real fit: overall CPU80%, RAM77%; CMD process group CPU14.8%.",
+  "recorded_utc": "2026-12-07T17:45:45Z"
+}

@@ -1,0 +1,98 @@
+{
+  "metrics": {
+    "success": {
+      "log_loss": 0.5057382909786469,
+      "brier": 0.16449242171137296,
+      "roc_auc": 0.764705882352941,
+      "pr_auc_average_precision": 0.6978599981615063,
+      "balanced_accuracy": 0.7352941176470589,
+      "precision": 0.8888888888888888,
+      "recall": 0.5,
+      "f1": 0.64,
+      "accuracy": 0.82,
+      "ece": 0.11368365133179512,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 2,
+          "success_rate": 0.0,
+          "probability": 0.07628111972908966
+        },
+        {
+          "low": 0.1,
+          "n": 31,
+          "success_rate": 0.1935483870967742,
+          "probability": 0.14894608046052937
+        },
+        {
+          "low": 0.2,
+          "n": 29,
+          "success_rate": 0.1724137931034483,
+          "probability": 0.24681974204683313
+        },
+        {
+          "low": 0.3,
+          "n": 13,
+          "success_rate": 0.23076923076923078,
+          "probability": 0.35625469723332787
+        },
+        {
+          "low": 0.4,
+          "n": 7,
+          "success_rate": 0.2857142857142857,
+          "probability": 0.44846719835675086
+        },
+        {
+          "low": 0.5,
+          "n": 8,
+          "success_rate": 1.0,
+          "probability": 0.541322355574402
+        },
+        {
+          "low": 0.6,
+          "n": 4,
+          "success_rate": 0.75,
+          "probability": 0.634109636141112
+        },
+        {
+          "low": 0.7,
+          "n": 2,
+          "success_rate": 0.5,
+          "probability": 0.7266842893330097
+        },
+        {
+          "low": 0.8,
+          "n": 1,
+          "success_rate": 1.0,
+          "probability": 0.8734174449727826
+        },
+        {
+          "low": 0.9,
+          "n": 3,
+          "success_rate": 1.0,
+          "probability": 0.9360521094748361
+        }
+      ],
+      "positive_count": 32,
+      "n": 100,
+      "both_classes_present": true,
+      "threshold": 0.5,
+      "confusion": [
+        [
+          66,
+          2
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    }
+  },
+  "thresholds": {
+    "success": 0.5
+  },
+  "task": "success",
+  "family": "forest",
+  "seconds": 16.236937000008766
+}

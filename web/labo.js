@@ -117,5 +117,47 @@
     })), d.message ? h('p', {class: 'fine', text: d.message}) : null);
   }
 
-  system(); bench(); models();
+  async function integration() {
+    const out = $('integration');
+    if (!out) return;
+    let r;
+    try { r = await get('/api/science/overview'); }
+    catch (e) { return failure(out, 'État des contributions indisponible', integration); }
+    if (!r.ok || !r.body) return failure(out, 'État des contributions indisponible', integration);
+    const d = r.body, c = d.coordination, o = d.omr, master = d.master_benchmark;
+    const run = h('button', {type: 'button', class: 'btn btn-primary', text: 'Rejouer le contrôle réel de coordination'});
+    run.disabled = !c.executable;
+    run.addEventListener('click', async () => {
+      const result = $('coordination-control'); run.disabled = true;
+      loading(result, 'Inférence sur quatre secondes d’audio URMP original…');
+      try {
+        const response = await fetch('/api/science/coordination/control', {method: 'POST'});
+        const v = await response.json();
+        if (!response.ok) throw new Error(v.detail || 'Contrôle indisponible');
+        put(result, h('h3', {text: 'Décalages réellement calculés, note par note'}),
+          h('p', {text: 'Dance, flûte M1, secondes 8 à 12. Une valeur négative signifie une avance, positive un retard. Cet extrait n’est associé à aucun profil Pupitre.'}),
+          h('audio', {controls: true, preload: 'none', src: v.audio, 'aria-label': 'Extrait original URMP utilisé pour le contrôle'}),
+          table(['Note source', 'Instant attendu (ms)', 'Décalage prédit (ms)'], v.events.map(e => [e.event_id, num(e.expected_ms, 2), num(e.offset_ms, 2)])),
+          h('p', {class: 'fine', text: `Écart maximal avec les prédictions originales : ${num(v.max_difference_vs_original_saved_predictions_ms, 3)} ms ; tolérance de contrôle : 1 ms. Ce contrôle ne mesure pas une supériorité scientifique.`}));
+      } catch (e) { failure(result, 'Contrôle non terminé', () => run.click(), e.message); }
+      finally { run.disabled = !c.executable; }
+    });
+    put(out, h('ul', {class: 'archive-list'},
+      h('li', {}, h('div', {}, h('h3', {text: 'Coordination : contrôle réel disponible'}),
+        h('p', {text: c.executable ? `${c.strict_checkpoints} checkpoints compatibles avec le notebook original. Le réseau calcule des décalages temporels par note à partir de l’audio et de la partition.` : c.reason}),
+        h('p', {class: 'fine', text: 'Les identifiants M1/M2 sont locaux à un morceau. Les extraits et profils simulés ne constituent pas un historique d’apprenant.'}), run),
+        h('span', {class: 'label', text: c.executable ? 'Fonctionnement vérifié' : 'Indisponible'})),
+      h('li', {}, h('div', {}, h('h3', {text: 'OMR : conserver la limite vérifiée'}),
+        h('p', {text: 'Les sorties optiques testées nécessitent une revue. Une partition symbolique acceptée peut alimenter le connecteur ; un aperçu PDF n’est pas une sortie OMR.'}),
+        h('p', {class: 'fine', text: `${(o.tests || []).length} exemples optiques documentés ; aucune transcription optique acceptée automatiquement.`})), h('span', {class: 'label label-warn', text: 'Revue requise'})),
+      h('li', {}, h('div', {}, h('h3', {text: 'Prochain modèle DL : raccordement préparé'}),
+        h('p', {text: master.selected_dl.length ? master.selected_dl.map(m => `${m.source} : ${m.family}`).join(' ; ') : 'Benchmark Kaggle en attente de résultats revus. Les modèles actuellement servis et les règles des douze exercices restent en place.'}),
+        h('p', {class: 'fine', text: 'Sélection sur validation, décision scientifique explicite et contrôle des empreintes. Aucune promotion par le score test ; aucune assimilation d’un domaine musical à un autre.'})), h('span', {class: 'label', text: master.selected_dl.length ? 'Recherche compatible' : 'Aucune promotion automatique'}))),
+      h('details', {class: 'alt'}, h('summary', {text: 'Travaux scientifiques conservés'}),
+        table(['Domaine', 'Fichiers de résultats conservés', 'Rapports originaux'], d.research_archives.map(a => [a.domain, a.saved_result_files,
+          h('span', {}, (a.reports || []).map((r, i) => h('span', {}, i ? ' · ' : '', h('a', {href: r.url, text: r.label}))))])),
+        h('p', {class: 'fine', text: 'Résultats synthétiques, multitâches et TabM conservés avec leurs protocoles. Leurs scores ne sont pas regroupés avec ceux des autres tâches ou représentations.'})));
+  }
+
+  system(); bench(); models(); integration();
 })();

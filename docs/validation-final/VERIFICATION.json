@@ -1,0 +1,219 @@
+{
+  "product_reference": "913cde8",
+  "tests": {
+    "unique_tests": 691,
+    "passed": 691,
+    "failed": 0,
+    "runs": [
+      {
+        "file": "final.xml",
+        "tests": {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "2",
+          "skipped": "0",
+          "tests": "690",
+          "time": "167.868",
+          "timestamp": "2026-12-08T00:01:49.559821+01:00",
+          "hostname": "local-validation"
+        }
+      },
+      {
+        "file": "windows-launcher-corrected-env.xml",
+        "tests": {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "2",
+          "time": "81.104",
+          "timestamp": "2026-12-08T00:11:28.470888+01:00",
+          "hostname": "local-validation"
+        }
+      },
+      {
+        "file": "integration-final.xml",
+        "tests": {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "42",
+          "time": "17.019",
+          "timestamp": "2026-12-08T00:09:50.338785+01:00",
+          "hostname": "local-validation"
+        }
+      },
+      {
+        "file": "last-checks.xml",
+        "tests": {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "2",
+          "time": "9.694",
+          "timestamp": "2026-12-08T00:18:29.271373+01:00",
+          "hostname": "local-validation"
+        }
+      }
+    ]
+  },
+  "journeys": [
+    [
+      "PASS",
+      "1 nouvel utilisateur: aucun profil -> invite a creer, creation, etat nouveau",
+      "creation OK, CTA evaluation initiale"
+    ],
+    [
+      "PASS",
+      "2 apprenant existant: reprise proposee, donnees reelles",
+      "Reprendre (5 / 6), 373 reponses"
+    ],
+    [
+      "PASS",
+      "3 bibliotheque: recherche, filtre, fiche, lancement cible",
+      "/web/seance.html?exercise=echo&level=1"
+    ],
+    [
+      "PASS",
+      "4 reprise: une seance active reprend a la bonne question",
+      "6 / 6 atteint"
+    ],
+    [
+      "PASS",
+      "5 changement de profil: aucune donnee de l ancien profil, requete obsolete ignoree, onglet synchronise",
+      "OK + sync entre onglets"
+    ],
+    [
+      "PASS",
+      "6 predictions: retour pedagogique d abord, O08 en detail optionnel, jamais appele reseau",
+      "feedback pedagogique observe, aucune mention NN affirmative"
+    ],
+    [
+      "PASS",
+      "7 donnees insuffisantes: abstention honnete",
+      "etats vides OK"
+    ],
+    [
+      "PASS",
+      "8 laboratoire: vue technique, retour a l espace apprenant, routes anciennes",
+      "retour OK, / -> /"
+    ],
+    [
+      "PASS",
+      "9 mobile 390: navigation basse, pas de debordement, cibles tactiles",
+      "OK"
+    ],
+    [
+      "PASS",
+      "10 robustesse: erreur serveur, profil inexistant, hors-ligne, doubles clics",
+      "500 -> reessayer OK; profil fantome -> choix; hors-ligne sans crash"
+    ]
+  ],
+  "evaluations": [
+    {
+      "viewport": "1440x900",
+      "theme": "clair",
+      "answered": 30,
+      "screens": {
+        "choice": 24,
+        "fb-measure": 12,
+        "fb-ko": 15,
+        "fb-ok": 3,
+        "pulsation": 1,
+        "staff": 4,
+        "keyboard": 1
+      },
+      "overflow": 0,
+      "errors": [],
+      "server": {
+        "kind": "evaluation",
+        "status": "terminee",
+        "answered": 30,
+        "total": 30
+      },
+      "headline": "7 réponses justes sur 30"
+    },
+    {
+      "viewport": "390x844",
+      "theme": "sombre",
+      "answered": 30,
+      "screens": {
+        "choice": 24,
+        "fb-measure": 12,
+        "fb-ok": 7,
+        "fb-ko": 11,
+        "pulsation": 1,
+        "staff": 4,
+        "keyboard": 1
+      },
+      "overflow": 0,
+      "errors": [],
+      "server": {
+        "kind": "evaluation",
+        "status": "terminee",
+        "answered": 30,
+        "total": 30
+      },
+      "headline": "14 réponses justes sur 30"
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "sombre",
+      "answered": 30,
+      "screens": {
+        "choice": 24,
+        "fb-measure": 12,
+        "fb-ok": 8,
+        "fb-ko": 10,
+        "pulsation": 1,
+        "staff": 4,
+        "keyboard": 1
+      },
+      "overflow": 0,
+      "errors": [],
+      "server": {
+        "kind": "evaluation",
+        "status": "terminee",
+        "answered": 30,
+        "total": 30
+      },
+      "headline": "13 réponses justes sur 30"
+    },
+    {
+      "viewport": "390x844",
+      "theme": "clair",
+      "answered": 30,
+      "screens": {
+        "choice": 24,
+        "fb-measure": 12,
+        "fb-ko": 14,
+        "fb-ok": 4,
+        "pulsation": 1,
+        "staff": 4,
+        "keyboard": 1
+      },
+      "overflow": 0,
+      "errors": [],
+      "server": {
+        "kind": "evaluation",
+        "status": "terminee",
+        "answered": 30,
+        "total": 30
+      },
+      "headline": "12 réponses justes sur 30"
+    }
+  ],
+  "exercise_capture_checks": {
+    "light": 25,
+    "dark": 25
+  },
+  "a11y_checked_layouts": 84,
+  "preexisting_a11y_limit": "Small inline laboratoire link on Aujourd’hui/Progression, unchanged from Claude reference",
+  "screenshot_note": "27/28 exact pairs. Remaining History dark1440:133 glyph-edge pixels differ; manually inspected, no content or layout difference.",
+  "author_and_verifier": "Codex; Claude product reference and handoffs preserved; no new independent review",
+  "no_new_training_campaign": true,
+  "kaggle_untouched": true,
+  "other_experiments_interrupted": false
+}

@@ -1,0 +1,70 @@
+﻿cohort,input_scope,mean_fit_seconds,metric,model,n_seeds,representation,sd,split,task,value
+C,same representation within this table,5.597846699994989,mae,tabm/embedded,1,aggregate,,validation sélectionnée,performance,0.06006602223427818
+C,same representation within this table,5.397675299958792,mae,tabm/plain,1,aggregate,,validation sélectionnée,performance,0.06150499735969132
+C,,2.42330739996396,mae,forest/0,1,aggregate,,validation sélectionnée,performance,0.06310726582259053
+C,,2.4728446999797598,mae,forest/1,1,aggregate,,validation sélectionnée,performance,0.06319315622751319
+C,,1.0645087000448257,mae,histgb/0,1,aggregate,,validation sélectionnée,performance,0.06382356564393633
+C,,1.0596670999657363,mae,histgb/1,1,aggregate,,validation sélectionnée,performance,0.06350206732481051
+C,,0.15177769999718294,mae,ridge/0,1,aggregate,,validation sélectionnée,performance,0.06472228467464447
+C,,0.04854220000561327,mae,ridge/1,1,aggregate,,validation sélectionnée,performance,0.06391344219446182
+C,,8.486495500023011,mae,forest/0,1,ordered,,validation sélectionnée,performance,0.06276993769022442
+C,,0.40890959999524057,mae,ridge/0,1,ordered,,validation sélectionnée,performance,0.11645092070102692
+C,,0.24558509996859357,mae,ridge/1,1,ordered,,validation sélectionnée,performance,0.09762502461671829
+F,same representation within this table,8.242758799984585,mae,tabm/plain,1,aggregate,,validation sélectionnée,skills,0.04910499279437218
+C,same causal source window; neural encoding differs from tabular representation,,mae,performance,3,GRU ordered sequence HSCT,0.002346420445145874,validation sélectionnée,performance,0.06228951116402944
+C,same causal source window; neural encoding differs from tabular representation,,mae,skills,3,GRU ordered sequence HSCT,0.0006597128008795373,validation sélectionnée,skills,0.0668615847826004
+C,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,skills,3,GRU ordered sequence HSCT,0.025257127054294462,validation sélectionnée,weakness_derived,0.6247393768036732
+C,same causal source window; neural encoding differs from tabular representation,,log_loss,success,3,GRU ordered sequence HSCT,0.009700444278725089,validation sélectionnée,success,0.11828527358885249
+C,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,weakness,3,GRU ordered sequence HSCT,0.054328728293043124,validation sélectionnée,weakness,0.5063576265506863
+C,same causal source window; neural encoding differs from tabular representation,,mae,mt_direct,3,GRU ordered sequence HSCT,0.0022371651764739953,validation sélectionnée,performance,0.06298839176694553
+C,same causal source window; neural encoding differs from tabular representation,,mae,mt_direct,3,GRU ordered sequence HSCT,0.002041460964710031,validation sélectionnée,skills,0.07724775622288386
+C,same causal source window; neural encoding differs from tabular representation,,log_loss,mt_direct,3,GRU ordered sequence HSCT,0.004260965087683276,validation sélectionnée,success,0.12720509100902475
+C,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_direct,3,GRU ordered sequence HSCT,0.00693388673237636,validation sélectionnée,weakness,0.539525206107116
+C,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_direct,3,GRU ordered sequence HSCT,0.026489586988343552,validation sélectionnée,weakness_derived,0.5511275850128227
+C,same causal source window; neural encoding differs from tabular representation,,mae,mt_derived,3,GRU ordered sequence HSCT,0.002336252840888226,validation sélectionnée,performance,0.06351554145415624
+C,same causal source window; neural encoding differs from tabular representation,,mae,mt_derived,3,GRU ordered sequence HSCT,0.005131454335443015,validation sélectionnée,skills,0.0765824019908905
+C,same causal source window; neural encoding differs from tabular representation,,log_loss,mt_derived,3,GRU ordered sequence HSCT,0.002680641822393683,validation sélectionnée,success,0.13074856872095322
+C,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_derived,3,GRU ordered sequence HSCT,0.0571270654526381,validation sélectionnée,weakness,0.5484066236054651
+C,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_derived,3,GRU ordered sequence HSCT,0.0571270654526381,validation sélectionnée,weakness_derived,0.5484066236054651
+E,same causal source window; neural encoding differs from tabular representation,,mae,performance,3,GRU ordered sequence HSCT,0.0029198822021063394,validation sélectionnée,performance,0.06754689166943233
+E,same causal source window; neural encoding differs from tabular representation,,mae,skills,3,GRU ordered sequence HSCT,0.00035274545777918425,validation sélectionnée,skills,0.07499203830957413
+E,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,skills,3,GRU ordered sequence HSCT,0.022140007531034837,validation sélectionnée,weakness_derived,0.573830432585642
+E,same causal source window; neural encoding differs from tabular representation,,log_loss,success,3,GRU ordered sequence HSCT,0.004858931805157718,validation sélectionnée,success,0.10181159651212301
+E,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,weakness,3,GRU ordered sequence HSCT,0.041515059887093,validation sélectionnée,weakness,0.4389072520270079
+E,same causal source window; neural encoding differs from tabular representation,,mae,mt_direct,3,GRU ordered sequence HSCT,0.0036527537258657893,validation sélectionnée,performance,0.06717028717199962
+E,same causal source window; neural encoding differs from tabular representation,,mae,mt_direct,3,GRU ordered sequence HSCT,0.0055133676272777704,validation sélectionnée,skills,0.08446153253316879
+E,same causal source window; neural encoding differs from tabular representation,,log_loss,mt_direct,3,GRU ordered sequence HSCT,0.004358284322007612,validation sélectionnée,success,0.10858633975595833
+E,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_direct,3,GRU ordered sequence HSCT,0.03680904191831897,validation sélectionnée,weakness,0.5104499260332553
+E,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_direct,3,GRU ordered sequence HSCT,0.07315112387338574,validation sélectionnée,weakness_derived,0.4971310125489692
+E,same causal source window; neural encoding differs from tabular representation,,mae,mt_derived,3,GRU ordered sequence HSCT,0.004713696232855142,validation sélectionnée,performance,0.0664210394024849
+E,same causal source window; neural encoding differs from tabular representation,,mae,mt_derived,3,GRU ordered sequence HSCT,0.005958062423581186,validation sélectionnée,skills,0.08177703619003296
+E,same causal source window; neural encoding differs from tabular representation,,log_loss,mt_derived,3,GRU ordered sequence HSCT,0.004565726445979883,validation sélectionnée,success,0.11269147716646825
+E,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_derived,3,GRU ordered sequence HSCT,0.04811345577811442,validation sélectionnée,weakness,0.5205193590814506
+E,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_derived,3,GRU ordered sequence HSCT,0.04811345577811442,validation sélectionnée,weakness_derived,0.5205193590814506
+F,same causal source window; neural encoding differs from tabular representation,,mae,performance,3,GRU ordered sequence HSCT,0.001840447261837682,validation sélectionnée,performance,0.08045273770888646
+F,same causal source window; neural encoding differs from tabular representation,,mae,skills,3,GRU ordered sequence HSCT,0.0006089651618550788,validation sélectionnée,skills,0.04939047247171402
+F,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,skills,3,GRU ordered sequence HSCT,0.0036092605142804724,validation sélectionnée,weakness_derived,0.9908292591930036
+F,same causal source window; neural encoding differs from tabular representation,,log_loss,success,3,GRU ordered sequence HSCT,0.015099562249390784,validation sélectionnée,success,0.5003885456011162
+F,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,weakness,3,GRU ordered sequence HSCT,0.0010071175348259442,validation sélectionnée,weakness,0.9902716276367135
+F,same causal source window; neural encoding differs from tabular representation,,mae,mt_direct,3,GRU ordered sequence HSCT,0.0013299015186863244,validation sélectionnée,performance,0.07983522862195969
+F,same causal source window; neural encoding differs from tabular representation,,mae,mt_direct,3,GRU ordered sequence HSCT,0.0022386494519288334,validation sélectionnée,skills,0.052039927492539086
+F,same causal source window; neural encoding differs from tabular representation,,log_loss,mt_direct,3,GRU ordered sequence HSCT,0.008935631337356129,validation sélectionnée,success,0.49353116067481273
+F,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_direct,3,GRU ordered sequence HSCT,0.0010179279965633415,validation sélectionnée,weakness,0.9856127172601102
+F,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_direct,3,GRU ordered sequence HSCT,0.0020197077364553953,validation sélectionnée,weakness_derived,0.9873577647367386
+F,same causal source window; neural encoding differs from tabular representation,,mae,mt_derived,3,GRU ordered sequence HSCT,0.0023875549836157735,validation sélectionnée,performance,0.08161320040623347
+F,same causal source window; neural encoding differs from tabular representation,,mae,mt_derived,3,GRU ordered sequence HSCT,0.00012895192693539615,validation sélectionnée,skills,0.05179054041703542
+F,same causal source window; neural encoding differs from tabular representation,,log_loss,mt_derived,3,GRU ordered sequence HSCT,0.005313946524047853,validation sélectionnée,success,0.49429104481745584
+F,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_derived,3,GRU ordered sequence HSCT,0.00303210054354197,validation sélectionnée,weakness,0.9896839627313642
+F,same causal source window; neural encoding differs from tabular representation,,f1_macro_labels,mt_derived,3,GRU ordered sequence HSCT,0.00303210054354197,validation sélectionnée,weakness_derived,0.9896839627313642
+F ancien /1000,,,mae,GRU supervisé,1,GRU ordered sequence HSCT,,confirmation historique déjà consultée,skills,0.05163116380572319
+F ancien /1000,,,mae,HistGB,1,GRU ordered sequence HSCT,,confirmation historique déjà consultée,skills,0.050337403899052516
+SingPAD phase7,Each condition has its own representation; not equal-information contrasts,,log_loss,gru,3,historical gru,0.0055173518018069665,test historique consulté,success,0.5178192101914464
+SingPAD phase7,Each condition has its own representation; not equal-information contrasts,,log_loss,unordered,3,historical unordered,0.005311234905558655,test historique consulté,success,0.520367687656024
+SingPAD phase7,Each condition has its own representation; not equal-information contrasts,,log_loss,recent3,3,historical recent3,0.004493025500003286,test historique consulté,success,0.5216182955207979
+SingPAD phase7,Each condition has its own representation; not equal-information contrasts,,log_loss,attention,3,historical attention,0.005234470589237761,test historique consulté,success,0.5182101599556524
+SingPAD phase7,Each condition has its own representation; not equal-information contrasts,,log_loss,no_concept_embedding,3,historical no_concept_embedding,0.0033251709683345568,test historique consulté,success,0.5212389412310549
+SingPAD phase7,Each condition has its own representation; not equal-information contrasts,,log_loss,past_gaps,3,historical past_gaps,0.005528572900219814,test historique consulté,success,0.5181822879590636
+SingPAD phase6,"Earlier training protocol, kept separate from phase7",,log_loss,dkt,3,historical dkt,0.004894951396555727,test historique consulté,success,0.5181315833696699
+SingPAD phase6,"Earlier training protocol, kept separate from phase7",,log_loss,enhanced_gru,3,historical enhanced_gru,0.005355667166370712,test historique consulté,success,0.5176808605908806
+SingPAD phase6,"Earlier training protocol, kept separate from phase7",,log_loss,item_attention,3,historical item_attention,0.0041820722580455045,test historique consulté,success,0.5176969427618032
+SingPAD phase7,,,log_loss,ML choisi sur validation,3,historical9 features,0.004712492147647524,test historique consulté,success,0.5241883529787144

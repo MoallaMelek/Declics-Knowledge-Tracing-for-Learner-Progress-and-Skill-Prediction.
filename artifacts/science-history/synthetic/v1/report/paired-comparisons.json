@@ -1,0 +1,2230 @@
+[
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "A",
+      "condition": "H",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "standard"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.007925935403812302,
+    "learner_bootstrap_ci95": [
+      0.0034041839309718693,
+      0.012724983793302724
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "A",
+      "condition": "HC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.008390225158400813,
+    "learner_bootstrap_ci95": [
+      0.003414220295530503,
+      0.013549485852660508
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "A",
+      "condition": "HS",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.005176644640948422,
+    "learner_bootstrap_ci95": [
+      0.00040262562001631405,
+      0.010054011374673233
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "A",
+      "condition": "HSC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00668475378157258,
+    "learner_bootstrap_ci95": [
+      0.0014415746795487675,
+      0.011966702783058208
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "A",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual",
+        "time"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0061293044460166,
+    "learner_bootstrap_ci95": [
+      0.0010989642981800987,
+      0.01096316683045917
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "A",
+      "condition": "HT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00729898045413673,
+    "learner_bootstrap_ci95": [
+      0.0025081656343311906,
+      0.012288845587873952
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "B",
+      "condition": "H",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "standard"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.010405025507724224,
+    "learner_bootstrap_ci95": [
+      0.00629926074970594,
+      0.014753254503054437
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "B",
+      "condition": "HC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.008901860156372088,
+    "learner_bootstrap_ci95": [
+      0.005184696138333623,
+      0.012733226795419585
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "B",
+      "condition": "HS",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.014431950664637806,
+    "learner_bootstrap_ci95": [
+      0.01018754024275021,
+      0.0190900013198154
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "B",
+      "condition": "HSC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.011544963878072544,
+    "learner_bootstrap_ci95": [
+      0.007150252363422775,
+      0.015977619946271893
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "B",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual",
+        "time"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.014016295918213816,
+    "learner_bootstrap_ci95": [
+      0.009677543371575757,
+      0.018597945037776138
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "B",
+      "condition": "HT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.009536925452900238,
+    "learner_bootstrap_ci95": [
+      0.0056168031850512175,
+      0.013697668683189274
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "H",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "standard"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.008592181261461827,
+    "learner_bootstrap_ci95": [
+      0.0036242717203290274,
+      0.013882811355728917
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0025588874431577853,
+    "learner_bootstrap_ci95": [
+      -0.0008260382489535004,
+      0.006308272834074584
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HS",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00689897936916537,
+    "learner_bootstrap_ci95": [
+      0.0026515938198167634,
+      0.011189358729182267
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00038085448016854986,
+    "learner_bootstrap_ci95": [
+      -0.0032321918767433872,
+      0.0037953982403006142
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual",
+        "time"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.001110599982806828,
+    "learner_bootstrap_ci95": [
+      -0.002528502557912713,
+      0.005040890798977052
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00719177165819758,
+    "learner_bootstrap_ci95": [
+      0.0027510985752463575,
+      0.011683148429569041
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "D",
+      "condition": "H",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "standard"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.007579517030846241,
+    "learner_bootstrap_ci95": [
+      0.003355841908873958,
+      0.011801793455510093
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "D",
+      "condition": "HC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00146209147379659,
+    "learner_bootstrap_ci95": [
+      -0.0030292035612299968,
+      0.0058295319837819775
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "D",
+      "condition": "HS",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.003922825490431547,
+    "learner_bootstrap_ci95": [
+      -0.0002333602423773702,
+      0.008212886409459552
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "D",
+      "condition": "HSC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00042479245933797343,
+    "learner_bootstrap_ci95": [
+      -0.003828611068875245,
+      0.0047256179751236005
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "D",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual",
+        "time"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0031714109320041205,
+    "learner_bootstrap_ci95": [
+      -0.0012813665933396352,
+      0.00764640650308489
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "D",
+      "condition": "HT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.007857213300495462,
+    "learner_bootstrap_ci95": [
+      0.003276964449250298,
+      0.012254345668834609
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "E",
+      "condition": "H",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "standard"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.029831415849430446,
+    "learner_bootstrap_ci95": [
+      0.018280488429987998,
+      0.04319917558668367
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "E",
+      "condition": "HC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.003601828196213487,
+    "learner_bootstrap_ci95": [
+      -0.0005555589819590976,
+      0.008095298807682658
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "E",
+      "condition": "HS",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.02264460528617646,
+    "learner_bootstrap_ci95": [
+      0.013622493930998913,
+      0.03271101521893741
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "E",
+      "condition": "HSC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.005309636694063235,
+    "learner_bootstrap_ci95": [
+      0.0007606888836903165,
+      0.009747982543710653
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "E",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual",
+        "time"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0044672558402631245,
+    "learner_bootstrap_ci95": [
+      -0.0002665099190213594,
+      0.009180259984246462
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "E",
+      "condition": "HT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.02978670091065754,
+    "learner_bootstrap_ci95": [
+      0.018771635798736884,
+      0.041773985880780844
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "F",
+      "condition": "H",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "standard"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0019400576024707595,
+    "learner_bootstrap_ci95": [
+      -0.0024344618863978394,
+      0.006083615419406573
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "F",
+      "condition": "HC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.001793717779015662,
+    "learner_bootstrap_ci95": [
+      -0.0025195037869019843,
+      0.006036185746963623
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "F",
+      "condition": "HS",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": -0.0005870322699396627,
+    "learner_bootstrap_ci95": [
+      -0.0048058952283809514,
+      0.0035945255542552505
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "F",
+      "condition": "HSC",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0016733047729530033,
+    "learner_bootstrap_ci95": [
+      -0.0027911383103938502,
+      0.0062358845459437855
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "F",
+      "condition": "HT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "core",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00031112367570698045,
+    "learner_bootstrap_ci95": [
+      -0.0038223322670669765,
+      0.004629461255249458
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 1,
+      "tag": "history",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.00010964943769391722,
+    "learner_bootstrap_ci95": [
+      -0.0036584357485223177,
+      0.0038323114186815488
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 10,
+      "tag": "history",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0010017117981524898,
+    "learner_bootstrap_ci95": [
+      -0.0027261995088862117,
+      0.004780270631628224
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "history",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.001110599982806828,
+    "learner_bootstrap_ci95": [
+      -0.002528502557912713,
+      0.005040890798977052
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 4,
+      "tag": "history",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.0005435748379783134,
+    "learner_bootstrap_ci95": [
+      -0.003145020468278333,
+      0.004258526515244784
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 50,
+      "tag": "history",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": -0.0011321672111850528,
+    "learner_bootstrap_ci95": [
+      -0.004665744285419716,
+      0.002336272211715546
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "no-mask",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": false,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.001717841119373305,
+    "learner_bootstrap_ci95": [
+      -0.001862431827002494,
+      0.005190447468464147
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 100,
+      "history": 20,
+      "tag": "population",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.01801763040129603,
+    "learner_bootstrap_ci95": [
+      0.009278775835446012,
+      0.02697693218056887
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 1000,
+      "history": 20,
+      "tag": "population",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.002305227464396155,
+    "learner_bootstrap_ci95": [
+      -0.001237306133941353,
+      0.005894305930057667
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "population",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.001110599982806828,
+    "learner_bootstrap_ci95": [
+      -0.002528502557912713,
+      0.005040890798977052
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 5000,
+      "history": 20,
+      "tag": "population",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced",
+        "residual"
+      ],
+      "epochs": 14,
+      "shuffle": false,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.002157232695644817,
+    "learner_bootstrap_ci95": [
+      -0.0006619349210704964,
+      0.005073481350345683
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  },
+  {
+    "config": {
+      "version": "synthetic-musical-longitudinal-v1",
+      "regime": "C",
+      "condition": "HSCT",
+      "train_n": 500,
+      "history": 20,
+      "tag": "shuffled",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "variants": [
+        "enhanced"
+      ],
+      "epochs": 14,
+      "shuffle": true,
+      "mask_features": true,
+      "train_times": [
+        9,
+        19,
+        39,
+        59,
+        79,
+        99
+      ],
+      "test_times": [
+        59
+      ],
+      "ml": true
+    },
+    "delta_mae_left_minus_right": 0.002315346158714563,
+    "learner_bootstrap_ci95": [
+      -0.0015254252629370753,
+      0.006124475022933599
+    ],
+    "n_learners": 200,
+    "left": [
+      "gru_enhanced_s42",
+      "gru_enhanced_s43",
+      "gru_enhanced_s44"
+    ],
+    "right": [
+      "histgb"
+    ],
+    "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+  }
+]

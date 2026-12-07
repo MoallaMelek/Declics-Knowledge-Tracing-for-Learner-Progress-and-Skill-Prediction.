@@ -1,0 +1,24 @@
+{
+  "provenance": "SYNTHETIC",
+  "n_complete_cells": 46,
+  "n_core_cells": 35,
+  "n_dl_checkpoints": 207,
+  "n_secondary_checkpoints": 12,
+  "n_ml_checkpoints": 217,
+  "n_generated_learners": 15100,
+  "secondary_regimes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "cross_regime_new_test_learners": 1600,
+  "primary_comparator": "fixed HistGradientBoosting at the same information condition; all other controls also reported",
+  "limitations": [
+    "Generated parameters are hypotheses, not human calibration.",
+    "A-H are intended mechanisms; their observed dominance must be checked, not assumed.",
+    "Seeds are optimization variability on one synthetic test population per regime, not independent human studies.",
+    "Current known item identity can make structural features redundant on seen exercises.",
+    "No practical human effect threshold or multiplicity-corrected discovery claim."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "review_required_on_tested_examples",
+  "producer_implementations_preserved": true,
+  "optical_reference_accepted": false,
+  "symbolic_connector_available": true,
+  "tests": [
+    {
+      "input": "data\\samples\\synthetic_staff.png",
+      "status": "review_required",
+      "score_events": 0,
+      "pages": 1
+    },
+    {
+      "input": "data\\samples\\images.png",
+      "status": "review_required",
+      "score_events": 0,
+      "pages": 1
+    }
+  ],
+  "evidence_sha256": "669ea02815d3adfd9216bef79fa3cc10c987e0dfcfb0130e2451698775e946cd",
+  "limitation": "Tested optical outputs require review; symbolic imports and PDF previews are not optical OMR results."
+}

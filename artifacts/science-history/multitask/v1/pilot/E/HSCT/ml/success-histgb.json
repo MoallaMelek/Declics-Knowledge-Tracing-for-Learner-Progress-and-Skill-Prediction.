@@ -1,0 +1,68 @@
+{
+  "metrics": {
+    "success": {
+      "log_loss": 0.0951238029037265,
+      "brier": 0.024539852229036346,
+      "roc_auc": 0.9322916666666666,
+      "pr_auc_average_precision": 0.9968828565554883,
+      "balanced_accuracy": 0.7447916666666667,
+      "precision": 0.979381443298969,
+      "recall": 0.9895833333333334,
+      "f1": 0.9844559585492227,
+      "accuracy": 0.97,
+      "ece": 0.014813193480091075,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 1,
+          "success_rate": 0.0,
+          "probability": 0.05757454548979816
+        },
+        {
+          "low": 0.5,
+          "n": 1,
+          "success_rate": 1.0,
+          "probability": 0.5260543120845447
+        },
+        {
+          "low": 0.6,
+          "n": 2,
+          "success_rate": 0.5,
+          "probability": 0.6467183652774762
+        },
+        {
+          "low": 0.8,
+          "n": 4,
+          "success_rate": 0.75,
+          "probability": 0.8284442119731231
+        },
+        {
+          "low": 0.9,
+          "n": 92,
+          "success_rate": 0.9891304347826086,
+          "probability": 0.9928541906103957
+        }
+      ],
+      "positive_count": 96,
+      "n": 100,
+      "both_classes_present": true,
+      "threshold": 0.65,
+      "confusion": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          95
+        ]
+      ]
+    }
+  },
+  "thresholds": {
+    "success": 0.65
+  },
+  "task": "success",
+  "family": "histgb",
+  "seconds": 9.56072090001544
+}

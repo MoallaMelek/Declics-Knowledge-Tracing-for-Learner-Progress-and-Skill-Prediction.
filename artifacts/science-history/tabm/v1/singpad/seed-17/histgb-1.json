@@ -1,0 +1,75 @@
+{
+  "name": "histgb",
+  "config": 1,
+  "validation": {
+    "concept_group_targets": 57616,
+    "label_weight": 139784.0,
+    "mae": 0.2634019386607908,
+    "rmse": 0.32681701024271337,
+    "log_loss": 0.5543910101447657,
+    "brier": 0.18548019285622264,
+    "mae_note": 0.36138778476978645,
+    "roc_auc": 0.6531326007197316,
+    "pr_auc": 0.822897314770092,
+    "calibration": [
+      {
+        "lower": 0.2,
+        "label_weight": 303.0,
+        "prediction": 0.270446961284135,
+        "observed": 0.2706270627062706
+      },
+      {
+        "lower": 0.3,
+        "label_weight": 1326.0,
+        "prediction": 0.3579305448875799,
+        "observed": 0.38310708898944196
+      },
+      {
+        "lower": 0.4,
+        "label_weight": 4002.0,
+        "prediction": 0.46041013639996775,
+        "observed": 0.46701649175412296
+      },
+      {
+        "lower": 0.5,
+        "label_weight": 10653.0,
+        "prediction": 0.5547266795032257,
+        "observed": 0.5551487843799868
+      },
+      {
+        "lower": 0.6,
+        "label_weight": 22934.0,
+        "prediction": 0.6570927708222762,
+        "observed": 0.6418418069242173
+      },
+      {
+        "lower": 0.7,
+        "label_weight": 47585.0,
+        "prediction": 0.754779522675932,
+        "observed": 0.73207943679731
+      },
+      {
+        "lower": 0.8,
+        "label_weight": 49819.0,
+        "prediction": 0.8463001342283162,
+        "observed": 0.827736405788956
+      },
+      {
+        "lower": 0.9,
+        "label_weight": 3162.0,
+        "prediction": 0.9124663409880304,
+        "observed": 0.9108159392789373
+      }
+    ],
+    "precision": 0.7423389711747035,
+    "recall": 0.9759030241263744,
+    "f1": 0.8432465844478596,
+    "balanced_accuracy": 0.5299781165467317,
+    "threshold": 0.5,
+    "ece": 0.01734367406488858
+  },
+  "seconds": 11.245260099996813,
+  "checkpoint_sha256": "92168f2c48729d45c785adf25d206283d5fb47699c41c658b55697219ec9d2fc",
+  "checkpoint_bytes": 81856,
+  "path": "artifacts\\tabm\\v1\\singpad\\seed-17\\histgb-1.json"
+}

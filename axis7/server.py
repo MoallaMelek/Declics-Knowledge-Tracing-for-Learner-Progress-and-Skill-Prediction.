@@ -272,4 +272,7 @@ app.add_middleware(RevalidateWeb)
 
 from .multimodal.api import router as _multimodal_router
 app.include_router(_multimodal_router)
+from .scientific_integration import router as _scientific_integration_router
+app.include_router(_scientific_integration_router)
+app.add_middleware(O08BodyLimit,max_bytes=131072,prefixes=('/api/science',),label='Scientific integration')
 app.mount('/web',StaticFiles(directory=ROOT/'web'),name='web')

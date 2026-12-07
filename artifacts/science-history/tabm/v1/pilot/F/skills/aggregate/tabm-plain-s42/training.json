@@ -1,0 +1,86 @@
+{
+  "seconds": 8.242758799984585,
+  "parameters": 66656,
+  "epochs": 15,
+  "best_validation": 0.04910499232355505,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8331528901488056,
+      "validation": 0.05999243713915348
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5542702121111133,
+      "validation": 0.06028003871440887
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4854758850731553,
+      "validation": 0.0540747812949121
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.44558585349224616,
+      "validation": 0.05319866376463324
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.42041815337152577,
+      "validation": 0.05318034562747925
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.40106155342494476,
+      "validation": 0.051067518601194024
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3870937446451436,
+      "validation": 0.05091770262923092
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.37444224880100374,
+      "validation": 0.05031418461818248
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.36463375991421626,
+      "validation": 0.04910499232355505
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.35611889257100615,
+      "validation": 0.04988024017773569
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.3514478952894858,
+      "validation": 0.04958937247749418
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.3415737690153878,
+      "validation": 0.04983224096708
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.33562666924575746,
+      "validation": 0.04926946271210909
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.32963298691863635,
+      "validation": 0.05003654710948467
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.32506632817600595,
+      "validation": 0.04960326694184914
+    }
+  ],
+  "process_peak_working_set_bytes": 429993984,
+  "memory_scope": "process cumulative high-water mark; not isolated model allocation",
+  "torch": "2.10.0+cpu"
+}

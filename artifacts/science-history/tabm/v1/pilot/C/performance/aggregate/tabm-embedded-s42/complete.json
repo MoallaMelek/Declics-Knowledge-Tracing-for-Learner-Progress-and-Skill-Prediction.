@@ -1,0 +1,40 @@
+{
+  "regime": "C",
+  "task": "performance",
+  "representation": "aggregate",
+  "config": "embedded",
+  "seed": 42,
+  "kind": "tabm",
+  "metrics": {
+    "performance": {
+      "mae": 0.06006602223427818,
+      "rmse": 0.07620469438379636,
+      "bias": 0.0057125086368506476,
+      "signed_error_quantiles": [
+        -0.18165228383548904,
+        -0.07943947992646962,
+        -0.006779950609479113,
+        0.1047934591268639,
+        0.2041356070014656
+      ],
+      "absolute_error_quantiles": [
+        0.0021225110775782152,
+        0.048615432405165304,
+        0.1278639939153922,
+        0.19836657190102838,
+        0.2041356070014656
+      ]
+    }
+  },
+  "thresholds": {},
+  "seconds": 5.597846699994989,
+  "parameters": 87336,
+  "epochs": 14,
+  "checkpoint_bytes": 358939,
+  "checkpoint_sha256": "b981ba34ae43819d21cc5a6374a2c124bb3c6817d5e3b64c425a93c79c94b7c2",
+  "inference_seconds": 0.01074009999865666,
+  "process_peak_working_set_bytes": 550354944,
+  "information": "HSCT causal history20; aggregate",
+  "split": "validation only",
+  "path": "artifacts\\tabm\\v1\\pilot\\C\\performance\\aggregate\\tabm-embedded-s42"
+}

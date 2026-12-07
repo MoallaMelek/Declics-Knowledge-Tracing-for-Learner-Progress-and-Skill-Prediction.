@@ -168,6 +168,7 @@ def last_connection_attempt():
 
 
 def producer_states(d):
+    from ..scientific_integration import coordination_status
     rows=[r for s in d['sequences'] for r in s['rows']]
     real=[r for r in rows if r.get('coordination_available') and r.get('coordination_provenance')=='real']
     hashes=sorted({r.get('coordination_checkpoint_sha256') for r in real if r.get('coordination_checkpoint_sha256')})
@@ -180,6 +181,8 @@ def producer_states(d):
                    'optical_reference_accepted':optical,'reference_kinds':kinds,
                    'full_symbolic_references':full,'references':len(d['references'])},
             'coordination':{'status':'genuine_features_available' if complete else ('partial_real_features' if real else 'checkpoint_missing'),
+                            'scope':'active Violin AR dataset; cohort-bound model/observations',
+                            'external_urmp_control':coordination_status(),
                             'channels':90,'tensor_shape':[1,90,571],'original_definitions_preserved':True,
                             'trained_model_loaded':bool(hashes),'checkpoint_sha256':hashes,
                             'rows_with_real_coordination':len(real),'rows':len(rows),

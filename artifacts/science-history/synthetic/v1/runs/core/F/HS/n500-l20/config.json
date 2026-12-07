@@ -1,0 +1,31 @@
+{
+  "version": "synthetic-musical-longitudinal-v1",
+  "regime": "F",
+  "condition": "HS",
+  "train_n": 500,
+  "history": 20,
+  "tag": "core",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "variants": [
+    "enhanced"
+  ],
+  "epochs": 14,
+  "shuffle": false,
+  "mask_features": true,
+  "train_times": [
+    9,
+    19,
+    39,
+    59,
+    79,
+    99
+  ],
+  "test_times": [
+    59
+  ],
+  "ml": true
+}

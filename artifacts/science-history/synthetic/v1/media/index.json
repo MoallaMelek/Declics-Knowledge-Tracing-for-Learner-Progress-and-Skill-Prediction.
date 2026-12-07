@@ -1,0 +1,62 @@
+[
+  {
+    "example": 1,
+    "learner": "17068694f36b08d0f7a0",
+    "trial": 1,
+    "exercise": "syn-63aa09796578c424",
+    "directory": "example-01",
+    "provenance": "SYNTHETIC",
+    "audio_origin": "deterministic additive sine synthesis; .25s rendering offset only",
+    "image": "piano roll, not engraved staff notation"
+  },
+  {
+    "example": 2,
+    "learner": "4f3c3b8589c8b618d0d3",
+    "trial": 1,
+    "exercise": "syn-84b0fbfce9dbe977",
+    "directory": "example-02",
+    "provenance": "SYNTHETIC",
+    "audio_origin": "deterministic additive sine synthesis; .25s rendering offset only",
+    "image": "piano roll, not engraved staff notation"
+  },
+  {
+    "example": 3,
+    "learner": "17068694f36b08d0f7a0",
+    "trial": 2,
+    "exercise": "syn-6d195407071ce3fb",
+    "directory": "example-03",
+    "provenance": "SYNTHETIC",
+    "audio_origin": "deterministic additive sine synthesis; .25s rendering offset only",
+    "image": "piano roll, not engraved staff notation"
+  },
+  {
+    "example": 4,
+    "learner": "4f3c3b8589c8b618d0d3",
+    "trial": 2,
+    "exercise": "syn-84b0fbfce9dbe977",
+    "directory": "example-04",
+    "provenance": "SYNTHETIC",
+    "audio_origin": "deterministic additive sine synthesis; .25s rendering offset only",
+    "image": "piano roll, not engraved staff notation"
+  },
+  {
+    "example": 5,
+    "learner": "17068694f36b08d0f7a0",
+    "trial": 3,
+    "exercise": "syn-4c6a2883cfa7ad2a",
+    "directory": "example-05",
+    "provenance": "SYNTHETIC",
+    "audio_origin": "deterministic additive sine synthesis; .25s rendering offset only",
+    "image": "piano roll, not engraved staff notation"
+  },
+  {
+    "example": 6,
+    "learner": "4f3c3b8589c8b618d0d3",
+    "trial": 3,
+    "exercise": "syn-4c6a2883cfa7ad2a",
+    "directory": "example-06",
+    "provenance": "SYNTHETIC",
+    "audio_origin": "deterministic additive sine synthesis; .25s rendering offset only",
+    "image": "piano roll, not engraved staff notation"
+  }
+]

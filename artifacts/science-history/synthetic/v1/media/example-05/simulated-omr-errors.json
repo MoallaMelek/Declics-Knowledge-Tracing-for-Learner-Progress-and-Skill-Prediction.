@@ -1,0 +1,393 @@
+{
+  "reference": {
+    "reference_id": "syn-4c6a2883cfa7ad2a",
+    "revision": "44f2df838c81e0a1a6a4eb9c0d78eb7d8f9fa33277bdb694f9b1099690c6fccd",
+    "source_sha256": "fcc1bb8cefcec9e3333744644c5e541420cf11461b6afb191feeff03386476f1",
+    "kind": "symbolic",
+    "provenance": "SYNTHETIC OMR error simulation, not actual optical producer",
+    "instrument": "violin-monophonic",
+    "events": [
+      {
+        "event_id": "n000",
+        "part_id": "P1",
+        "onset_quarter": 0.0,
+        "duration_quarter": 0.75,
+        "midi": 70,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n001",
+        "part_id": "P1",
+        "onset_quarter": 0.75,
+        "duration_quarter": 0.125,
+        "midi": 69,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n002",
+        "part_id": "P1",
+        "onset_quarter": 1.0,
+        "duration_quarter": 0.5,
+        "midi": 73,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n003",
+        "part_id": "P1",
+        "onset_quarter": 1.5,
+        "duration_quarter": 0.5,
+        "midi": 76,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n004",
+        "part_id": "P1",
+        "onset_quarter": 2.0,
+        "duration_quarter": 0.75,
+        "midi": 78,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n005",
+        "part_id": "P1",
+        "onset_quarter": 2.75,
+        "duration_quarter": 0.25,
+        "midi": 80,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n006",
+        "part_id": "P1",
+        "onset_quarter": 3.0,
+        "duration_quarter": 0.5,
+        "midi": 82,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n007",
+        "part_id": "P1",
+        "onset_quarter": 3.5,
+        "duration_quarter": 0.25,
+        "midi": 82,
+        "voice": "1",
+        "measure": "1",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n008",
+        "part_id": "P1",
+        "onset_quarter": 4.0,
+        "duration_quarter": 0.75,
+        "midi": 70,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n009",
+        "part_id": "P1",
+        "onset_quarter": 4.75,
+        "duration_quarter": 0.25,
+        "midi": 69,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n010",
+        "part_id": "P1",
+        "onset_quarter": 5.0,
+        "duration_quarter": 0.5,
+        "midi": null,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n011",
+        "part_id": "P1",
+        "onset_quarter": 5.5,
+        "duration_quarter": 0.5,
+        "midi": 74,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n013",
+        "part_id": "P1",
+        "onset_quarter": 6.75,
+        "duration_quarter": 0.25,
+        "midi": 80,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n014",
+        "part_id": "P1",
+        "onset_quarter": 7.0,
+        "duration_quarter": 0.5,
+        "midi": 82,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n015",
+        "part_id": "P1",
+        "onset_quarter": 7.5,
+        "duration_quarter": 0.5,
+        "midi": 82,
+        "voice": "1",
+        "measure": "2",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n016",
+        "part_id": "P1",
+        "onset_quarter": 8.0,
+        "duration_quarter": 0.75,
+        "midi": 72,
+        "voice": "1",
+        "measure": "3",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n018",
+        "part_id": "P1",
+        "onset_quarter": 9.0,
+        "duration_quarter": 0.5,
+        "midi": 73,
+        "voice": "1",
+        "measure": "3",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n019",
+        "part_id": "P1",
+        "onset_quarter": 9.5,
+        "duration_quarter": 0.5,
+        "midi": 74,
+        "voice": "1",
+        "measure": "3",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n021",
+        "part_id": "P1",
+        "onset_quarter": 10.75,
+        "duration_quarter": 0.25,
+        "midi": null,
+        "voice": "1",
+        "measure": "3",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n022",
+        "part_id": "P1",
+        "onset_quarter": 11.0,
+        "duration_quarter": 0.5,
+        "midi": 82,
+        "voice": "1",
+        "measure": "3",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n023",
+        "part_id": "P1",
+        "onset_quarter": 11.5,
+        "duration_quarter": 0.5,
+        "midi": 84,
+        "voice": "1",
+        "measure": "3",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n024",
+        "part_id": "P1",
+        "onset_quarter": 12.0,
+        "duration_quarter": 0.75,
+        "midi": 70,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n025",
+        "part_id": "P1",
+        "onset_quarter": 12.75,
+        "duration_quarter": 0.25,
+        "midi": 69,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n026",
+        "part_id": "P1",
+        "onset_quarter": 13.0,
+        "duration_quarter": 0.25,
+        "midi": 73,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n027",
+        "part_id": "P1",
+        "onset_quarter": 13.5,
+        "duration_quarter": 0.5,
+        "midi": 74,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n028",
+        "part_id": "P1",
+        "onset_quarter": 14.0,
+        "duration_quarter": 0.75,
+        "midi": 78,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n029",
+        "part_id": "P1",
+        "onset_quarter": 14.75,
+        "duration_quarter": 0.25,
+        "midi": 80,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n031",
+        "part_id": "P1",
+        "onset_quarter": 15.5,
+        "duration_quarter": 0.5,
+        "midi": 82,
+        "voice": "1",
+        "measure": "4",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n032",
+        "part_id": "P1",
+        "onset_quarter": 16.0,
+        "duration_quarter": 0.75,
+        "midi": null,
+        "voice": "1",
+        "measure": "5",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n033",
+        "part_id": "P1",
+        "onset_quarter": 16.75,
+        "duration_quarter": 0.25,
+        "midi": 69,
+        "voice": "1",
+        "measure": "5",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n034",
+        "part_id": "P1",
+        "onset_quarter": 17.0,
+        "duration_quarter": 0.5,
+        "midi": 73,
+        "voice": "1",
+        "measure": "5",
+        "occurrence": 1
+      },
+      {
+        "event_id": "n035",
+        "part_id": "P1",
+        "onset_quarter": 17.5,
+        "duration_quarter": 0.5,
+        "midi": 74,
+        "voice": "1",
+        "measure": "5",
+        "occurrence": 1
+      }
+    ],
+    "tempos": [
+      {
+        "quarter": 0.0,
+        "bpm": 105.0,
+        "verified": true
+      },
+      {
+        "quarter": 9.0,
+        "bpm": 138.6,
+        "verified": true
+      }
+    ],
+    "warnings": [
+      "Simulated uncertain reference: review required; source revision retained only as parent identity"
+    ],
+    "scope": "generated_written_order_with_repeated_motif"
+  },
+  "changes": [
+    {
+      "event": "n001",
+      "error": "duration"
+    },
+    {
+      "event": "n003",
+      "error": "pitch"
+    },
+    {
+      "event": "n007",
+      "error": "duration"
+    },
+    {
+      "event": "n012",
+      "error": "missing_note"
+    },
+    {
+      "event": "n016",
+      "error": "pitch"
+    },
+    {
+      "event": "n017",
+      "error": "missing_note"
+    },
+    {
+      "event": "n020",
+      "error": "missing_note"
+    },
+    {
+      "event": "n023",
+      "error": "pitch"
+    },
+    {
+      "event": "n026",
+      "error": "duration"
+    },
+    {
+      "event": "n030",
+      "error": "missing_note"
+    }
+  ],
+  "status": "review_required",
+  "provenance": "synthetic",
+  "uncertainty": "not calibrated optical confidence"
+}

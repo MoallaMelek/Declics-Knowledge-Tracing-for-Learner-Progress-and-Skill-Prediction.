@@ -1,0 +1,6 @@
+{
+  "native_events": 36,
+  "xml_events_after_tie_splitting": 36,
+  "duration_conserved": true,
+  "native_serializer": "unchanged colleague omr.music.musicxml/write_musicxml and midi/write_midi"
+}

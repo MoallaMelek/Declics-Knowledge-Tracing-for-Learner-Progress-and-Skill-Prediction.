@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "regime": "C",
+      "selected": "mt_direct",
+      "performance_mae": 0.06298839176694553,
+      "specialist_performance_mae": 0.06228951116402944,
+      "skill_mae": 0.07724775622288386,
+      "specialist_skill_mae": 0.0668615847826004,
+      "weakness_macro_f1": 0.539525206107116,
+      "specialist_weakness_macro_f1": 0.5063576265506863,
+      "success_logloss": 0.12720509100902475,
+      "specialist_success_logloss": 0.11828527358885249,
+      "best_ml_skill_mae": 0.06294723466718428,
+      "best_ml_weak_f1": 0.6481754481754481,
+      "skill_improvement_seeds": 0,
+      "favourable": false
+    },
+    {
+      "regime": "E",
+      "selected": "mt_derived",
+      "performance_mae": 0.0664210394024849,
+      "specialist_performance_mae": 0.06754689166943233,
+      "skill_mae": 0.08177703619003296,
+      "specialist_skill_mae": 0.07499203830957413,
+      "weakness_macro_f1": 0.5205193590814506,
+      "specialist_weakness_macro_f1": 0.4389072520270079,
+      "success_logloss": 0.11269147716646825,
+      "specialist_success_logloss": 0.10181159651212301,
+      "best_ml_skill_mae": 0.07351402362855097,
+      "best_ml_weak_f1": 0.6392886683209263,
+      "skill_improvement_seeds": 0,
+      "favourable": false
+    },
+    {
+      "regime": "F",
+      "selected": "mt_direct",
+      "performance_mae": 0.07983522862195969,
+      "specialist_performance_mae": 0.08045273770888646,
+      "skill_mae": 0.052039927492539086,
+      "specialist_skill_mae": 0.04939047247171402,
+      "weakness_macro_f1": 0.9856127172601102,
+      "specialist_weakness_macro_f1": 0.9902716276367135,
+      "success_logloss": 0.49353116067481273,
+      "specialist_success_logloss": 0.5003885456011162,
+      "best_ml_skill_mae": 0.05252838305807795,
+      "best_ml_weak_f1": 0.9966159052453468,
+      "skill_improvement_seeds": 0,
+      "favourable": false
+    }
+  ],
+  "selected": {
+    "C": "mt_direct",
+    "E": "mt_derived",
+    "F": "mt_direct"
+  },
+  "favourable": false,
+  "decision": "stop_automatic_expansion; assess one gradient-justified correction or retain specialists",
+  "test_accessed": false
+}

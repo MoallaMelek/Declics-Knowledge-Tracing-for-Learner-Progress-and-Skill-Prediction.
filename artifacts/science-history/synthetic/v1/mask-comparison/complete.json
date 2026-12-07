@@ -1,0 +1,329 @@
+{
+  "results": {
+    "0.0": {
+      "masked_s42": {
+        "mae": 0.0642889142036438,
+        "rmse": 0.0813739001750946,
+        "learner_bootstrap_mae_ci95": [
+          0.05766820916905999,
+          0.07117606494575739
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s43": {
+        "mae": 0.06272304803133011,
+        "rmse": 0.07949824631214142,
+        "learner_bootstrap_mae_ci95": [
+          0.05633431132882834,
+          0.06966151650995016
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s44": {
+        "mae": 0.06527840346097946,
+        "rmse": 0.08180640637874603,
+        "learner_bootstrap_mae_ci95": [
+          0.058598671853542325,
+          0.07217046860605478
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s42": {
+        "mae": 0.06382348388433456,
+        "rmse": 0.08031716197729111,
+        "learner_bootstrap_mae_ci95": [
+          0.05733111258596182,
+          0.07097491789609194
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s43": {
+        "mae": 0.06579584628343582,
+        "rmse": 0.08215589821338654,
+        "learner_bootstrap_mae_ci95": [
+          0.05913876825943589,
+          0.07247650809586048
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s44": {
+        "mae": 0.0633661299943924,
+        "rmse": 0.0809871032834053,
+        "learner_bootstrap_mae_ci95": [
+          0.05682785948738456,
+          0.0706037910655141
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "paired_masked_minus_unmasked": {
+        "delta_mae_left_minus_right": -0.00023169930500444025,
+        "learner_bootstrap_ci95": [
+          -0.0014962209796067327,
+          0.001089191398932598
+        ],
+        "n_learners": 200,
+        "left": [
+          "masked_s42",
+          "masked_s43",
+          "masked_s44"
+        ],
+        "right": [
+          "unmasked_s42",
+          "unmasked_s43",
+          "unmasked_s44"
+        ],
+        "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+      }
+    },
+    "0.3": {
+      "masked_s42": {
+        "mae": 0.06732740998268127,
+        "rmse": 0.08385900408029556,
+        "learner_bootstrap_mae_ci95": [
+          0.06059213541448116,
+          0.0743015618994832
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s43": {
+        "mae": 0.06550028175115585,
+        "rmse": 0.08248541504144669,
+        "learner_bootstrap_mae_ci95": [
+          0.05872582858428359,
+          0.07235103193670511
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s44": {
+        "mae": 0.0683479979634285,
+        "rmse": 0.08606959879398346,
+        "learner_bootstrap_mae_ci95": [
+          0.061436607223004105,
+          0.07549587581306696
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s42": {
+        "mae": 0.06853602081537247,
+        "rmse": 0.08417671173810959,
+        "learner_bootstrap_mae_ci95": [
+          0.06190849933773279,
+          0.0756532797589898
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s43": {
+        "mae": 0.06934183835983276,
+        "rmse": 0.08662734180688858,
+        "learner_bootstrap_mae_ci95": [
+          0.06241283547133207,
+          0.07631387803703546
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s44": {
+        "mae": 0.07023217529058456,
+        "rmse": 0.08844217658042908,
+        "learner_bootstrap_mae_ci95": [
+          0.06283467542380095,
+          0.07809840701520443
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "paired_masked_minus_unmasked": {
+        "delta_mae_left_minus_right": -0.0023114497307687998,
+        "learner_bootstrap_ci95": [
+          -0.004525380395352841,
+          -0.0001968844127986817
+        ],
+        "n_learners": 200,
+        "left": [
+          "masked_s42",
+          "masked_s43",
+          "masked_s44"
+        ],
+        "right": [
+          "unmasked_s42",
+          "unmasked_s43",
+          "unmasked_s44"
+        ],
+        "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+      }
+    },
+    "0.6": {
+      "masked_s42": {
+        "mae": 0.07109146565198898,
+        "rmse": 0.08655746281147003,
+        "learner_bootstrap_mae_ci95": [
+          0.06425449997186661,
+          0.07807591557502747
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s43": {
+        "mae": 0.06901319324970245,
+        "rmse": 0.08590540289878845,
+        "learner_bootstrap_mae_ci95": [
+          0.062399973161518574,
+          0.07595983948558568
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s44": {
+        "mae": 0.07394718378782272,
+        "rmse": 0.09204044938087463,
+        "learner_bootstrap_mae_ci95": [
+          0.06679720375686884,
+          0.08128845673054456
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s42": {
+        "mae": 0.06978243589401245,
+        "rmse": 0.086464062333107,
+        "learner_bootstrap_mae_ci95": [
+          0.06315403152257204,
+          0.07669734042137862
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s43": {
+        "mae": 0.07450170814990997,
+        "rmse": 0.09196646511554718,
+        "learner_bootstrap_mae_ci95": [
+          0.06735874060541391,
+          0.08180951010435819
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s44": {
+        "mae": 0.07438081502914429,
+        "rmse": 0.09352041780948639,
+        "learner_bootstrap_mae_ci95": [
+          0.0670985035598278,
+          0.08261688277125359
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "paired_masked_minus_unmasked": {
+        "delta_mae_left_minus_right": -0.0015377071686089039,
+        "learner_bootstrap_ci95": [
+          -0.004212146485224366,
+          0.001162808062508701
+        ],
+        "n_learners": 200,
+        "left": [
+          "masked_s42",
+          "masked_s43",
+          "masked_s44"
+        ],
+        "right": [
+          "unmasked_s42",
+          "unmasked_s43",
+          "unmasked_s44"
+        ],
+        "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+      }
+    },
+    "1.0": {
+      "masked_s42": {
+        "mae": 0.07912126183509827,
+        "rmse": 0.09768771380186081,
+        "learner_bootstrap_mae_ci95": [
+          0.07093157097697259,
+          0.08760929517447948
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s43": {
+        "mae": 0.07929687201976776,
+        "rmse": 0.09654148668050766,
+        "learner_bootstrap_mae_ci95": [
+          0.07179201655089855,
+          0.08661119882017373
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "masked_s44": {
+        "mae": 0.08796197921037674,
+        "rmse": 0.10697285830974579,
+        "learner_bootstrap_mae_ci95": [
+          0.08010255172848701,
+          0.09603003654628992
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s42": {
+        "mae": 0.07578779757022858,
+        "rmse": 0.09346187114715576,
+        "learner_bootstrap_mae_ci95": [
+          0.06867032274603843,
+          0.08339538052678107
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s43": {
+        "mae": 0.07933018356561661,
+        "rmse": 0.09741956740617752,
+        "learner_bootstrap_mae_ci95": [
+          0.07179199308156967,
+          0.08715281169861555
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "unmasked_s44": {
+        "mae": 0.07641137391328812,
+        "rmse": 0.09331975877285004,
+        "learner_bootstrap_mae_ci95": [
+          0.06916078180074692,
+          0.0836962591856718
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "paired_masked_minus_unmasked": {
+        "delta_mae_left_minus_right": 0.004950250964611769,
+        "learner_bootstrap_ci95": [
+          0.0011894904862856492,
+          0.00844300496391952
+        ],
+        "n_learners": 200,
+        "left": [
+          "masked_s42",
+          "masked_s43",
+          "masked_s44"
+        ],
+        "right": [
+          "unmasked_s42",
+          "unmasked_s43",
+          "unmasked_s44"
+        ],
+        "inference": "descriptive paired interval; no multiplicity correction or human practical-effect threshold"
+      }
+    }
+  },
+  "scope": "Secondary frozen-model diagnostic. Random observation deletion on the same C test people and truth. No refitting on stress data."
+}

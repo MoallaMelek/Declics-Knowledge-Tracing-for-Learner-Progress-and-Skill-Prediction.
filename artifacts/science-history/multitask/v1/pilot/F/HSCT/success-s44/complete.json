@@ -1,0 +1,103 @@
+{
+  "regime": "F",
+  "condition": "HSCT",
+  "mode": "success",
+  "seed": 44,
+  "metrics": {
+    "success": {
+      "log_loss": 0.49868591180670063,
+      "brier": 0.1602801013534503,
+      "roc_auc": 0.765625,
+      "pr_auc_average_precision": 0.7203683601349031,
+      "balanced_accuracy": 0.7362132352941176,
+      "precision": 0.8095238095238095,
+      "recall": 0.53125,
+      "f1": 0.6415094339622641,
+      "accuracy": 0.81,
+      "ece": 0.06892626136541369,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 3,
+          "success_rate": 0.0,
+          "probability": 0.08971011638641357
+        },
+        {
+          "low": 0.1,
+          "n": 34,
+          "success_rate": 0.17647058823529413,
+          "probability": 0.14902158081531525
+        },
+        {
+          "low": 0.2,
+          "n": 28,
+          "success_rate": 0.21428571428571427,
+          "probability": 0.25043585896492004
+        },
+        {
+          "low": 0.3,
+          "n": 8,
+          "success_rate": 0.25,
+          "probability": 0.33996373414993286
+        },
+        {
+          "low": 0.4,
+          "n": 11,
+          "success_rate": 0.36363636363636365,
+          "probability": 0.44908463954925537
+        },
+        {
+          "low": 0.5,
+          "n": 2,
+          "success_rate": 0.5,
+          "probability": 0.5634393692016602
+        },
+        {
+          "low": 0.6,
+          "n": 7,
+          "success_rate": 0.8571428571428571,
+          "probability": 0.6268579363822937
+        },
+        {
+          "low": 0.7,
+          "n": 3,
+          "success_rate": 1.0,
+          "probability": 0.7470040321350098
+        },
+        {
+          "low": 0.8,
+          "n": 3,
+          "success_rate": 1.0,
+          "probability": 0.8598155975341797
+        },
+        {
+          "low": 0.9,
+          "n": 1,
+          "success_rate": 1.0,
+          "probability": 0.900029718875885
+        }
+      ],
+      "positive_count": 32,
+      "n": 100,
+      "both_classes_present": true,
+      "threshold": 0.45000000000000007,
+      "confusion": [
+        [
+          64,
+          4
+        ],
+        [
+          15,
+          17
+        ]
+      ]
+    }
+  },
+  "seconds": 2.676679400028661,
+  "parameters": 5952,
+  "thresholds": {
+    "success": 0.45000000000000007
+  },
+  "selection_score": 0.18039749562740326,
+  "validation_only": true
+}

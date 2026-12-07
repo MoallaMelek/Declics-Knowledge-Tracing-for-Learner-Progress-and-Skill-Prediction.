@@ -1,0 +1,79 @@
+{
+  "version": "mt-mgru-synthetic-v1",
+  "base_commit": "8b33cda",
+  "generator_unchanged": true,
+  "regimes": [
+    "C",
+    "E",
+    "F"
+  ],
+  "pilot_condition": "HSCT",
+  "train_n": 500,
+  "validation_n": 100,
+  "history": 20,
+  "train_query_indices": [
+    9,
+    19,
+    39,
+    59,
+    79,
+    99
+  ],
+  "validation_query_index": 59,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "modes": [
+    "performance",
+    "success",
+    "skills",
+    "weakness",
+    "mt_direct",
+    "mt_derived"
+  ],
+  "epochs": 24,
+  "minimum_before_stopping": 12,
+  "patience": 6,
+  "loss_weights": {
+    "performance": 1.0,
+    "success": 0.25,
+    "skills": 1.0,
+    "weakness": 0.25
+  },
+  "loss_normalization": "train constant risk, MSE variance floor .001 and BCE entropy floor .05",
+  "thresholds": "17 options .1-.9, validation binary macro-F1, tie nearest .5; one-class validation threshold .5",
+  "confirmation": {
+    "n": 1000,
+    "seed_base": 96001,
+    "population": "test",
+    "max_attempts": 100,
+    "query_index": 59,
+    "conditions": [
+      "H",
+      "HSCT"
+    ]
+  },
+  "decision": "Favourable if >=2/3 regimes: >=5% skill MAE reduction vs matched skill-only OR >=.05 weakness macro-F1 gain vs matched weakness-only; no >10% performance MAE/log-loss degradation vs matched specialist, improvement in >=2 seeds; potential within10% ML skill MAE or .05 ML weakness F1. Intermediate: improves legacy frozen probe but not gate; single corrective iteration only if measured gradient conflict and validation degradation. Otherwise stop expansion.",
+  "no_test_selection": true,
+  "confirmation_access": "Generate/open fresh confirmation only after pilot decision; historical test is descriptive only.",
+  "code_sha256": {
+    "diagnostic.py": "d9c8a400ae5f8c52ec29a60359b4757aca2592a9e94dac19b0d0d346f9b3eef7",
+    "experiment.py": "52eebb3c205105872c5b2a5da7a8f775d9508b2e30b9a6225265bdf56d0f1150",
+    "metrics.py": "6466975e9faa3a578dcd2d58b22d04052ec1bed265a54e39f6b8171b3b058df0",
+    "models.py": "4f9a5b4cb15a87cabdab0a540bb2c9456c0ef4a68d0e5de4e01fe8711d2ed4cc",
+    "__init__.py": "7c276ecaf92a63037bfcc1a73cf6a69e1fa08ca33aa1024e13c0a544e43dc328"
+  },
+  "resources": {
+    "cpu_count": 12,
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "torch_threads": 2,
+    "cuda": false,
+    "ram_total_bytes": 25439191040,
+    "ram_available_bytes": 5248241664
+  },
+  "frozen_utc": "2026-12-07T11:38:22Z"
+}

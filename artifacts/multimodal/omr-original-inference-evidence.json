@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.10.0+cpu",
+    "device": "cpu"
+  },
+  "runs": [
+    {
+      "input": "data\\samples\\synthetic_staff.png",
+      "sha256": "ab6128cac56248b5b9fedeb3777d62fef4ac024060c27c4e113973414abc4b70",
+      "elapsed_seconds": 2.371359399985522,
+      "status": "review_required",
+      "score_events": 0,
+      "pages": 1,
+      "region_count": 2,
+      "model_info": {
+        "device": "cpu",
+        "segmentation": {
+          "status": "loaded",
+          "path": "C:\\Users\\moall\\Documents\\Codex\\2026-12-06\\new-chat\\integration-feasibility\\omr-original\\checkpoints\\muscima-unet1\\best.pt",
+          "training_steps": 44240,
+          "dataset_provenance": "human_annotated_with_derived_staff",
+          "classes": [
+            "background",
+            "staff_lines",
+            "noteheads",
+            "stems_beams",
+            "clefs",
+            "accidentals",
+            "rests",
+            "other_symbols"
+          ]
+        },
+        "multimodal": {
+          "status": "loaded",
+          "path": "C:\\Users\\moall\\Documents\\Codex\\2026-12-06\\new-chat\\integration-feasibility\\omr-original\\checkpoints\\multimodal-cpu\\best.pt",
+          "ready_for_inference": true,
+          "dataset_provenance": "rendered_symbolic",
+          "training_steps": 816,
+          "mode": "full",
+          "training_complete": true,
+          "training_status": "trained",
+          "scope": "Staff-crop monophonic recognition. Rendered training is a separate domain from real scans."
+        },
+        "ocr": {
+          "status": "unavailable"
+        }
+      },
+      "warnings": [
+        "Page 1: local OCR unavailable. Tesseract introuvable. Fournir --tesseract avec le chemin de tesseract.exe.",
+        "No decoded region passed grammar, confidence and visual-evidence checks."
+      ],
+      "output": "omr-synthetic_staff/analysis.json"
+    },
+    {
+      "input": "data\\samples\\images.png",
+      "sha256": "81d9421f06b6e8fc0890fa3830f3a8583ce2a560fefd953a3d3c1ed624d62701",
+      "elapsed_seconds": 2.397264899977017,
+      "status": "review_required",
+      "score_events": 0,
+      "pages": 1,
+      "region_count": 5,
+      "model_info": {
+        "device": "cpu",
+        "segmentation": {
+          "status": "loaded",
+          "path": "C:\\Users\\moall\\Documents\\Codex\\2026-12-06\\new-chat\\integration-feasibility\\omr-original\\checkpoints\\muscima-unet1\\best.pt",
+          "training_steps": 44240,
+          "dataset_provenance": "human_annotated_with_derived_staff",
+          "classes": [
+            "background",
+            "staff_lines",
+            "noteheads",
+            "stems_beams",
+            "clefs",
+            "accidentals",
+            "rests",
+            "other_symbols"
+          ]
+        },
+        "multimodal": {
+          "status": "loaded",
+          "path": "C:\\Users\\moall\\Documents\\Codex\\2026-12-06\\new-chat\\integration-feasibility\\omr-original\\checkpoints\\multimodal-cpu\\best.pt",
+          "ready_for_inference": true,
+          "dataset_provenance": "rendered_symbolic",
+          "training_steps": 816,
+          "mode": "full",
+          "training_complete": true,
+          "training_status": "trained",
+          "scope": "Staff-crop monophonic recognition. Rendered training is a separate domain from real scans."
+        },
+        "ocr": {
+          "status": "unavailable"
+        }
+      },
+      "warnings": [
+        "Page 1: local OCR unavailable. Tesseract introuvable. Fournir --tesseract avec le chemin de tesseract.exe.",
+        "No decoded region passed grammar, confidence and visual-evidence checks."
+      ],
+      "output": "omr-images/analysis.json"
+    }
+  ]
+}

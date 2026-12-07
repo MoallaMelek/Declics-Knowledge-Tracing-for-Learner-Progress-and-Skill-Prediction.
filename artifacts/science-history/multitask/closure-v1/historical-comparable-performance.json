@@ -1,0 +1,72 @@
+[
+  {
+    "architecture": "standard",
+    "condition": "H",
+    "task": "future correct-note fraction",
+    "max_epochs": 14,
+    "cohort": "historical independent-train test F",
+    "n": 200,
+    "mean_mae": 0.08137879769007365,
+    "seed_sd": 0.0012605072692965895,
+    "histgb_mae": 0.07911678535515254,
+    "forest_mae": 0.08056837313828101,
+    "ridge_mae": 0.08445238322019577,
+    "last_mae": 0.10420680791139603
+  },
+  {
+    "architecture": "enhanced",
+    "condition": "H",
+    "task": "future correct-note fraction",
+    "max_epochs": 14,
+    "cohort": "historical independent-train test F",
+    "n": 200,
+    "mean_mae": 0.08105684320131938,
+    "seed_sd": 0.0011307378055470264,
+    "histgb_mae": 0.07911678535515254,
+    "forest_mae": 0.08056837313828101,
+    "ridge_mae": 0.08445238322019577,
+    "last_mae": 0.10420680791139603
+  },
+  {
+    "architecture": "enhanced",
+    "condition": "HSCT",
+    "task": "future correct-note fraction",
+    "max_epochs": 14,
+    "cohort": "historical independent-train test F",
+    "n": 200,
+    "mean_mae": 0.07982513060172398,
+    "seed_sd": 0.0018069230112075683,
+    "histgb_mae": 0.07803193770269248,
+    "forest_mae": 0.07944467658307663,
+    "ridge_mae": 0.08521196246147156,
+    "last_mae": 0.10420680791139603
+  },
+  {
+    "architecture": "residual",
+    "condition": "HSCT",
+    "task": "future correct-note fraction",
+    "max_epochs": 14,
+    "cohort": "historical independent-train test F",
+    "n": 200,
+    "mean_mae": 0.08742918074131012,
+    "seed_sd": 0.002053926251935572,
+    "histgb_mae": 0.07803193770269248,
+    "forest_mae": 0.07944467658307663,
+    "ridge_mae": 0.08521196246147156,
+    "last_mae": 0.10420680791139603
+  },
+  {
+    "architecture": "time",
+    "condition": "HSCT",
+    "task": "future correct-note fraction",
+    "max_epochs": 14,
+    "cohort": "historical independent-train test F",
+    "n": 200,
+    "mean_mae": 0.08005763838688533,
+    "seed_sd": 0.0018358559205402419,
+    "histgb_mae": 0.07803193770269248,
+    "forest_mae": 0.07944467658307663,
+    "ridge_mae": 0.08521196246147156,
+    "last_mae": 0.10420680791139603
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "regime": "C",
+  "task": "performance",
+  "representation": "ordered",
+  "kind": "ridge",
+  "config": 0,
+  "metrics": {
+    "performance": {
+      "mae": 0.11645092070102692,
+      "rmse": 0.14556904137134552,
+      "bias": -0.0073591298423707485,
+      "signed_error_quantiles": [
+        -0.3864949941635132,
+        -0.1743278622627258,
+        -0.02445128560066223,
+        0.18537322878837606,
+        0.3333333134651184
+      ],
+      "absolute_error_quantiles": [
+        0.0027523040771484375,
+        0.0881337821483612,
+        0.2491658866405487,
+        0.3362091943621638,
+        0.3864949941635132
+      ]
+    }
+  },
+  "thresholds": {},
+  "seconds": 0.40890959999524057,
+  "path": "artifacts\\tabm\\v1\\pilot\\C\\performance\\ordered\\ml\\ridge-0.json",
+  "checkpoint_sha256": "2117b5329b715387b1d0c1af40c18fabbe0c4b0dac8f3f485af7041eaf9e34df",
+  "checkpoint_bytes": 27842
+}

@@ -1,0 +1,40 @@
+{
+  "fetched_utc": "2026-12-07T17:08:00Z",
+  "source": "Official authors repositories, retrieved with GitHub file API; no dataset upload",
+  "files": [
+    {
+      "name": "tabm.py",
+      "version": "0.0.3",
+      "repository": "yandex-research/tabm",
+      "blob_sha": "dbb2d14dfc50725096a374b796d8692170e88205"
+    },
+    {
+      "name": "rtdl_num_embeddings.py",
+      "version": "0.0.12",
+      "repository": "yandex-research/rtdl-num-embeddings",
+      "blob_sha": "6a598bdb7db634bb7f52df7acf0aadbb59533b2b"
+    },
+    {
+      "name": "LICENSE",
+      "repository": "yandex-research/tabm",
+      "blob_sha": "9c774d54b19e92cf62d166aa1bb09ea796337043"
+    },
+    {
+      "name": "RTDL-LICENSE",
+      "repository": "yandex-research/rtdl-num-embeddings",
+      "blob_sha": "c4fb82ee43f7942fcd2cb77d30d4681c6e9ce61e"
+    }
+  ],
+  "dependencies": {
+    "torch": ">=1.12,<3; local2.10.0+cpu",
+    "rtdl_num_embeddings": ">=0.0.12,<0.1; vendored0.0.12",
+    "typing_extensions": ">=4.6,<5; installed dependency"
+  },
+  "implementation": "Exact full upstream modules, including official BatchEnsemble initialization, architecture and aggregation API. No replacement or simplified implementation.",
+  "numeric_embeddings": "Plain or official LinearReLUEmbeddings(dim4). No unverified dependency installation.",
+  "sources": [
+    "https://github.com/yandex-research/tabm",
+    "https://arxiv.org/abs/2410.24210v3"
+  ],
+  "deviations": "CPU budget widths64/128,2blocks,k16 (authors recommend16/24 for exploration); 32epochs max synthetic,8real. Not a full large-budget reproduction."
+}

@@ -1,0 +1,98 @@
+{
+  "metrics": {
+    "success": {
+      "log_loss": 0.5290308639020221,
+      "brier": 0.1712410708114995,
+      "roc_auc": 0.7352941176470588,
+      "pr_auc_average_precision": 0.6789159311451672,
+      "balanced_accuracy": 0.7123161764705883,
+      "precision": 0.8333333333333334,
+      "recall": 0.46875,
+      "f1": 0.6,
+      "accuracy": 0.8,
+      "ece": 0.10829738477553566,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 26,
+          "success_rate": 0.15384615384615385,
+          "probability": 0.07160298455742795
+        },
+        {
+          "low": 0.1,
+          "n": 23,
+          "success_rate": 0.2608695652173913,
+          "probability": 0.13536417941805085
+        },
+        {
+          "low": 0.2,
+          "n": 15,
+          "success_rate": 0.26666666666666666,
+          "probability": 0.238532953913631
+        },
+        {
+          "low": 0.3,
+          "n": 11,
+          "success_rate": 0.09090909090909091,
+          "probability": 0.3510502900338253
+        },
+        {
+          "low": 0.4,
+          "n": 6,
+          "success_rate": 0.3333333333333333,
+          "probability": 0.4531723790062126
+        },
+        {
+          "low": 0.5,
+          "n": 4,
+          "success_rate": 0.5,
+          "probability": 0.567507607608046
+        },
+        {
+          "low": 0.6,
+          "n": 2,
+          "success_rate": 1.0,
+          "probability": 0.6488394675860363
+        },
+        {
+          "low": 0.7,
+          "n": 7,
+          "success_rate": 0.7142857142857143,
+          "probability": 0.7486559645173221
+        },
+        {
+          "low": 0.8,
+          "n": 3,
+          "success_rate": 1.0,
+          "probability": 0.8668287715349337
+        },
+        {
+          "low": 0.9,
+          "n": 3,
+          "success_rate": 1.0,
+          "probability": 0.9367526284398636
+        }
+      ],
+      "positive_count": 32,
+      "n": 100,
+      "both_classes_present": true,
+      "threshold": 0.55,
+      "confusion": [
+        [
+          65,
+          3
+        ],
+        [
+          17,
+          15
+        ]
+      ]
+    }
+  },
+  "thresholds": {
+    "success": 0.55
+  },
+  "task": "success",
+  "family": "histgb",
+  "seconds": 10.9821457999642
+}

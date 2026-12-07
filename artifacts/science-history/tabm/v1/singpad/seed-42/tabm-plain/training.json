@@ -1,0 +1,51 @@
+{
+  "seconds": 818.6801101000165,
+  "parameters": 29984,
+  "epochs": 8,
+  "best_validation": 0.5115579018384953,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5334902048067317,
+      "validation": 0.5119946621646593
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5276576982010072,
+      "validation": 0.5121225892224431
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5273948378055372,
+      "validation": 0.5115579018384953
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5273695867878457,
+      "validation": 0.5117929984226821
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5271830611992419,
+      "validation": 0.5117417811174916
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5270129891954324,
+      "validation": 0.5116888362669627
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5270831495634054,
+      "validation": 0.5124603647795255
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5268970495386137,
+      "validation": 0.5121793581685651
+    }
+  ],
+  "process_peak_working_set_bytes": 978145280,
+  "memory_scope": "process cumulative high-water mark; not isolated model allocation",
+  "torch": "2.10.0+cpu"
+}

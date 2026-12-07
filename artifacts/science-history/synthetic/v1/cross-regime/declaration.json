@@ -1,0 +1,63 @@
+{
+  "scope": "Exploratory supplementary cross-regime evaluation, frozen C HSCT models; no fitting or selection on these new cohorts",
+  "utc_declared_before_generation": "2026-12-07T03:31:14Z",
+  "cohorts": {
+    "A": {
+      "seed": 21301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "B": {
+      "seed": 22301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "C": {
+      "seed": 23301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "D": {
+      "seed": 24301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "E": {
+      "seed": 25301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "F": {
+      "seed": 26301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "G": {
+      "seed": 27301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    },
+    "H": {
+      "seed": 28301,
+      "n": 200,
+      "attempts": 100,
+      "population": "test"
+    }
+  },
+  "source_models": "runs/core/C/HSCT/n500-l20",
+  "query_index": 59,
+  "history": 20,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "reason": "Master prompt asks for held-out generative regimes; fresh independent cohorts avoid recycling already inspected main tests for this supplementary diagnostic."
+}

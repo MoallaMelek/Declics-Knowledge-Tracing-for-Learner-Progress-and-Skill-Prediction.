@@ -1,0 +1,157 @@
+{
+  "config": {
+    "version": "synthetic-musical-longitudinal-v1",
+    "regime": "E",
+    "condition": "HSC",
+    "train_n": 500,
+    "history": 20,
+    "tag": "core",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "variants": [
+      "enhanced"
+    ],
+    "epochs": 14,
+    "shuffle": false,
+    "mask_features": true,
+    "train_times": [
+      9,
+      19,
+      39,
+      59,
+      79,
+      99
+    ],
+    "test_times": [
+      59
+    ],
+    "ml": true
+  },
+  "metrics": {
+    "last": {
+      "mae": 0.08702900260686874,
+      "rmse": 0.11496585607528687,
+      "learner_bootstrap_mae_ci95": [
+        0.07622089050710201,
+        0.09654014874249697
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "history_mean": {
+      "mae": 0.09026892046630383,
+      "rmse": 0.11952071201516214,
+      "learner_bootstrap_mae_ci95": [
+        0.080135586572811,
+        0.10075948018729686
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "ema": {
+      "mae": 0.07833115756511688,
+      "rmse": 0.10175437480211258,
+      "learner_bootstrap_mae_ci95": [
+        0.06954588368535042,
+        0.0865548251196742
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "constant": {
+      "mae": 0.12122564017772675,
+      "rmse": 0.15312093496322632,
+      "learner_bootstrap_mae_ci95": [
+        0.10869215577840804,
+        0.1339244544506073
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "ridge": {
+      "mae": 0.09350607544183731,
+      "rmse": 0.11578872054815292,
+      "learner_bootstrap_mae_ci95": [
+        0.0842581557109952,
+        0.10372574925422667
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "forest": {
+      "mae": 0.07079794791085367,
+      "rmse": 0.09477638659299517,
+      "learner_bootstrap_mae_ci95": [
+        0.0620187311049899,
+        0.07901337916877012
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "histgb": {
+      "mae": 0.06950528538794183,
+      "rmse": 0.09414792409616056,
+      "learner_bootstrap_mae_ci95": [
+        0.06072912424400572,
+        0.07822865791991483
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "ridge_residual": {
+      "mae": 0.09437043964862823,
+      "rmse": 0.11737746000289917,
+      "learner_bootstrap_mae_ci95": [
+        0.08443626519292594,
+        0.10441484451293945
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_enhanced_s42": {
+      "mae": 0.07534381747245789,
+      "rmse": 0.09882969409227371,
+      "learner_bootstrap_mae_ci95": [
+        0.06649451237171888,
+        0.08461173940449954
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_enhanced_s43": {
+      "mae": 0.07494284957647324,
+      "rmse": 0.09894037991762161,
+      "learner_bootstrap_mae_ci95": [
+        0.06578305512666702,
+        0.08367764186114073
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_enhanced_s44": {
+      "mae": 0.07415810227394104,
+      "rmse": 0.09643861651420593,
+      "learner_bootstrap_mae_ci95": [
+        0.06548738945275545,
+        0.08196662627160549
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    }
+  },
+  "training_seconds": {
+    "ridge": 0.2442899000016041,
+    "forest": 14.064302899991162,
+    "histgb": 10.935498000006191,
+    "gru_enhanced_s42": 5.622704399982467,
+    "gru_enhanced_s43": 7.263532600016333,
+    "gru_enhanced_s44": 6.172146400029305
+  },
+  "train_queries": 2129,
+  "test_queries": 200,
+  "provenance": "SYNTHETIC",
+  "complete": true
+}

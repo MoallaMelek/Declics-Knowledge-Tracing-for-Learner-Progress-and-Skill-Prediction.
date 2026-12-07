@@ -1,0 +1,68 @@
+{
+  "metrics": {
+    "success": {
+      "log_loss": 0.16963955839235023,
+      "brier": 0.03858186967644137,
+      "roc_auc": 0.8033854166666667,
+      "pr_auc_average_precision": 0.9894275537079167,
+      "balanced_accuracy": 0.6197916666666667,
+      "precision": 0.9693877551020408,
+      "recall": 0.9895833333333334,
+      "f1": 0.979381443298969,
+      "accuracy": 0.96,
+      "ece": 0.03813580727870356,
+      "reliability": [
+        {
+          "low": 0.5,
+          "n": 1,
+          "success_rate": 1.0,
+          "probability": 0.5480684824434824
+        },
+        {
+          "low": 0.6,
+          "n": 3,
+          "success_rate": 0.6666666666666666,
+          "probability": 0.6699453156456183
+        },
+        {
+          "low": 0.7,
+          "n": 4,
+          "success_rate": 1.0,
+          "probability": 0.7704355021500715
+        },
+        {
+          "low": 0.8,
+          "n": 3,
+          "success_rate": 1.0,
+          "probability": 0.8640440193624319
+        },
+        {
+          "low": 0.9,
+          "n": 89,
+          "success_rate": 0.9662921348314607,
+          "probability": 0.989052666629939
+        }
+      ],
+      "positive_count": 96,
+      "n": 100,
+      "both_classes_present": true,
+      "threshold": 0.65,
+      "confusion": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          95
+        ]
+      ]
+    }
+  },
+  "thresholds": {
+    "success": 0.65
+  },
+  "task": "success",
+  "family": "forest",
+  "seconds": 12.877104000013787
+}

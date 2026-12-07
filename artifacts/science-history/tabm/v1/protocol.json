@@ -1,0 +1,95 @@
+{
+  "version": "tabm-v1",
+  "frozen_utc": "2026-12-07T17:10:07Z",
+  "base_commit": "d6772fd",
+  "branch": "research/tabm-final-benchmark",
+  "resources": {
+    "cpu_count": 12,
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "torch_threads": 2,
+    "cuda": false,
+    "ram_total_bytes": 25439191040,
+    "ram_available_bytes": 5211791360
+  },
+  "regimes": [
+    "C",
+    "E",
+    "F"
+  ],
+  "condition": "HSCT",
+  "train_learners": 500,
+  "validation_learners": 100,
+  "history": 20,
+  "primary_tasks": [
+    "performance",
+    "skills"
+  ],
+  "representations": [
+    "aggregate",
+    "ordered"
+  ],
+  "configs": {
+    "plain": {
+      "k": 16,
+      "d_block": 128,
+      "n_blocks": 2,
+      "dropout": 0.1,
+      "embedding": 0,
+      "lr": 0.002,
+      "weight_decay": 0.0003
+    },
+    "embedded": {
+      "k": 16,
+      "d_block": 64,
+      "n_blocks": 2,
+      "dropout": 0.1,
+      "embedding": 4,
+      "lr": 0.002,
+      "weight_decay": 0.0003
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "screening": "seed42 for all 4 representation/config combinations; select by validation MAE, then fit seeds43/44 only for the winner",
+  "budget": {
+    "tabm_primary_max_fits": 36,
+    "mlp_controls_max_fits": 6,
+    "ml_regression_max_fits": 72,
+    "classification_tabm_max_fits": 3,
+    "classification_ml_max_fits": 6,
+    "epochs_max": 32,
+    "patience": 6,
+    "batch_size": 128,
+    "threads": 2,
+    "pilot_wall_time_limit_seconds": 5400,
+    "real_singpad_wall_time_limit_seconds": 3600
+  },
+  "ml_tuning": "Same two representations; Ridge alpha10/100, forest depth10/None, HistGB l2 2/10; validation only",
+  "classification": "F only, if train and validation each contain at least5 cases of each class; separate head; no multitask",
+  "favourable": "Per regime/task: seed-mean TabM MAE beats validation-best ML on EXACT same representation; >=2/3 TabM seeds beat that ML; no automatic architectural correction",
+  "confirmation": {
+    "new_seed_base": 501001,
+    "n": 1000,
+    "query": 59,
+    "population": "test",
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 1909,
+    "test_policy": "fresh synthetic population only for favourable cells; all candidate/config/threshold/checkpoint hashes frozen before generation; old F1000 excluded"
+  },
+  "independence": "seeds42/43/44 are optimization repeats on same learners, not independent populations; pilot validation is selected and optimistic",
+  "code_sha256": {
+    "axis7\\tabm_benchmark\\confirmation.py": "8441b649cdc520fc201a4f371c749c43613b9973b207d338bad7dfeb31fbf3e6",
+    "axis7\\tabm_benchmark\\engine.py": "f91dc9d2608094ff4f6e37da528c50137c9302104e1754d1950f586dc3246e9c",
+    "axis7\\tabm_benchmark\\pilot.py": "96de5f918bd098a7fbe772846f0b59b82e5c2637acb5abffcd77b14c132cc54f",
+    "axis7\\tabm_benchmark\\__init__.py": "cd41580d4349f3e8082f5ac9644215c3e42e046e63499309f52f22357fc96af7"
+  },
+  "vendor_blob_shas": {
+    "tabm.py": "dbb2d14dfc50725096a374b796d8692170e88205",
+    "rtdl_num_embeddings.py": "6a598bdb7db634bb7f52df7acf0aadbb59533b2b"
+  }
+}

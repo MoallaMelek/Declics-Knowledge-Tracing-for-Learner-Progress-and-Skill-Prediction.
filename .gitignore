@@ -35,3 +35,12 @@ node_modules/
 # their SHA-256 are listed in docs/multimodal/ARTIFACT_MANIFEST.json and shipped in the transfer bundle.
 artifacts/multimodal/**/*.pt
 artifacts/multimodal/**/prepared.json.gz
+artifacts/science-history/**/*.pt
+artifacts/science-history/**/*.npz
+artifacts/science-history/**/*.npy
+artifacts/science-history/**/*.joblib
+artifacts/science-history/**/*.pkl
+artifacts/science-history/**/*.json.gz
+artifacts/science-history/**/*.wav
+artifacts/science-history/**/*.mid
+artifacts/science-history/**/*.mp4

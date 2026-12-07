@@ -1,0 +1,77 @@
+{
+  "config": "plain",
+  "validation": {
+    "concept_group_targets": 55506,
+    "label_weight": 132333.0,
+    "mae": 0.2480096988043327,
+    "rmse": 0.30870521192986666,
+    "log_loss": 0.5115579018384953,
+    "brier": 0.16694760892899566,
+    "mae_note": 0.33705222555131564,
+    "roc_auc": 0.6653540491093971,
+    "pr_auc": 0.8527273078035185,
+    "calibration": [
+      {
+        "lower": 0.2,
+        "label_weight": 66.0,
+        "prediction": 0.28102955583370093,
+        "observed": 0.16666666666666666
+      },
+      {
+        "lower": 0.3,
+        "label_weight": 1081.0,
+        "prediction": 0.3652313945747767,
+        "observed": 0.29417206290471787
+      },
+      {
+        "lower": 0.4,
+        "label_weight": 3534.0,
+        "prediction": 0.4575175404902832,
+        "observed": 0.4586870401810979
+      },
+      {
+        "lower": 0.5,
+        "label_weight": 7667.0,
+        "prediction": 0.5563273774189077,
+        "observed": 0.5594104604147646
+      },
+      {
+        "lower": 0.6,
+        "label_weight": 17217.0,
+        "prediction": 0.6566264055197182,
+        "observed": 0.6637044781320788
+      },
+      {
+        "lower": 0.7,
+        "label_weight": 44333.0,
+        "prediction": 0.753901103091262,
+        "observed": 0.760246317641486
+      },
+      {
+        "lower": 0.8,
+        "label_weight": 56102.0,
+        "prediction": 0.8468286896020961,
+        "observed": 0.8512530747566932
+      },
+      {
+        "lower": 0.9,
+        "label_weight": 2333.0,
+        "prediction": 0.9093495104837152,
+        "observed": 0.9292756108015431
+      }
+    ],
+    "precision": 0.7782486760881145,
+    "recall": 0.9807492966089145,
+    "f1": 0.8678427758389496,
+    "balanced_accuracy": 0.5343691067102824,
+    "threshold": 0.5,
+    "ece": 0.006120953339406814
+  },
+  "seconds": 818.6801101000165,
+  "parameters": 29984,
+  "epochs": 8,
+  "process_peak_working_set_bytes": 978145280,
+  "checkpoint_sha256": "21113e51c372fa22e325c01136f07ee658f50c641350e7e4e4b0502dc7217d8a",
+  "checkpoint_bytes": 124325,
+  "path": "artifacts\\tabm\\v1\\singpad\\seed-42\\tabm-plain"
+}

@@ -310,12 +310,15 @@
     const omr = d.producers.omr, coord = d.producers.coordination, active = d.active, attempt = coord.last_connection_attempt;
     $('state-omr').textContent = fr(omr.status);
     $('state-omr').classList.toggle('mm-blocked', !omr.optical_reference_accepted);
-    $('state-coordination').textContent = coord.trained_model_loaded ? `Checkpoint chargé · ${fr(coord.status)}` : fr(coord.status);
+    const externalControl = coord.external_urmp_control;
+    $('state-coordination').textContent = externalControl?.executable && !coord.trained_model_loaded
+      ? 'Contrôle URMP vérifié ; observations Violin AR indisponibles'
+      : coord.trained_model_loaded ? `Checkpoint chargé · ${fr(coord.status)}` : fr(coord.status);
     $('state-coordination').classList.toggle('mm-blocked', coord.status !== 'genuine_features_available');
     $('state-o08').textContent = active.run_status === 'complete' ? `Expérience réelle exploratoire · ${active.run}` : `Expérience ${fr(active.run_status)}`;
     const rows = [
       ['OMR (partition)', fr(omr.status), `${omr.references} références de fragment · ${omr.full_symbolic_references} référence(s) symbolique(s) complète(s) · transcription optique : ${fr(omr.optical_status)}`],
-      ['Coordination (audio)', fr(coord.status), `checkpoint chargé : ${coord.trained_model_loaded ? 'oui' : 'non'} · ${coord.rows_with_real_coordination}/${coord.rows} essais avec coordination réelle · ${coord.channels} canaux, tenseur ${coord.tensor_shape.join(' × ')}`],
+      ['Coordination (audio)', externalControl?.executable && !coord.trained_model_loaded ? 'Producteur vérifié sur URMP ; non raccordé à cette cohorte' : fr(coord.status), `modèle lié à Violin AR : ${coord.trained_model_loaded ? 'oui' : 'non'} · ${coord.rows_with_real_coordination}/${coord.rows} essais avec coordination réelle · ${coord.channels} canaux, tenseur ${coord.tensor_shape.join(' × ')}`],
       ['Dernière tentative de raccordement', attempt.attempted ? `${fr(attempt.last_status)} (étape ${attempt.last_stage})` : 'aucune tentative enregistrée',
         attempt.attempted ? `dossier ${attempt.folder}${attempt.detail ? ` · ${attempt.detail}` : ''}` : 'procédure prête : scripts/connect_coordination.py'],
       ['Jeu de données actif', active.dataset, `SHA-256 ${active.dataset_sha256.slice(0, 16)}… · source : ${fr(active.source)}`],
