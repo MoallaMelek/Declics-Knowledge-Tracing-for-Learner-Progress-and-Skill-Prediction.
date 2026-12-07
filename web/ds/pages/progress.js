@@ -42,8 +42,17 @@
     const overview = h('section', {class: 'prog-sec', 'aria-labelledby': 'p-over'}, h('h2', {id: 'p-over', text: 'Vue d’ensemble'}),
       h('div', {class: 'panel stack'}, h('p', {class: 'dash-summary', text: summary}), viz.levelsTimeline(t.attempts, p.mastery, {from, minDays: 1})));
     if (!attempts.length) return [overview];
-    return [overview, byExercise(attempts), recurring(p), levelsGained(gained, from), threshold(p),
+    return [overview, comparison(attempts), byExercise(attempts), recurring(p), levelsGained(gained, from), threshold(p),
       h('p', {class: 'fine prog-note'}, 'Prévisions et calibration du modèle de référence : voir le ', h('a', {href: '/web/parcours.html#o08', text: 'laboratoire'}), '. Elles ne changent rien à cette page, qui vient uniquement de tes réponses.')].filter(Boolean);
+  }
+
+  // ------------------------------------------------------------ avant / récemment, au même niveau
+  function comparison(attempts) {
+    const {compared, short} = DS.viz.sameLevel(attempts);
+    return h('section', {class: 'prog-sec', id: 'comparer', 'aria-labelledby': 'p-cmp'}, h('h2', {id: 'p-cmp', text: 'Avant et récemment, au même niveau'}),
+      h('div', {class: 'panel stack'}, compared.length ? DS.viz.compareRows(compared)
+        : h('p', {text: 'Rien à comparer sur cette période : il faut au moins 16 réponses au même exercice et au même niveau.'}),
+        short.length ? h('p', {class: 'fine', text: `Pas assez de réponses pour comparer : ${short.map(x => `${DS.titleOf(x.exercise)} niveau ${x.level} (${x.count})`).join(', ')}.`}) : null));
   }
 
   // ------------------------------------------------------------ exercice par exercice, à niveau égal

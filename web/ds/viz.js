@@ -25,6 +25,14 @@
     }
     return [...days.values()].sort((a, b) => a.key < b.key ? -1 : 1);
   }
+  /* Deux notions distinctes, comptées ici pour toutes les pages (règles du serveur) :
+     franchi = le critère a été atteint au moins une fois (daté de ce jour-là) ;
+     acquis  = le critère est tenu aujourd'hui, ou un niveau plus difficile du même exercice l'est. */
+  const levelCounts = mastery => ({
+    reached: mastery.filter(m => m.mastered_at).length,
+    held: mastery.filter(m => m.status === 'maitrise' || m.covered_by).length,
+    slipping: mastery.filter(m => m.mastered_at && m.status === 'a_consolider' && !m.covered_by).length,
+    covered: mastery.filter(m => m.covered_by && !m.mastered_at).length});
   // Un niveau franchi est daté du jour où le critère a été atteint pour la première fois (règle du serveur).
   const milestones = mastery => mastery.filter(m => m.mastered_at).sort((a, b) => a.mastered_at < b.mastered_at ? -1 : 1);
 
@@ -178,6 +186,50 @@
         ' Niveaux : acquis, prochaine étape, en cours, à venir. Barre : réussite sur les 20 dernières réponses au plus ; le trait marque le hasard. Ce n’est pas une note : monter de niveau fait baisser la réussite.'));
   }
 
-  DS.viz = {FAMILY_NAME, dayKey, dayDate, dayLabel, dayShift, dayGap, todayKey, practiceDays, milestones, answerDots, dotsKey, levelsTimeline,
+  /* Comparaison à exercice ET niveau égaux : les premières réponses à ce niveau contre les plus récentes, en deux
+     paquets disjoints de même taille (8 à 12). En dessous de 16 réponses on ne compare pas. L'écart est une observation
+     sur un petit échantillon, jamais une preuve : en dessous de 3 réponses sur 10, on ne conclut rien. */
+  const COMPARE_MIN = 8, COMPARE_MAX = 12, CLEAR_GAP = 0.3;
+  function sameLevel(attempts) {
+    const groups = new Map();
+    for (const a of attempts) {
+      if (a.exercise === 'hauteur-seuil') continue;
+      const k = `${a.exercise}|${a.level}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(a);
+    }
+    const compared = [], short = [];
+    for (const list of groups.values()) {
+      const {exercise, level} = list[0], n = Math.min(COMPARE_MAX, Math.floor(list.length / 2));
+      if (n < COMPARE_MIN) { short.push({exercise, level, count: list.length}); continue; }
+      const pack = part => ({r: part.filter(a => a.correct).length, n, from: dayKey(part[0].at), to: dayKey(part[part.length - 1].at)});
+      const first = pack(list.slice(0, n)), last = pack(list.slice(-n)), gap = (last.r - first.r) / n;
+      compared.push({exercise, level, count: list.length, first, last, last_at: list[list.length - 1].at,
+        trend: gap >= CLEAR_GAP ? 'up' : gap <= -CLEAR_GAP ? 'down' : 'flat'});
+    }
+    compared.sort((a, b) => a.last_at < b.last_at ? 1 : -1);
+    return {compared, short};
+  }
+  const TREND_TEXT = {up: 'plus de justes récemment', down: 'moins de justes récemment', flat: 'écart trop faible pour conclure'};
+  const span = x => x.from === x.to ? dayLabel(x.from) : `${dayLabel(x.from)} au ${dayLabel(x.to)}`;
+  function compareRows(rows) {
+    const {h, titleOf} = DS;
+    return h('div', {class: 'cmp'},
+      h('ul', {}, rows.map(c => {
+        const a = c.first.r / c.first.n * 100, b = c.last.r / c.last.n * 100;
+        const text = `${titleOf(c.exercise)}, niveau ${c.level}. Au début : ${c.first.r} justes sur ${c.first.n} (${span(c.first)}). Récemment : ${c.last.r} sur ${c.last.n} (${span(c.last)}). ${TREND_TEXT[c.trend]}.`;
+        return h('li', {class: `cmp-row is-${c.trend}`, 'data-family': DS.family(c.exercise), title: text},
+          h('p', {class: 'cmp-name'}, h('strong', {text: titleOf(c.exercise)}), ` · niveau ${c.level}`),
+          h('div', {class: 'cmp-track', role: 'img', 'aria-label': text},
+            h('i', {class: 'cmp-link', style: `left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%`}),
+            h('i', {class: 'cmp-then', style: `left:${a}%`}), h('i', {class: 'cmp-now', style: `left:${b}%`})),
+          h('p', {class: 'cmp-values', 'aria-hidden': 'true'}, h('span', {text: `${c.first.r}/${c.first.n}`}), ' puis ', h('strong', {text: `${c.last.r}/${c.last.n}`})),
+          h('p', {class: 'cmp-verdict', 'aria-hidden': 'true', text: TREND_TEXT[c.trend]}));
+      })),
+      h('p', {class: 'fine cmp-key'}, h('i', {class: 'cmp-then', 'aria-hidden': 'true'}), ' tes premières réponses à ce niveau ', h('i', {class: 'cmp-now', 'aria-hidden': 'true'}),
+        ' les plus récentes. Échelle de 0 à 100 % de justes ; à deux choix, le hasard donne environ 50 %. Petit échantillon : c’est une observation, pas une preuve de maîtrise.'));
+  }
+
+  DS.viz = {sameLevel, compareRows, FAMILY_NAME, dayKey, dayDate, dayLabel, dayShift, dayGap, todayKey, practiceDays, milestones, levelCounts, answerDots, dotsKey, levelsTimeline,
     levelState, levelButtons, levelSegments, skillGroup, skillMap, successBar, chanceText};
 })(window.DS);

@@ -7,7 +7,7 @@
   DS.boot({page: 'profile', title: 'Profil', needsProfile: true, load});
 
   async function load(ctx) {
-    const [p, list] = await Promise.all([api.progress(ctx.id), api.learners()]);
+    const [p, list, {attempts}] = await Promise.all([api.progress(ctx.id), api.learners(), api.timeline(ctx.id)]);
     if (ctx.stale()) return null;
     const l = p.learner, others = list.learners.filter(x => x.id !== l.id);
     const profileRows = rows => h('ul', {class: 'divide', style: 'margin-top:12px'}, rows.map(o => h('li', {class: 'row'}, h('div', {class: 'row-main'}, h('h3', {text: o.name}), h('p', {text: `${fmt.plural(o.answers, 'réponse', 'réponses')} · dernière activité ${fmt.ago(o.last_activity)}`})),
@@ -22,7 +22,7 @@
     return h('div', {class: 'page-narrow'},
       h('header', {class: 'page-head'}, h('h1', {text: 'Profil'}), h('p', {text: 'Ce que DÉCLIC garde de toi, et comment le récupérer ou l’effacer.'})),
       h('section', {class: 'panel stack'}, h('div', {class: 'cluster'}, h('span', {class: 'avatar', text: l.name.trim().charAt(0).toUpperCase()}), h('div', {}, h('h2', {text: l.name}), h('p', {class: 'muted', text: `Créé le ${fmt.date(l.created_at)}`}))),
-        h('ul', {class: 'facts'}, h('li', {}, h('strong', {text: fmt.num(p.totals.answers, 0)}), 'réponses'), h('li', {}, h('strong', {text: fmt.num(p.totals.sessions_finished, 0)}), 'séances terminées'), h('li', {}, h('strong', {text: fmt.num(p.days.length, 0)}), 'jours de pratique'))),
+        h('ul', {class: 'facts'}, h('li', {}, h('strong', {text: fmt.num(p.totals.answers, 0)}), 'réponses'), h('li', {}, h('strong', {text: fmt.num(p.totals.sessions_finished, 0)}), 'séances terminées'), h('li', {}, h('strong', {text: fmt.num(DS.viz.practiceDays(attempts).length, 0)}), 'jours pratiqués'))),
       h('section', {class: 'section', 'aria-labelledby': 'look'}, h('h2', {id: 'look', text: 'Apparence'}),
         h('p', {class: 'muted', style: 'margin:8px 0 12px', text: '« Système » suit le réglage de ton appareil. Ton choix est gardé dans ce navigateur, pour tous les profils.'}),
         h('div', {style: 'max-width:420px'}, DS.themeChoice())),

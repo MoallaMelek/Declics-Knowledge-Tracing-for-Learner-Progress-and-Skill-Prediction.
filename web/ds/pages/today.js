@@ -135,16 +135,24 @@
       why);
   }
 
-  // ------------------------------------------------------------ est-ce que je progresse ?
+  // ------------------------------------------------------------ ce que j'ai accompli, ce qui change
   function progressSection(p, t) {
-    const done = DS.viz.milestones(p.mastery);
+    const done = DS.viz.milestones(p.mastery), levels = DS.viz.levelCounts(p.mastery);
     const days = DS.viz.practiceDays(t.attempts);
     const last = done[done.length - 1];
+    const state = [levels.slipping ? `${levels.slipping} à reconsolider` : null, levels.covered ? `${levels.covered} validé${levels.covered > 1 ? 's' : ''} par un niveau plus difficile` : null].filter(Boolean);
     const summary = !days.length ? null : done.length
-      ? `${fmt.plural(done.length, 'niveau franchi', 'niveaux franchis')} depuis le ${DS.viz.dayLabel(days[0].key)}, sur ${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')} et ${fmt.plural(t.attempts.length, 'réponse', 'réponses')}. Le dernier : ${titleOf(last.exercise)}, niveau ${last.level} (${fmt.ago(last.mastered_at)}).`
+      ? `${fmt.plural(done.length, 'niveau franchi', 'niveaux franchis')} depuis le ${DS.viz.dayLabel(days[0].key)}, sur ${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')} et ${fmt.plural(t.attempts.length, 'réponse', 'réponses')}. Aujourd’hui ${fmt.plural(levels.held, 'niveau est acquis', 'niveaux sont acquis')}${state.length ? ` (${state.join(', ')})` : ''}. Dernier franchi : ${titleOf(last.exercise)}, niveau ${last.level} (${fmt.ago(last.mastered_at)}).`
       : `${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')}, aucun niveau franchi pour l’instant. Un niveau est franchi quand tes dernières réponses à ce niveau sont presque toutes justes.`;
-    return h('section', {class: 'dash-prog', 'aria-labelledby': 'prog'}, heading('prog', 'Est-ce que je progresse ?', '/web/progression.html', 'Détail'),
-      h('div', {class: 'panel stack'}, summary ? h('p', {class: 'dash-summary', text: summary}) : null, DS.viz.levelsTimeline(t.attempts, p.mastery, {table: false})));
+    const {compared, short} = DS.viz.sameLevel(t.attempts);
+    // Les changements nets d'abord, puis les plus récents ; trois lignes ici, tout le reste dans Progression.
+    const shown = [...compared].sort((a, b) => (a.trend === 'flat') - (b.trend === 'flat')).slice(0, 3);
+    return [h('section', {class: 'dash-prog', 'aria-labelledby': 'prog'}, heading('prog', 'Ton avancée dans le parcours', '/web/progression.html', 'Détail'),
+      h('div', {class: 'panel stack'}, summary ? h('p', {class: 'dash-summary', text: summary}) : null, DS.viz.levelsTimeline(t.attempts, p.mastery, {table: false}),
+        done.length ? h('p', {class: 'fine', text: 'Cette courbe compte des étapes du parcours. Elle ne mesure pas à elle seule ton niveau musical.'}) : null)),
+      days.length ? h('section', {class: 'dash-change', 'aria-labelledby': 'chg'}, heading('chg', 'Ce qui change, à niveau égal', '/web/progression.html#comparer', 'Tout comparer'),
+        h('div', {class: 'panel stack'}, shown.length ? DS.viz.compareRows(shown) : h('p', {text: 'Pas encore de comparaison : il faut au moins 16 réponses au même exercice et au même niveau.'}),
+          shown.length && short.length ? h('p', {class: 'fine', text: `${fmt.plural(short.length, 'autre niveau travaillé n’a', 'autres niveaux travaillés n’ont')} pas encore assez de réponses pour être comparé${short.length > 1 ? 's' : ''}.`}) : null)) : null];
   }
 
   // ------------------------------------------------------------ ce qui tient, ce qui résiste

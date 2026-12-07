@@ -119,11 +119,14 @@
   const pct = v => v == null ? '—' : `${Math.round(v * 100)} %`;
   function ago(iso) {
     if (!iso) return 'jamais';
-    const days = (Date.now() - new Date(iso).getTime()) / 86400000;
-    if (days < 1 / 24) return 'il y a quelques minutes';
-    if (days < 1) return `il y a ${Math.round(days * 24)} h`;
-    if (days < 2) return 'hier';
-    if (days < 60) return `il y a ${Math.floor(days)} jours`;
+    const then = new Date(iso), now = new Date(), hours = (now - then) / 3600000;
+    // Jours comptés au calendrier local, comme partout dans l’interface : « hier » désigne la veille.
+    const noon = d => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+    const days = Math.round((noon(now) - noon(then)) / 86400000);
+    if (hours < 1) return 'il y a quelques minutes';
+    if (days < 1) return `il y a ${Math.max(1, Math.round(hours))} h`;
+    if (days === 1) return 'hier';
+    if (days < 60) return `il y a ${days} jours`;
     return `il y a ${Math.round(days / 30)} mois`;
   }
   const date = iso => iso ? new Date(iso).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';

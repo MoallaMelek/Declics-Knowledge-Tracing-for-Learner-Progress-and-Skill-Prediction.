@@ -333,7 +333,6 @@
     learner = await api.learner(learner.id).catch(() => learner);
     // Réponses une par une (lecture seule) : pour montrer le déroulé et comparer à exercice et niveau égaux.
     const history = await api.timeline(learner.id).then(t => t.attempts).catch(() => []);
-    const mastery = await api.progress(learner.id).then(p => p.mastery).catch(() => []);
     if (ctx && ctx.stale()) return;
     const mine = history.filter(a => a.session === s.session.id);
     const earlier = b => {
@@ -341,10 +340,9 @@
       const before = history.filter(a => a.exercise === b.exercise && a.level === b.level && a.session !== s.session.id && a.at < mine[0].at).slice(-10);
       return before.length >= 4 ? `Avant cette séance, au même niveau : ${before.filter(a => a.correct).length} sur tes ${before.length} dernières réponses.` : 'Pas assez de réponses antérieures à ce niveau pour comparer.';
     };
-    // Le champ `newly_mastered` du serveur compare avec tout l'historique : pour une séance ancienne il inclurait des
-    // niveaux franchis plus tard. On n'affiche que ceux dont la date de franchissement tombe pendant cette séance.
-    const gained = mine.length ? s.newly_mastered.filter(n => mastery.some(m => m.exercise === n.exercise && m.level === n.level
-      && m.mastered_at && m.mastered_at >= mine[0].at && m.mastered_at <= mine[mine.length - 1].at)) : [];
+    const gained = s.newly_mastered;   // le serveur ne lit que les réponses données jusqu’à la fin de la séance
+    // La proposition de suite est toujours calculée maintenant : on le dit quand la séance n’est plus la dernière.
+    const old = mine.length > 0 && history.some(a => a.session !== s.session.id && a.at > mine[mine.length - 1].at);
     const ofBlock = b => mine.filter(a => a.exercise === b.exercise && a.level === b.level).map(a => a.correct);
     const ended = s.session.status === 'terminee';
     const scored = s.predictions.filter(p => p.status === 'ok');
@@ -381,7 +379,8 @@
         gained.length ? h('ul', {class: 'stack', style: 'margin-top:12px'}, gained.map(m => h('li', {}, h('span', {class: 'tag tag-strong', text: 'niveau acquis'}), ` ${m.title}, niveau ${m.level}`))) : null,
         t ? h('p', {style: 'margin-top:12px', text: t.threshold_cents ? `Ton seuil de hauteur est estimé à environ ${fmt.num(t.threshold_cents)} cents (100 cents = un demi-ton)${t.reliability.startsWith('indicatif') ? ', de façon indicative : moins de 4 changements de sens' : ''}.` : `Pas d’estimation fiable de ton seuil cette fois : ${DS.tu(t.reliability)}.`}) : null) : null,
       // 6 : prochaine activité recommandée
-      plan.length ? h('section', {class: 'section', 'aria-labelledby': 'b-next'}, h('h2', {id: 'b-next', text: 'La suite que je te propose'}),
+      plan.length ? h('section', {class: 'section', 'aria-labelledby': 'b-next'}, h('h2', {id: 'b-next', text: old ? 'À faire aujourd’hui' : 'La suite que je te propose'}),
+        old ? h('p', {class: 'fine', text: 'Proposition calculée maintenant, avec tout ton historique. Elle ne fait pas partie de ce bilan.'}) : null,
         h('ul', {style: 'margin-top:12px'}, plan.slice(0, 3).map(b => h('li', {class: 'summary-block is-plain', 'data-family': DS.family(b.exercise)}, h('i', {'aria-hidden': 'true'}),
           h('div', {class: 'row-main'}, h('h3', {text: `${titleOf(b.exercise)}, niveau ${b.level}`}), h('p', {text: reasonFr(b)})))))) : null,
       // 7 : retour au dashboard

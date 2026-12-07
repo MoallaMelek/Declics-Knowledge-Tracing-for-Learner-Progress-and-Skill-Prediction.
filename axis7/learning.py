@@ -541,12 +541,34 @@ def finish_session(session_id: str):
     return session_summary(session_id)
 
 
+def newly_mastered(history, session_id):
+    """(exercise, level) whose criterion became met through an answer of this session and still held at its last answer.
+
+    Only answers given up to the end of the session are read, so a summary never changes afterwards."""
+    mine = [i for i, h in enumerate(history) if h['session'] == session_id]
+    if not mine:
+        return []
+    past = history[:mine[-1] + 1]
+    out = []
+    for ex in cat.EXERCISES:
+        window = ex['mastery_window']
+        if window is None:
+            continue
+        for lv in ex['levels']:
+            items = [h for h in past if h['exercise'] == ex['id'] and h['level'] == lv['level']]
+            c = cat.chance(ex['id'], lv['level'])
+            held = [_meets(items[max(0, i - window):i], window, c) for i in range(len(items) + 1)]
+            if held[-1] and any(items[i - 1]['session'] == session_id and held[i] and not held[i - 1]
+                                for i in range(1, len(items) + 1)):
+                out.append((ex['id'], lv['level']))
+    return out
+
+
 @router.get('/sessions/{session_id}/summary')
 def session_summary(session_id: str):
     with connect() as conn:
         s = _session(conn, session_id)
         rows = conn.execute('SELECT * FROM items WHERE session=? ORDER BY seq', (session_id,)).fetchall()
-        history_before = _history(conn, s['learner'], before=s['created_at'])
         history_all = _history(conn, s['learner'])
     answered = [r for r in rows if r['answered_at']]
     by_block = []
@@ -554,9 +576,7 @@ def session_summary(session_id: str):
         mine = [r for r in answered if r['block'] == i]
         by_block.append({'exercise': b['exercise'], 'title': cat.EXERCISE_BY_ID[b['exercise']]['title'], 'level': b['level'],
                          'reason': b['reason'], 'answered': len(mine), 'planned': b['count'], 'correct': sum(r['correct'] for r in mine)})
-    before, after = mastery(history_before), mastery(history_all)
-    newly = [{'exercise': e, 'title': cat.EXERCISE_BY_ID[e]['title'], 'level': l} for (e, l), v in after.items()
-             if v['status'] == 'maitrise' and before[(e, l)]['status'] != 'maitrise']
+    newly = [{'exercise': e, 'title': cat.EXERCISE_BY_ID[e]['title'], 'level': l} for e, l in newly_mastered(history_all, session_id)]
     predictions = []
     for r in answered:
         p = json.loads(r['prediction'])
