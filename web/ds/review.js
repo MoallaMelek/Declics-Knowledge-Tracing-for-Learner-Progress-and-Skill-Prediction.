@@ -130,32 +130,66 @@
         gaps.map(g => h('i', {class: kept.includes(g) ? null : 'is-out', style: `height:${pct(g * 1000 / top)}`}))),
       h('p', {text: `Moyenne : ${DS.fmt.num(d.mean_iti_ms, 0)} ms pour ${d.target_ms} demandées (${d.tempo_error_pct > 0 ? '+' : ''}${DS.fmt.num(d.tempo_error_pct)} %). Variation : ${DS.fmt.num(d.cv_pct)} %. Il faut rester sous 8 % pour les deux.`}));
   }
+  /* Cadences : les accords sont relus dans les notes jouées, puis vérifiés contre la bonne réponse du serveur.
+     Si la lecture ne concorde pas avec elle, rien n'est dessiné. */
+  const TRIADS = {'0,4,7': 'I', '2,5,9': 'ii', '0,5,9': 'IV', '2,7,11': 'V', '0,4,9': 'vi', '0,3,7': 'i', '0,5,8': 'iv'};
+  const ROLE = {I: 'repos', i: 'repos', ii: 'préparation', IV: 'départ', iv: 'départ', V: 'tension', vi: 'surprise'};
+  const ENDING = {'V,I': 'La tension (V) se résout sur le repos (I) : la phrase est terminée.',
+    'IV,I': 'On revient au repos (I) depuis le IV, sans passer par la tension : une fin plus douce.',
+    'V,vi': 'Après la tension (V), on attend le repos : un accord mineur (vi) arrive à sa place, la phrase continue.'};
+  function cadence(item, res) {
+    const label = String(res.details.expected_label ?? '');
+    const at = new Map();
+    for (const e of item.served.audio) if (e.midi != null) { if (!at.has(e.t)) at.set(e.t, []); at.get(e.t).push(e.midi); }
+    const chords = [...at.entries()].sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    if (chords.length !== 4) return null;
+    const read = tonic => chords.map(c => TRIADS[[...new Set(c.map(m => ((m - tonic) % 12 + 12) % 12))].sort((x, y) => x - y).join()]);
+    const arrow = label.match(/\((?:(\w+) )?→ (\w+)\)/);
+    const fits = r => r.every(Boolean) && (arrow ? r[3] === arrow[2] && (!arrow[1] || r[2] === arrow[1]) : r.join(' – ') === label);
+    const found = [0, 2, 5, 7].map(read).filter(fits);
+    if (found.length !== 1) return null;
+    const roman = found[0];
+    const why = arrow ? (arrow[1] ? ENDING[`${roman[2]},${roman[3]}`] : 'La phrase s’arrête sur la tension (V) : elle reste en suspens, comme une question.') : null;
+    const text = `Quatre accords : ${roman.map((r, i) => `${r} (${ROLE[r]}) ${[...chords[i]].sort((x, y) => x - y).slice(1).map(name).join(' ')}`).join(', ')}.`;
+    return section('La phrase, accord par accord', arrow ? 'Les deux derniers accords, encadrés, font la fin de phrase. Écoute-les à nouveau.' : 'Dans l’ordre où ils ont été joués.',
+      h('ol', {class: `rv-chords${arrow ? ' is-cadence' : ''}`, 'aria-label': text}, roman.map((r, i) => h('li', {class: `is-${r === 'V' ? 'tension' : r === 'I' || r === 'i' ? 'rest' : 'other'}`},
+        h('strong', {text: r}), h('span', {text: ROLE[r]}), h('small', {text: [...chords[i]].sort((x, y) => x - y).slice(1).map(name).join(' ')})))),
+      why ? h('p', {class: 'rv-why', text: why}) : null);
+  }
+
+  const BEAT = 60 / 90;   // tempo fixe de cet exercice : le serveur exprime sa tolérance en temps (battements)
+  const secs = t => `${DS.fmt.num(t, 1)} s`;
   function rhythmEcho(item, res, taps) {
     const d = res.details;
     const onsets = item.served.audio.slice(4).map(e => e.t);   // après les 4 clics du décompte
-    if (!taps || onsets.length !== d.expected) return null;
+    if (!taps || taps.length < 2 || onsets.length !== d.expected) return null;
     const expected = onsets.map(o => o - onsets[0]);
     const sorted = [...taps].sort((x, y) => x - y);
+    const length = expected[expected.length - 1], span = sorted[sorted.length - 1] - sorted[0];
+    const tempo = `Durée du premier au dernier son : ${secs(length)} demandées, ${secs(span)} pour tes frappes.`;
     if (sorted.length !== expected.length || d.within == null) {
-      // Nombre de frappes différent : le serveur ne compare pas les positions, on n'en invente pas.
+      // Nombre de frappes différent : le serveur ne compare pas les positions, on n'associe aucune frappe à un son.
       const own = sorted.map(t => t - sorted[0]);
-      const end = expected[expected.length - 1] * 1.06;
-      return section('Le rythme demandé', `${d.taps} frappe${d.taps > 1 ? 's' : ''} pour ${d.expected} sons : les positions ne sont pas comparées.`,
-        h('div', {class: 'rv-rows', role: 'img', 'aria-label': `${d.expected} sons demandés, ${own.length} frappes.`}, track('Demandé', expected, end)));
+      const end = Math.max(length, span) * 1.05;
+      const gap = d.taps - d.expected;
+      return section('Demandé et frappé, en temps réel',
+        `Même échelle en secondes, chaque ligne part de son premier son. Aucune frappe n’est associée à un son précis : on ne peut pas savoir laquelle est ${gap > 0 ? 'en trop' : 'manquante'}. ${tempo}`,
+        h('p', {class: 'rv-why', text: `${d.taps} frappe${d.taps > 1 ? 's' : ''} pour ${d.expected} sons : ${Math.abs(gap)} ${gap > 0 ? 'de trop' : 'de moins'}.`}),
+        h('div', {class: 'rv-rows', role: 'img', 'aria-label': `${d.expected} sons demandés sur ${secs(length)}, ${own.length} frappes sur ${secs(span)}.`}, track('Demandé', expected, end), track('Toi', own, end)));
     }
-    const span = sorted[sorted.length - 1] - sorted[0], length = expected[expected.length - 1];
     if (!(span > 0)) return null;
     const mine = sorted.map(t => (t - sorted[0]) / span * length);
-    const marks = new Set(mine.map((t, i) => Math.abs(t - expected[i]) > d.tolerance_beats ? i : -1).filter(i => i >= 0));
+    const pad = d.tolerance_beats * BEAT;
+    const marks = new Set(mine.map((t, i) => Math.abs(t - expected[i]) > pad + 1e-3 ? i : -1).filter(i => i >= 0));
     if (mine.length - marks.size !== d.within) return null;
-    const pad = d.tolerance_beats, end = length + 2 * pad;
+    const end = length + 2 * pad;
     const shifted = list => list.map(t => t + pad);
-    return section('Demandé et frappé', 'Tes frappes sont ramenées à la même durée totale : seul le placement compte, pas la vitesse. Zone claire : tolérance. Repère cerclé : frappe en dehors.',
-      h('div', {class: 'rv-rows', role: 'img', 'aria-label': `${d.within} frappes bien placées sur ${d.expected}.${marks.size ? ` En dehors : ${[...marks].map(i => `n° ${i + 1}`).join(', ')}.` : ''}`},
+    return section('Demandé et frappé, durées ajustées', `Tes frappes sont ramenées à la même durée totale : le schéma montre le placement, pas la vitesse. ${tempo} Zone claire : tolérance. Repère cerclé : frappe en dehors.`,
+      h('div', {class: 'rv-rows', role: 'img', 'aria-label': `${d.within} frappes bien placées sur ${d.expected}.${marks.size ? ` En dehors : ${[...marks].map(i => `n° ${i + 1}`).join(', ')}.` : ''} ${tempo}`},
         track('Demandé', shifted(expected), end), track('Toi', shifted(mine), end, marks, {at: shifted(expected).map(t => t - pad), width: pad})));
   }
 
-  const BY_EXERCISE = {'hauteur-comparaison': pitch, intervalles: interval, accords: chord, melodies, rythmes: rhythms, degres: degree};
+  const BY_EXERCISE = {'hauteur-comparaison': pitch, intervalles: interval, accords: chord, melodies, rythmes: rhythms, degres: degree, cadences: cadence};
 
   /* Renvoie la comparaison illustrée, ou null s'il n'y a rien de fiable à montrer. */
   DS.review = function review(item, res, response) {

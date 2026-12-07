@@ -48,3 +48,33 @@ def test_pages_count_practised_days_with_the_same_function():
 def test_comparison_needs_two_disjoint_packs_of_eight():
     source = (WEB / 'viz.js').read_text(encoding='utf-8')
     assert 'COMPARE_MIN = 8' in source and 'Math.floor(list.length / 2)' in source
+
+
+def test_assessment_shows_no_added_teaching_aid():
+    source = (WEB / 'pages' / 'session.js').read_text(encoding='utf-8')
+    css = (WEB / 'declic-ds.css').read_text(encoding='utf-8')
+    assert "ex === 'hauteur-seuil' || Boolean(session && session.kind === 'evaluation')" in source
+    assert 'assessment ? null : frame(ex)' in source and source.count('frame(ex)') == 1
+    # every enlarged tap-pad rule excludes the assessment
+    assert css.count('.stage[data-type="tap"]') == css.count('.stage[data-type="tap"]:not([data-assessment])') > 0
+
+
+def test_cadences_can_be_read_back_from_the_notes_played():
+    import random
+    names = {'0,4,7': 'I', '2,5,9': 'ii', '0,5,9': 'IV', '2,7,11': 'V', '0,4,9': 'vi'}
+    for level in next(e for e in cat.EXERCISES if e['id'] == 'cadences')['levels']:
+        for seed in range(40):
+            served, answer = cat.generate('cadences', level['level'], random.Random(seed))
+            chords = {}
+            for event in served['audio']:
+                chords.setdefault(event['t'], set()).add((event['midi'] - answer['tonic']) % 12)
+            read = [names[','.join(map(str, sorted(chords[t])))] for t in sorted(chords)]
+            expected = cat.CADENCES[answer['value']][1] if answer['value'] in cat.CADENCES else cat.PROGRESSIONS[answer['value']]
+            assert read == expected and answer['tonic'] % 12 in (0, 2, 5, 7)
+
+
+def test_rhythm_correction_uses_the_server_beat_for_its_tolerance():
+    source = (WEB / 'review.js').read_text(encoding='utf-8')
+    assert 'const BEAT = 60 / 90' in source and 'd.tolerance_beats * BEAT' in source
+    import inspect
+    assert 'beat = 60 / 90' in inspect.getsource(cat.generate)

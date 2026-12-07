@@ -372,10 +372,10 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .scene .player:disabled:not(.is-playing) { background: transparent; color: var(--on-fam); box-shadow: inset 0 0 0 2px var(--on-fam); }
 .scene .player:focus-visible { outline: 3px solid var(--on-fam); outline-offset: 4px; }
 @media (max-width: 560px) { .scene { gap: var(--s4); padding: var(--s4) var(--s3); } .frame { gap: var(--s4); } .frame li { min-height: 68px; font-size: var(--t-sm); } .frame li + li::before { left: calc(var(--s4) * -1 - 2px); width: var(--s4); } .scene .player { width: 100%; min-height: 68px; } }
-.stage[data-type="tap"] .tap-pad { width: 100%; min-height: clamp(200px, calc(100vh - 560px), 420px); border-radius: 24px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-.stage[data-type="tap"] .tap-pad:not(:disabled) { background: radial-gradient(circle at 50% 50%, transparent 0 64px, rgba(22, 23, 27, .16) 65px 67px, transparent 68px 112px, rgba(22, 23, 27, .1) 113px 115px, transparent 116px), var(--fam); }
-.stage[data-type="tap"] .tap-dot { width: 84px; height: 84px; }
-.stage[data-type="tap"] .tap-label { font-size: var(--t-md); }
+.stage[data-type="tap"]:not([data-assessment]) .tap-pad { width: 100%; min-height: clamp(200px, calc(100vh - 560px), 420px); border-radius: 24px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.stage[data-type="tap"]:not([data-assessment]) .tap-pad:not(:disabled) { background: radial-gradient(circle at 50% 50%, transparent 0 64px, rgba(22, 23, 27, .16) 65px 67px, transparent 68px 112px, rgba(22, 23, 27, .1) 113px 115px, transparent 116px), var(--fam); }
+.stage[data-type="tap"]:not([data-assessment]) .tap-dot { width: 84px; height: 84px; }
+.stage[data-type="tap"]:not([data-assessment]) .tap-label { font-size: var(--t-md); }
 .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); width: 100%; }
 .options.is-many { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); width: 100%; }
 .opt { position: relative; display: flex; align-items: center; justify-content: center; min-height: 104px; padding: var(--s5) var(--s4) var(--s4); border: 0; border-radius: var(--r-l); background: var(--surface-2); color: var(--text); font-weight: 750; font-size: 1.3125rem; line-height: 1.25; text-align: center; transition: transform var(--d-fast) var(--ease); touch-action: manipulation; }
@@ -783,4 +783,32 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .cmp-now { background: var(--fam-data, var(--text)); }
 .cmp-key { margin-top: var(--s3); }
 .cmp-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-left: var(--s2); }
+
+/* ---------------------------------------------------------------- grand écran : l'exercice occupe la hauteur disponible */
+@media (min-width: 900px) and (min-height: 760px) {
+  .stage:not([data-assessment]) { width: min(900px, 100% - 2 * var(--s6)); min-height: calc(100vh - 88px); justify-content: center; padding-block: var(--s5); }
+  .stage.is-wide:not([data-assessment]) { width: min(1040px, 100% - 2 * var(--s6)); }
+  .stage:not([data-assessment]) .stage-body { gap: var(--s6); margin-top: var(--s6); }
+  .stage:not([data-assessment]) .prompt { font-size: clamp(30px, 2.6vw, 38px); max-width: 26ch; }
+  .stage:not([data-assessment]) .scene { gap: var(--s6); padding: var(--s7) var(--s6); }
+  .stage:not([data-assessment]) .scene .frame { width: min(100%, 620px); justify-content: center; }
+  .stage:not([data-assessment]) .scene .frame li { min-height: 92px; flex: 1 1 0; display: grid; place-content: center; font-size: var(--t-md); }
+  .stage:not([data-assessment]) .scene .player { width: min(100%, 440px); min-height: 92px; font-size: var(--t-lg); }
+  .stage:not([data-assessment]) .opt { min-height: 132px; font-size: var(--t-lg); }
+  .stage:not([data-assessment]) .options.is-many .opt { min-height: 104px; font-size: var(--t-md); }
+  .stage:not([data-assessment]) .stage-help { margin-top: var(--s5); }
+}
+
+/* ---------------------------------------------------------------- correction des cadences : la phrase en quatre accords */
+.rv-chords { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.rv-chords li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--s3) 2px; border-radius: var(--r-m); background: var(--surface-2); text-align: center; }
+.rv-chords li strong { font-size: var(--t-xl); line-height: 1.1; }
+.rv-chords li span { font-size: var(--t-xs); font-weight: 750; }
+.rv-chords li small { font-size: 12px; color: var(--muted); }
+.rv-chords li.is-tension { background: var(--fam); color: var(--on-fam); }
+.rv-chords li.is-tension small { color: var(--on-fam); }
+.rv-chords li.is-rest { box-shadow: inset 0 0 0 2px var(--text); }
+.rv-chords.is-cadence li:nth-child(-n+2):not(.is-tension) { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.rv-chords.is-cadence li:nth-child(n+3) { border-bottom: 4px solid var(--text); }
+.rv-why { margin-top: var(--s3); font-weight: 700; font-size: var(--t-sm); }
 

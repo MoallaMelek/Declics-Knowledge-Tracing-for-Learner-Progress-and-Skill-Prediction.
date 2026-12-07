@@ -158,6 +158,9 @@
     const prompt = h('h1', {class: 'prompt', id: 'q', text: DS.tu(s.prompt)});
     const stage = h('article', {class: `stage enter${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
       prompt, body, message, helpBlock(item, s));
+    // Évaluation initiale et mesure de seuil : aucun ajout pédagogique (ni schéma de la tâche, ni zone de frappe agrandie).
+    const assessment = ex === 'hauteur-seuil' || Boolean(session && session.kind === 'evaluation');
+    if (assessment) stage.setAttribute('data-assessment', '');
     show([bar(progress, false, item), stage], true);
 
     let heard = false;
@@ -211,7 +214,7 @@
 
     if (item.response_type === 'choice') {
       // Scène d'écoute : le déroulé de la tâche et le bouton d'écoute, identiques d'un essai à l'autre (aucun indice).
-      body.append(...(s.audio.length ? [h('div', {class: 'scene'}, frame(ex), player())] : []), h('div', {class: `options${s.options.length > 4 ? ' is-many' : ''}`, role: 'group', 'aria-label': 'Réponses possibles'},
+      body.append(...(s.audio.length ? [h('div', {class: 'scene'}, assessment ? null : frame(ex), player())] : []), h('div', {class: `options${s.options.length > 4 ? ' is-many' : ''}`, role: 'group', 'aria-label': 'Réponses possibles'},
         s.options.map((o, i) => h('button', {type: 'button', class: 'opt', 'data-value': o.value, onclick: ev => { ev.currentTarget.classList.add('is-picked'); submit({choice: o.value}); }},
           i < 9 ? h('kbd', {text: String(i + 1)}) : null, h('span', {text: DS.tu(o.label)})))));
       bindKeys(e => { const n = Number(e.key); if (n >= 1 && n <= Math.min(9, s.options.length) && !e.repeat) submit({choice: s.options[n - 1].value}); });
