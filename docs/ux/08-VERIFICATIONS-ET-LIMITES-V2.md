@@ -13,14 +13,14 @@ Puis ouvrir http://127.0.0.1:8000/. La base utilisée est la copie `runtime\lear
 Revenir à la V1 : branche `ux/learner-redesign`. Version d'avant les refontes : commit `225c53c`, intact.
 
 ## Vérifié (preuves dans `09-preuves/` du zip)
-- Suite complète de tests : voir `09-preuves/tests/`. Référence V1 : 650 réussis, 1 ignoré.
+- Suite complète : 665 réussis, 1 ignoré, aucun échec (référence V1 : 650 réussis, 1 ignoré).
 - 13 tests ajoutés : thème posé avant la feuille de style, choix mémorisé, aucun emblème sur question et correction, barre de séance neutre, rien d'animé pendant le stimulus, graphiques existants.
 - 10 parcours automatisés en navigateur (ceux de la V1) rejoués.
 - Contrôles V2 en navigateur : thème système et choix sur 8 pages, synchronisation entre onglets, mouvement réduit, aucune animation pendant l'audio, raccourcis clavier, cibles tactiles, anneau de focus.
 - Accessibilité calculée à 320, 390, 768, 1024, 1440 et 1920 px dans les deux thèmes : contraste du texte, noms accessibles, titres, débordement horizontal. Seule réserve : le lien « laboratoire » dans une phrase fait 18 px de haut (exception WCAG pour un lien en ligne).
 - Les 12 exercices (question et correction) capturés dans les deux thèmes, sans débordement ni erreur console.
 - Zoom 200 % et 400 % (reflux) : ni débordement ni texte coupé sur 7 pages.
-- Minutages et envois de réponse de `session.js` identiques à la V1 (comparaison ligne à ligne).
+- Délais, réécoutes, envois de réponse et appels audio de `session.js` identiques à la V1 : les quatre lignes qui diffèrent ne changent que l'affichage. `axis7/` n'est pas modifié.
 
 ## Limites
 - Aucun lecteur d'écran utilisé.
