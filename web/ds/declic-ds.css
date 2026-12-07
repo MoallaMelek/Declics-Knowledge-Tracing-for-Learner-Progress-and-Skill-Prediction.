@@ -66,6 +66,7 @@ button { cursor: pointer; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 ::selection { background: var(--selection); color: var(--text); }
+p { text-wrap: pretty; }
 input, textarea { caret-color: var(--action); }
 strong { font-weight: 750; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--t-sm); }
@@ -659,10 +660,10 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .hist-day > h2::first-letter { text-transform: uppercase; }
 .hist-day > h2 small { font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
 .hist-day > ul { display: flex; flex-direction: column; gap: 4px; }
-.hist { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) minmax(0, 1.2fr) 5.5em; grid-template-areas: 'time main score act'; gap: var(--s3); align-items: center; padding: var(--s2) var(--s3); background: var(--surface); border-radius: var(--r-m); border-left: 5px solid transparent; }
-.hist.is-evaluation { border-left-color: var(--text); }
+.hist { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) minmax(0, 1.2fr) 5.5em; grid-template-areas: 'time main score act'; gap: var(--s3); align-items: center; padding: var(--s2) var(--s3); background: var(--surface); border-radius: var(--r-m);  }
+.hist.is-evaluation { box-shadow: inset 0 0 0 2px var(--text); }
 .hist.is-interrompue { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-.hist.is-active { border-left-color: var(--action); }
+.hist.is-active { box-shadow: inset 0 0 0 2px var(--action); }
 .hist time { grid-area: time; font-variant-numeric: tabular-nums; font-weight: 750; font-size: var(--t-sm); }
 .hist-main { grid-area: main; min-width: 0; }
 .hist h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s2); font-size: var(--t-sm); }

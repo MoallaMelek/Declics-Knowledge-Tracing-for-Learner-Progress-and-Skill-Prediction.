@@ -156,7 +156,7 @@
     const message = h('p', {class: 'form-error', role: 'alert'});
     const body = h('div', {class: 'stage-body'});
     const prompt = h('h1', {class: 'prompt', id: 'q', text: DS.tu(s.prompt)});
-    const stage = h('article', {class: `stage enter${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
+    const stage = h('article', {class: `stage${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
       prompt, body, message, helpBlock(item, s));
     // Évaluation initiale et mesure de seuil : aucun ajout pédagogique (ni schéma de la tâche, ni zone de frappe agrandie).
     const assessment = ex === 'hauteur-seuil' || Boolean(session && session.kind === 'evaluation');
