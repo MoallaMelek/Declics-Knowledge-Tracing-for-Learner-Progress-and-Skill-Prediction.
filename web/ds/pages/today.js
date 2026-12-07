@@ -113,7 +113,7 @@
       title = 'Reprends ta séance';
       lead = `${fmt.KIND[a.kind]} commencée ${fmt.ago(a.created_at)}, en pause sur « ${titleOf(current.exercise)} » : ${done} question${done > 1 ? 's' : ''} sur ${a.total} faite${done > 1 ? 's' : ''}, conservée${done > 1 ? 's' : ''}.`;
       extra = h('div', {class: 'session-resume'}, DS.beats(Array.from({length: a.total}, (_, i) => i < done ? 'done' : i === done ? 'now' : ''), {label: `${done} questions faites sur ${a.total}`}));
-      cta = h('a', {class: 'btn btn-primary btn-big', href: `${SESSION}?resume=1`}, icon('play'), `Reprendre (${done} / ${a.total})`);
+      cta = h('a', {class: 'btn btn-primary btn-big', href: `${SESSION}?resume=1`}, icon('play'), `Reprendre la séance (${done} / ${a.total})`);
       secondary.push(h('a', {class: 'btn btn-big', href: `${SESSION}?new=1`, text: 'Autre séance'}));
       whyTitle = 'Au programme de cette séance';
       blocks = session.plan;
@@ -141,7 +141,7 @@
     const days = DS.viz.practiceDays(t.attempts);
     const last = done[done.length - 1];
     const summary = !days.length ? null : done.length
-      ? `${fmt.plural(done.length, 'niveau franchi', 'niveaux franchis')} depuis le ${DS.viz.dayLabel(days[0].key)}, sur ${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')}. Le dernier : ${titleOf(last.exercise)}, niveau ${last.level} (${fmt.ago(last.mastered_at)}).`
+      ? `${fmt.plural(done.length, 'niveau franchi', 'niveaux franchis')} depuis le ${DS.viz.dayLabel(days[0].key)}, sur ${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')} et ${fmt.plural(t.attempts.length, 'réponse', 'réponses')}. Le dernier : ${titleOf(last.exercise)}, niveau ${last.level} (${fmt.ago(last.mastered_at)}).`
       : `${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')}, aucun niveau franchi pour l’instant. Un niveau est franchi quand tes dernières réponses à ce niveau sont presque toutes justes.`;
     return h('section', {class: 'dash-prog', 'aria-labelledby': 'prog'}, heading('prog', 'Est-ce que je progresse ?', '/web/progression.html', 'Détail'),
       h('div', {class: 'panel stack'}, summary ? h('p', {class: 'dash-summary', text: summary}) : null, DS.viz.levelsTimeline(t.attempts, p.mastery, {table: false})));
