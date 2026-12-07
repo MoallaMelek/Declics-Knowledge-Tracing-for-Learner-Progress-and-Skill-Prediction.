@@ -46,7 +46,7 @@
     const rated = p.skills.filter(s => s.status === 'evalue').length;
     return h('div', {class: 'page'}, header(),
       h('p', {class: 'lead', text: rated ? `${rated} compétence${rated > 1 ? 's' : ''} sur ${p.skills.length} ${rated > 1 ? 'ont' : 'a'} assez de réponses pour être lue${rated > 1 ? 's' : ''}.` : 'Pas encore assez de réponses pour lire tes compétences : il en faut au moins 6 par compétence.'}),
-      h('div', {class: 'smap-page'}, map),
+      h('h2', {class: 'sr-only', text: 'Carte des compétences'}), h('div', {class: 'smap-page'}, map),
       h('details', {class: 'more', style: 'margin-top:24px'}, h('summary', {text: 'Comment lire cette carte'}), h('div', {class: 'more-body stack'},
         h('p', {text: 'La réussite est calculée sur tes 20 dernières réponses d’entraînement de la compétence. Le trait vertical marque ce que donnerait le hasard (50 % quand il y a deux choix).'}),
         h('p', {text: 'Les groupes comparent ta réussite au hasard. Ils ne mesurent ni un talent ni une maîtrise définitive.'}),

@@ -72,3 +72,6 @@
   .bar-value { grid-column: 2; text-align: left; }
   .archive-list li { flex-direction: column; }
 }
+
+/* Mobile : un libellé de bouton long passe à la ligne au lieu de faire défiler toute la page (présentation seule). */
+@media (max-width: 560px) { .wrap a.btn { max-width: 100%; white-space: normal; height: auto; } }
