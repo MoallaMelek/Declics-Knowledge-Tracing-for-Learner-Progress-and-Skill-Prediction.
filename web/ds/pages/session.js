@@ -62,7 +62,7 @@
     } else if (active && !forceNew) {
       title = 'Ta séance t’attend';
       lead = `${active.progress.answered} question${active.progress.answered > 1 ? 's' : ''} sur ${active.progress.total} déjà faite${active.progress.answered > 1 ? 's' : ''}. Tu reprends à la question où tu t’étais arrêté ; tes réponses sont conservées.`;
-      label = `Reprendre la séance (${active.progress.answered} / ${active.progress.total})`; body = {kind: 'auto'};
+      label = `Reprendre la séance (${active.progress.answered} / ${active.progress.total})`; body = {kind: 'auto'};
     } else if (first) {
       title = 'Ton premier bilan';
       lead = 'Environ 10 minutes, 30 questions courtes pour situer ton oreille, ton rythme et ta lecture. Il n’y a rien à réussir : il sert à choisir tes premiers exercices.';
@@ -88,7 +88,7 @@
     return h('div', {class: 'page page-start'},
       h('div', {class: 'start'}, h('div', {class: 'start-body'},
         h('h1', {text: title}), h('p', {class: 'lead', text: lead}),
-        interrupts ? h('p', {class: 'notice', role: 'status'}, h('strong', {text: 'À savoir : '}), `tu as une séance en cours (${active.progress.answered} / ${active.progress.total}). La commencer remplace l’ancienne.`) : null,
+        interrupts ? h('p', {class: 'notice', role: 'status'}, h('strong', {text: 'À savoir : '}), `tu as une séance en cours (${active.progress.answered} / ${active.progress.total}). La commencer remplace l’ancienne.`) : null,
         h('div', {class: 'cluster'}, h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: go}, icon('play'), label),
           interrupts ? h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => begin({kind: 'auto'})}, 'Reprendre ma séance plutôt') : null,
           h('a', {class: 'btn btn-quiet', href: HOME, text: 'Plus tard'}))), art),

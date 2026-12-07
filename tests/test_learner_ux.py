@@ -51,3 +51,49 @@ def test_legacy_technical_pages_point_back_to_learner_space():
 def test_reduced_motion_and_focus_are_handled_in_css():
     css=(WEB/'ds/declic-ds.css').read_text(encoding='utf8')
     assert 'prefers-reduced-motion' in css and ':focus-visible' in css and 'min-height' in css
+
+
+# ---------------------------------------------------------------- Art direction V2: themes and measurement safety
+def read(rel):return (WEB/rel).read_text(encoding='utf8')
+
+def function_body(src,name):
+    """Source of one function declared at the top level of a page script (two-space indent)."""
+    start=re.search(rf'\n  (?:async )?function {name}\(',src).start()
+    after=re.compile(r'\n  (?:async )?function \w+\(').search(src,start+10)
+    return src[start:after.start() if after else len(src)]
+
+@pytest.mark.parametrize('name',NEW+['index'])
+def test_theme_is_applied_by_a_blocking_script_before_the_stylesheet(name):
+    head=read(f'{name}.html').split('</head>')[0]
+    script=re.search(r'<script src="/web/ds/theme\.js[^"]*"></script>',head)
+    assert script,'theme.js must load synchronously in <head>, without defer or async'
+    css=head.find('declic-ds.css')
+    assert css<0 or script.start()<css
+
+def test_themes_follow_the_system_by_default_and_are_remembered():
+    js=read('ds/theme.js');css=read('ds/declic-ds.css')
+    assert "'declic-theme'" in js and 'prefers-color-scheme: dark' in js and "addEventListener('storage'" in js
+    assert ":root[data-theme='dark']" in css and ":root[data-theme='light']" in css
+
+def test_question_and_correction_screens_carry_no_emblem():
+    s=read('ds/pages/session.js')
+    for name in ('itemScreen','feedbackScreen','measureScreen','bar'):assert 'motif(' not in function_body(s,name),name
+    assert 'motif(' in function_body(s,'startScreen')
+
+def test_session_progress_never_shows_right_or_wrong():
+    body=function_body(read('ds/pages/session.js'),'bar')
+    assert "'done'" in body and "'now'" in body
+    for leak in ("'ok'","'ko'",'correct)','.correct'):assert leak not in body,leak
+
+def test_nothing_moves_while_the_stimulus_plays():
+    css=read('ds/declic-ds.css')
+    rules=[(sel.strip(),body) for sel,body in re.findall(r'([^{}]+)\{([^{}]*)\}',css) if re.search(r'\.(?:scene|player|phases)\b',sel)]
+    assert any('is-playing' in sel for sel,_ in rules)
+    for sel,body in rules:
+        assert 'animation' not in body,sel
+        if 'is-playing' in sel:assert 'transition' not in body,sel
+
+def test_every_chart_call_uses_an_existing_visualisation():
+    t=ds_text()
+    exported={n.strip() for n in re.search(r'DS\.viz = \{([^}]*)\}',t).group(1).split(',')}
+    assert set(re.findall(r'DS\.viz\.(\w+)',t))<=exported

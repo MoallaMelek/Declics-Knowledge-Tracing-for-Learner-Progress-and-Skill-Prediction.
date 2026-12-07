@@ -16,7 +16,7 @@
         days.length ? h('ul', {class: 'stack'}, days.map(d => h('li', {text: `${fmt.date(d.date)} : ${fmt.plural(d.answers, 'réponse', 'réponses')}, ${fmt.pct(d.correct / d.answers)} justes`}))) : null);
     }
     const shown = days.slice(-max);
-    const old = i => i < shown.length - 7 ? 'is-old' : null;   // sur petit écran, les 7 jours les plus récents
+    const old = i => i < shown.length - 7 ? 'is-old is-older' : i < shown.length - 5 ? 'is-older' : null;   // petit écran : les 7, puis 5 derniers jours (le tableau garde tout)
     const count = (d, fam) => Object.entries(d.skills || {}).reduce((a, [skill, v]) => a + (DS.family(skill) === fam ? v.answers : 0), 0);
     const sequencer = h('table', {class: 'sequencer', style: `--days:${shown.length}`},
       h('caption', {class: 'sr-only', text: 'Nombre de réponses par famille d’exercices et part de réponses justes, par jour de pratique'}),
