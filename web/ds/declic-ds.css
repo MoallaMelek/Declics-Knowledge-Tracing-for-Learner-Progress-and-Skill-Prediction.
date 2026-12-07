@@ -523,6 +523,7 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .dash { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: 'prog change' 'map map' 'recent fam'; gap: var(--s6) var(--s5); margin-top: var(--s6); align-items: start; }
 .dash > * { min-width: 0; }
 .dash-prog { grid-area: prog; } .dash-change { grid-area: change; } .dash-recent { grid-area: recent; } .dash-map { grid-area: map; } .dash-fam { grid-area: fam; }
+.dash-fam .fam-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dash-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s3); }
 .dash-head h2 { font-size: var(--t-lg); }
 .dash-summary { max-width: 70ch; }
@@ -601,7 +602,7 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
   .newbie { grid-template-columns: minmax(0, 1fr); }
   .tl-grid { grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: 128px 36px auto; }
 }
-@media (max-width: 360px) { .fam-tiles { grid-template-columns: minmax(0, 1fr); } .smap-row { gap: var(--s2); padding-inline: var(--s2); } }
+@media (max-width: 360px) { .fam-tiles, .dash-fam .fam-tiles { grid-template-columns: minmax(0, 1fr); } .smap-row { gap: var(--s2); padding-inline: var(--s2); } }
 @media (hover: hover) and (pointer: fine) {
   .smap-row:hover, .recent a:hover, .fam-tiles a:hover { background: var(--surface-3); }
 }
