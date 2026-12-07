@@ -14,7 +14,7 @@
     const played = [];
     const whites = [], blacks = [];
     const keyFor = {};
-    const strip = h('div', {class: 'kb-keys', role: 'group', 'aria-label': 'Clavier : cliquez les touches pour jouer'});
+    const strip = h('div', {class: 'kb-keys', role: 'group', 'aria-label': 'Clavier : clique sur les touches pour jouer'});
     let whiteIndex = 0;
     for (let m = low; m <= high; m++) {
       const black = BLACK.has(m % 12);
@@ -40,7 +40,7 @@
       const k = keyFor[m]; if (k) { k.classList.remove('is-hit'); void k.offsetWidth; k.classList.add('is-hit'); }
     }
     function render() {
-      answer.textContent = played.length ? `Votre réponse : ${played.map(noteName).join(' · ')}` : 'Votre réponse : aucune note pour l’instant.';
+      answer.textContent = played.length ? `Ta réponse : ${played.map(noteName).join(' · ')}` : 'Ta réponse : aucune note pour l’instant.';
       undo.disabled = clear.disabled = !played.length;
       onChange(played.slice());
     }
@@ -90,7 +90,7 @@
 
   function tapper(container, {label = 'Taper', onTap = () => {}} = {}) {
     let origin = null, taps = [], active = false;
-    const pad = h('button', {type: 'button', class: 'tap-pad', disabled: true, 'aria-label': 'Zone de frappe : appuyez ici ou sur la barre d’espace'},
+    const pad = h('button', {type: 'button', class: 'tap-pad', disabled: true, 'aria-label': 'Zone de frappe : appuie ici ou sur la barre d’espace'},
       h('span', {class: 'tap-dot'}), h('span', {class: 'tap-label', text: label}));
     const count = h('p', {class: 'tap-count', 'aria-live': 'polite'});
     container.replaceChildren(pad, count);

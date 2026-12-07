@@ -22,9 +22,9 @@
     const rated = p.skills.filter(s => s.status === 'evalue').length;
     return h('div', {class: 'page'}, header(),
       h('p', {class: 'lead', text: rated ? `${rated} compétence${rated > 1 ? 's' : ''} sur ${cat.skills.length} ${rated > 1 ? 'ont' : 'a'} assez de réponses pour être lue${rated > 1 ? 's' : ''}. Les autres se précisent au fil de tes séances.` : 'Pas encore assez de réponses pour lire tes compétences : il en faut au moins 6 par compétence.'}),
-      h('h2', {class: 'sr-only', text: 'Compétences par domaine'}), h('ul', {class: 'divide', style: 'margin-top:24px'}, cat.skills.map(sk => skillRow(sk, bySkill[sk.id], cat, mastery, p, strong, weak))),
+      h('h2', {class: 'sr-only', text: 'Compétences par domaine'}), h('ul', {style: 'margin-top:24px'}, cat.skills.map(sk => skillRow(sk, bySkill[sk.id], cat, mastery, p, strong, weak))),
       h('aside', {class: 'notice', style: 'margin-top:32px'}, h('strong', {text: 'Comment lire ces chiffres. '}),
-        'La réussite est calculée sur tes 20 dernières réponses de la compétence. Le trait doré repère ce que donnerait le hasard (par exemple 50 % quand il y a deux choix). ' +
+        'La réussite est calculée sur tes 20 dernières réponses de la compétence. Le repère vertical marque ce que donnerait le hasard (par exemple 50 % quand il y a deux choix). ' +
         'Quand tu passes à un niveau plus difficile, la réussite baisse normalement : ce n’est pas une régression.'));
   }
   const header = () => h('header', {class: 'page-head'}, h('h1', {text: 'Compétences'}), h('p', {text: 'Ce que tu réussis, d’après tes réponses. Aucune note globale : chaque compétence est lue séparément.'}));
@@ -44,9 +44,10 @@
     let summary;
     if (!s || !s.attempts) summary = h('p', {class: 'muted', text: 'Pas encore pratiquée.'});
     else if (!read) summary = h('p', {class: 'muted', text: `${fmt.plural(s.attempts, 'réponse', 'réponses')} pour l’instant : il en faut au moins 6 pour lire cette compétence.`});
-    else summary = h('div', {class: 'stack', style: 'gap:6px'},
-      h('p', {}, h('strong', {text: fmt.pct(s.recent_rate)}), ` de réussite sur tes ${s.recent_count} dernières réponses. Le hasard donnerait environ ${fmt.pct(s.chance)}.`),
-      h('div', {class: 'meter', style: 'margin-bottom:10px', role: 'img', 'aria-label': `Réussite récente ${fmt.pct(s.recent_rate)}, hasard ${fmt.pct(s.chance)}`}, h('i', {style: `width:${s.recent_rate * 100}%`}), h('b', {style: `left:calc(${s.chance * 100}% - 1px)`, title: 'Repère du hasard'})));
+    else summary = h('div', {},
+      h('div', {class: 'skill-measure'}, h('strong', {text: fmt.pct(s.recent_rate)}),
+        h('div', {class: 'meter', role: 'img', 'aria-label': `Réussite récente ${fmt.pct(s.recent_rate)}, hasard ${fmt.pct(s.chance)}`}, h('i', {style: `width:${s.recent_rate * 100}%`}), h('b', {style: `left:calc(${s.chance * 100}% - 1px)`, title: 'Repère du hasard'}))),
+      h('p', {class: 'fine', text: `de réussite sur tes ${s.recent_count} dernières réponses ; le hasard donnerait environ ${fmt.pct(s.chance)}.`}));
 
     const details = h('details', {class: 'more'}, h('summary', {text: 'Voir le détail'}), h('div', {class: 'more-body stack'},
       s && s.attempts ? h('p', {text: `${fmt.plural(s.attempts, 'réponse', 'réponses')} d’entraînement au total${s.last_practiced ? `, dernière pratique ${fmt.ago(s.last_practiced)}` : ''}.`}) : null,
@@ -59,9 +60,15 @@
       errs.length ? h('div', {}, h('h4', {text: 'Erreurs qui reviennent'}), h('ul', {class: 'stack', style: 'margin-top:8px'}, errs.map(x => h('li', {text: `${titleOf(x.exercise)} : ${DS.tu(x.error)} (${fmt.plural(x.count, 'fois', 'fois')}).`})))) : null,
       meas.length ? h('p', {class: 'fine', text: `Mesure associée : ${meas.map(e => titleOf(e.id)).join(', ')}.${sk.id === 'hauteur' && p.pitch_threshold ? ` Ton dernier seuil estimé : environ ${fmt.num(p.pitch_threshold.threshold_cents)} cents (${p.pitch_threshold.reliability}).` : ''}`}) : null));
 
-    return h('li', {class: 'ex', style: 'align-items:flex-start'}, h('span', {class: 'ex-glyph'}, icon(DS.GLYPH[(exs[0] || meas[0] || {}).id] || 'ear')),
-      h('div', {class: 'row-main'}, h('h3', {}, sk.label, ' ', ...tags), h('p', {class: 'ex-sub', text: BLURB[sk.id] || ''}), summary,
-        lv.length ? h('p', {class: 'ex-sub muted', text: `${done} niveau${done > 1 ? 'x' : ''} acquis sur ${lv.length}`}) : null, details),
-      target ? h('div', {class: 'ex-act'}, h('a', {class: 'btn btn-secondary', 'aria-label': `S’entraîner : ${sk.label}`, href: `${SESSION}?exercise=${encodeURIComponent(target.e.id)}&level=${target.f && target.f.level != null ? target.f.level : 1}`, text: 'S’entraîner'})) : null);
+    // Quatre lectures distinctes : réussite observée, niveaux, quantité de pratique, difficultés.
+    const levels = lv.length ? h('div', {class: 'skill-levels'},
+      DS.beats(lv.map(m => m.status === 'maitrise' || m.covered_by ? 'on' : ''), {label: `${done} niveau${done > 1 ? 'x' : ''} acquis sur ${lv.length}`}),
+      h('span', {class: 'fine', text: `${done} niveau${done > 1 ? 'x' : ''} acquis sur ${lv.length}`})) : null;
+    const amount = s && s.attempts ? `${fmt.plural(s.attempts, 'réponse', 'réponses')}${s.last_practiced ? ` · ${fmt.ago(s.last_practiced)}` : ''}` : '';
+    const trouble = errs.length ? `${fmt.plural(errs.length, 'erreur qui revient', 'erreurs qui reviennent')} (détail ci-dessous)` : '';
+    return h('li', {class: 'skill', 'data-family': DS.family(sk.id)}, h('span', {class: 'fam-field', 'aria-hidden': 'true'}, DS.motif(sk.id)),
+      h('div', {class: 'row-main'}, h('h3', {}, sk.label, ' ', ...tags), h('p', {class: 'ex-sub', text: BLURB[sk.id] || ''}), summary, levels,
+        amount || trouble ? h('p', {class: 'fine', text: [amount, trouble].filter(Boolean).join(' · ')}) : null, details),
+      target ? h('div', {class: 'ex-act'}, h('a', {class: 'btn', 'aria-label': `S’entraîner : ${sk.label}`, href: `${SESSION}?exercise=${encodeURIComponent(target.e.id)}&level=${target.f && target.f.level != null ? target.f.level : 1}`, text: 'S’entraîner'})) : null);
   }
 })(window.DS);

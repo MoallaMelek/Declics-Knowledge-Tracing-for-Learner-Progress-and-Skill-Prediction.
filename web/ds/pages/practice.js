@@ -28,12 +28,24 @@
       const rows = view.rows.filter(r => (filters.cat === 'tous' || r.category === filters.cat) && (filters.state === 'tous' || r.state === filters.state)
         && (!q || `${r.title} ${r.objective} ${r.skillLabel}`.toLowerCase().includes(q)));
       count.textContent = rows.length ? `${fmt.plural(rows.length, 'exercice', 'exercices')}` : '';
-      list.replaceChildren(rows.length ? h('ul', {class: 'divide'}, rows.map(r => row(r, view))) : h('div', {class: 'empty'}, h('h3', {text: 'Aucun exercice ne correspond'}),
-        h('p', {text: 'Essaie un autre mot ou retire un filtre.'}), h('button', {type: 'button', class: 'btn btn-secondary', text: 'Tout afficher', onclick: () => { filters = {q: '', cat: 'tous', state: 'tous'}; search.value = ''; DS.reload(); }})));
+      if (!rows.length) {
+        list.replaceChildren(h('div', {class: 'empty'}, h('h3', {text: 'Aucun exercice ne correspond'}), h('p', {text: 'Essaie un autre mot ou retire un filtre.'}),
+          h('button', {type: 'button', class: 'btn btn-secondary', text: 'Tout afficher', onclick: () => { filters = {q: '', cat: 'tous', state: 'tous'}; search.value = ''; DS.reload(); }})));
+        return;
+      }
+      // Regroupés par famille : la couleur et l'emblème disent d'un coup d'œil de quel travail il s'agit.
+      list.replaceChildren(...DS.FAMILIES.map(([fam, name]) => {
+        const group = rows.filter(r => DS.family(r.skill) === fam);
+        return group.length ? h('section', {class: 'family-group', 'data-family': fam, 'aria-labelledby': `fam-${fam}`},
+          h('h3', {class: 'group-title', id: `fam-${fam}`}, h('i', {'aria-hidden': 'true'}), name), h('ul', {}, group.map(r => row(r, view)))) : null;
+      }).filter(Boolean));
     }
     const recommended = l.initial_assessment_done && p.next_plan.length ? h('section', {'aria-labelledby': 'rec'}, h('h2', {id: 'rec', text: 'Recommandés pour toi'}),
-      h('ul', {class: 'divide', style: 'margin-top:12px'}, p.next_plan.slice(0, 3).map(b => h('li', {class: 'row'}, h('div', {class: 'row-main'}, h('h3', {text: `${titleOf(b.exercise)} · niveau ${b.level}`}), h('p', {text: DS.reasonFr(b)})),
-        h('a', {class: 'btn btn-primary', href: `${SESSION}?exercise=${encodeURIComponent(b.exercise)}&level=${b.level}`, text: 'S’entraîner'}))))) : null;
+      h('ul', {class: 'recommended', style: 'margin-top:12px'}, p.next_plan.slice(0, 3).map(b => h('li', {},
+        h('a', {class: 'reco', 'data-family': DS.family(b.exercise), href: `${SESSION}?exercise=${encodeURIComponent(b.exercise)}&level=${b.level}`},
+          h('span', {class: 'fam-field', 'aria-hidden': 'true'}, DS.motif(b.exercise)),
+          h('div', {class: 'reco-body'}, h('h3', {text: `${titleOf(b.exercise)} · niveau ${b.level}`}), h('p', {text: DS.reasonFr(b)}),
+            h('span', {class: 'reco-go'}, h('i', {'aria-hidden': 'true'}, icon('play')), 'S’entraîner'))))))) : null;
     draw();
     return h('div', {class: 'page'},
       h('header', {class: 'page-head'}, h('h1', {text: 'Pratiquer'}), h('p', {text: 'Choisis un exercice, ou laisse DÉCLIC composer ta séance depuis Aujourd’hui.'})),
@@ -61,24 +73,25 @@
 
   function row(r, view) {
     const e = r.e, f = r.f;
-    const ticks = r.levels.length ? h('div', {class: 'ticks ex-levels', role: 'img', 'aria-label': `${r.done} niveau${r.done > 1 ? 'x' : ''} acquis sur ${r.levels.length}`, style: 'max-width:260px'},
-      r.levels.map(m => { const st = DS.viz.levelState(m, f); return h('span', {class: `tick ${st === 'done' ? 'is-done' : st === 'now' ? 'is-now' : ''}`, title: `Niveau ${m.level}`}); })) : null;
+    const ticks = r.levels.length ? DS.beats(r.levels.map(m => { const st = DS.viz.levelState(m, f); return st === 'done' ? 'on' : st === 'now' ? 'now' : ''; }),
+      {label: `${r.done} niveau${r.done > 1 ? 'x' : ''} acquis sur ${r.levels.length}`, cls: 'ex-levels'}) : null;
     const status = e.mastery_window == null ? 'Mesure sans niveaux' : r.state === 'acquis' ? 'Tous les niveaux sont acquis'
       : f && f.level != null ? `${r.attempts ? 'Prochaine étape' : 'À découvrir'} : niveau ${f.level} sur ${r.levels.length}` : '';
     const needs = f && f.prerequisites.filter(x => !x.met);
     const start = e.mastery_window == null ? 1 : (f && f.level != null ? f.level : 1);
-    return h('li', {class: 'ex'}, h('span', {class: 'ex-glyph'}, icon(DS.GLYPH[e.id] || 'ear')),
-      h('div', {class: 'row-main'}, h('h3', {text: r.title}), h('p', {class: 'ex-sub', text: r.objective}),
+    return h('li', {class: 'ex', 'data-family': DS.family(e.skill)}, h('span', {class: 'fam-chip', 'aria-hidden': 'true'}, DS.motif(e.id)),
+      h('div', {class: 'row-main'}, h('h4', {text: r.title}), h('p', {class: 'ex-sub', text: r.objective}),
         h('p', {class: 'ex-sub muted', text: `${r.skillLabel}${status ? ` · ${status}` : ''}`}), ticks,
         needs && needs.length ? h('p', {class: 'ex-sub', style: 'margin-top:4px'}, h('span', {class: 'tag tag-new', text: 'conseillé d’abord'}), ` ${needs.map(x => `${x.title}, niveau ${x.level}`).join(' ; ')}`) : null),
       h('div', {class: 'ex-act'}, h('a', {class: 'btn btn-primary', href: `${SESSION}?exercise=${encodeURIComponent(e.id)}&level=${start}`, 'aria-label': `S’entraîner : ${r.title}`, text: e.mastery_window == null ? 'Faire la mesure' : 'S’entraîner'}),
-        h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => sheet(r, view), 'aria-label': `Fiche de l’exercice : ${r.title}`, text: 'Fiche'})));
+        h('button', {type: 'button', class: 'btn btn-quiet', onclick: () => sheet(r, view), 'aria-label': `Fiche de l’exercice : ${r.title}`, text: 'Fiche'})));
   }
 
   // Fiche détaillée à la demande (dialogue accessible).
   function sheet(r, view) {
     const e = r.e;
-    const dlg = h('dialog', {class: 'dlg', style: 'width:min(640px,100vw - 24px);max-height:90dvh;overflow:auto', 'aria-labelledby': 'sh-t'},
+    const dlg = h('dialog', {class: 'dlg', style: 'width:min(640px,100vw - 24px);max-height:90dvh;overflow:auto', 'aria-labelledby': 'sh-t', 'data-family': DS.family(e.skill)},
+      h('div', {class: 'fam-field sheet-field', 'aria-hidden': 'true'}, DS.motif(e.id)),
       h('h2', {id: 'sh-t', text: r.title}),
       h('p', {class: 'fine', text: r.skillLabel}),
       h('div', {class: 'stack', style: 'margin-top:16px'},

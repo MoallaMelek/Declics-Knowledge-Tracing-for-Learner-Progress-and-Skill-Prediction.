@@ -1,12 +1,14 @@
 'use strict';
 /* Séance : espace immersif et concentré. Écran de départ → questions (interaction adaptée à chaque exercice)
    → correction pédagogique → bilan. Les mécanismes de timing, de correction et de mesure sont ceux de
-   learn/audio.js, learn/widgets.js et du serveur : rien n'est modifié ici, seulement la présentation.
+   learn/audio.js, learn/widgets.js (seules ses formulations tutoient désormais) et du serveur : rien n'est modifié
+   ici, seulement la présentation. Validité des mesures : aucun visuel ne dépend du stimulus d'une question, rien ne
+   s'anime pendant l'audio, et la barre d'avancement ne dit jamais si une réponse précédente était juste.
    Les prévisions O08 restent enregistrées par le serveur avant chaque réponse ; ici elles ne sont plus
    annoncées dans le retour pédagogique : un détail facultatif, fermé par défaut, les rappelle. */
 (function (DS) {
   const {h, api, fmt, icon, titleOf, reasonFr, SKILL} = DS;
-  const L = window.Learn;                       // learn/audio.js + learn/widgets.js (inchangés)
+  const L = window.Learn;                       // learn/audio.js + learn/widgets.js
   const params = new URLSearchParams(location.search);
   const HOME = '/web/aujourdhui.html';
   let learner = null, session = null, cleanup = [], mainEl = null, itemShown = false;
@@ -80,13 +82,17 @@
       }
       begin(body);
     };
-    return h('div', {class: 'page-narrow stack'},
-      h('h1', {text: title}), h('p', {class: 'feedback-text', text: lead}),
-      interrupts ? h('p', {class: 'notice', role: 'status'}, h('strong', {text: 'À savoir : '}), `tu as une séance en cours (${active.progress.answered} / ${active.progress.total}). La commencer remplace l’ancienne.`) : null,
-      h('div', {class: 'cluster'}, h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: go}, icon('play'), label),
-        interrupts ? h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => begin({kind: 'auto'})}, 'Reprendre ma séance plutôt') : null,
-        h('a', {class: 'btn btn-quiet', href: HOME, text: 'Plus tard'})),
-      h('ul', {class: 'stack fine', style: 'margin-top:24px'},
+    // Visuel : l'emblème de l'exercice choisi, ou les quatre familles quand la séance les mélange.
+    const art = exercise && level ? h('div', {class: 'fam-field', 'data-family': DS.family(exercise)}, DS.motif(exercise))
+      : h('div', {class: 'welcome-pads is-art', 'aria-hidden': 'true'}, ['hauteur', 'rythme', 'lecture', 'tonalite'].map(k => h('div', {class: 'fam-field', 'data-family': DS.family(k)}, DS.motif(k))));
+    return h('div', {class: 'page page-start'},
+      h('div', {class: 'start'}, h('div', {class: 'start-body'},
+        h('h1', {text: title}), h('p', {class: 'lead', text: lead}),
+        interrupts ? h('p', {class: 'notice', role: 'status'}, h('strong', {text: 'À savoir : '}), `tu as une séance en cours (${active.progress.answered} / ${active.progress.total}). La commencer remplace l’ancienne.`) : null,
+        h('div', {class: 'cluster'}, h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: go}, icon('play'), label),
+          interrupts ? h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => begin({kind: 'auto'})}, 'Reprendre ma séance plutôt') : null,
+          h('a', {class: 'btn btn-quiet', href: HOME, text: 'Plus tard'}))), art),
+      h('ul', {class: 'tips fine'},
         h('li', {}, h('strong', {text: 'Du son : '}), 'haut-parleurs ou casque, volume moyen. Tu peux réécouter quand l’exercice le permet.'),
         h('li', {}, h('strong', {text: 'Aucun instrument : '}), 'tu réponds en touchant l’écran, avec la souris ou au clavier.'),
         h('li', {}, h('strong', {text: 'Pas de micro : '}), 'seules tes réponses sont enregistrées.'),
@@ -113,12 +119,17 @@
   }
 
   // ------------------------------------------------------------------ barre de séance
-  function bar(progress, corrected) {
+  // Un temps par question (groupés par quatre) : fait / en cours / à venir, sans jamais dire juste ou faux.
+  function bar(progress, corrected, item) {
     const answered = progress.answered;
-    const ticks = Array.from({length: progress.total}, (_, i) => h('span', {class: `tick ${i < answered ? 'is-done' : (!corrected && i === answered) ? 'is-now' : ''}`}));
-    return h('div', {class: 'session-bar'}, h('div', {class: 'session-bar-in'},
-      h('button', {type: 'button', class: 'btn btn-quiet', onclick: leave, 'aria-label': 'Quitter : la séance est mise en pause'}, icon('close'), 'Quitter'),
-      h('div', {class: 'ticks', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': progress.total, 'aria-valuenow': answered, 'aria-label': 'Avancement de la séance'}, ticks),
+    const states = Array.from({length: progress.total}, (_, i) => i < answered ? 'done' : (!corrected && i === answered) ? 'now' : '');
+    const tag = item && item.exercise === 'hauteur-seuil' ? 'Mesure' : session && session.kind === 'evaluation' ? 'Premier bilan' : null;
+    return h('div', {class: 'session-bar', 'data-family': item ? DS.family(item.exercise) : null}, h('div', {class: 'session-bar-in'},
+      h('button', {type: 'button', class: 'btn btn-quiet', onclick: leave, 'aria-label': 'Quitter : la séance est mise en pause'}, icon('close'), h('span', {text: 'Quitter'})),
+      h('div', {class: 'session-progress'},
+        DS.beats(states, {label: 'Avancement de la séance', attrs: {role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': progress.total, 'aria-valuenow': answered}}),
+        item ? h('p', {class: 'session-meta'}, h('i', {'aria-hidden': 'true'}), h('span', {class: 'meta-text', text: `${SKILL[item.skill] || item.skill} · ${item.title} · niveau ${item.level}`}),
+          tag ? h('span', {class: 'tag tag-measure', text: tag}) : null) : null),
       h('span', {class: 'session-count', text: `${Math.min(corrected ? answered : answered + 1, progress.total)} / ${progress.total}`})));
   }
   function leave() { location.assign(HOME); }
@@ -140,9 +151,9 @@
     const message = h('p', {class: 'form-error', role: 'alert'});
     const body = h('div', {class: 'stage-body'});
     const prompt = h('h1', {class: 'prompt', id: 'q', text: DS.tu(s.prompt)});
-    const stage = h('article', {class: 'stage enter', 'aria-labelledby': 'q'},
-      h('p', {class: 'stage-skill', text: `${SKILL[item.skill] || item.skill} · ${item.title} · niveau ${item.level}`}), prompt, body, message, helpBlock(item, s));
-    show([bar(progress, false), stage], true);
+    const stage = h('article', {class: `stage enter${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
+      prompt, body, message, helpBlock(item, s));
+    show([bar(progress, false, item), stage], true);
 
     let heard = false;
     async function listen(auto) {
@@ -152,20 +163,31 @@
       if (!auto && heard) { if (replays >= s.replays) return; replays++; }
       heard = true;
       const btn = body.querySelector('.player');
-      if (btn) { btn.disabled = true; btn.classList.add('is-playing'); }
+      // État de lecture franc et immobile (pas d'animation pendant l'audio).
+      if (btn) { btn.disabled = true; btn.classList.add('is-playing'); face(btn, 'playing', 'ear', 'Lecture…'); }
       try { const p = L.audio.play(s.audio); await p.done; } catch (e) { message.textContent = e.message; }
       stimulusEnd = performance.now();
       if (btn) { btn.classList.remove('is-playing'); setPlayer(btn); }
     }
     const left = () => s.replays - replays;
+    function face(btn, state, ic, text) {
+      btn.dataset.state = state;
+      btn.querySelector('.pb').replaceChildren(icon(ic));
+      btn.querySelector('.pl').textContent = text;
+    }
     function setPlayer(btn) {
       const none = s.replays != null && heard && left() <= 0;
       btn.disabled = none;
-      btn.querySelector('.pl').textContent = none ? 'Plus de réécoute' : heard ? `Réécouter${s.replays ? ` (${left()})` : ''}` : 'Écouter';
+      face(btn, none ? 'none' : heard ? 'heard' : 'idle', heard && !none ? 'replay' : 'play', none ? 'Plus de réécoute' : heard ? `Réécouter${s.replays ? ` (${left()})` : ''}` : 'Écouter');
     }
-    function player() {
-      return h('button', {type: 'button', class: 'player', onclick: () => listen(false)}, h('span', {class: 'pb'}, icon('play')),
-        h('span', {class: 'pl', text: 'Écouter'}), h('span', {class: 'bars', 'aria-hidden': 'true'}, h('i'), h('i'), h('i')));
+    function player(compact) {
+      return h('button', {type: 'button', class: `player${compact ? ' is-compact' : ''}`, 'data-state': 'idle', onclick: () => listen(false)}, h('span', {class: 'pb'}, icon('play')),
+        h('span', {class: 'pl', text: 'Écouter'}));
+    }
+    // Les deux temps d'un exercice de frappe : le repère change avec les mêmes événements que la consigne écrite.
+    function phases(...labels) {
+      const list = h('ol', {class: 'phases', 'aria-hidden': 'true'}, labels.map(l => h('li', {text: l})));
+      return {list, at: i => [...list.children].forEach((li, n) => li.classList.toggle('is-on', n === i))};
     }
     async function submit(response) {
       if (busy) return; busy = true; message.textContent = '';
@@ -183,7 +205,8 @@
     const bindKeys = (fn) => { document.addEventListener('keydown', fn); cleanup.push(() => document.removeEventListener('keydown', fn)); };
 
     if (item.response_type === 'choice') {
-      body.append(...(s.audio.length ? [player()] : []), h('div', {class: 'options', role: 'group', 'aria-label': 'Réponses possibles'},
+      // Scène d'écoute : un grand champ uni et un bouton central, identiques d'un essai à l'autre (aucun indice).
+      body.append(...(s.audio.length ? [h('div', {class: 'scene'}, player())] : []), h('div', {class: `options${s.options.length > 4 ? ' is-many' : ''}`, role: 'group', 'aria-label': 'Réponses possibles'},
         s.options.map((o, i) => h('button', {type: 'button', class: 'opt', 'data-value': o.value, onclick: ev => { ev.currentTarget.classList.add('is-picked'); submit({choice: o.value}); }},
           i < 9 ? h('kbd', {text: String(i + 1)}) : null, h('span', {text: DS.tu(o.label)})))));
       bindKeys(e => { const n = Number(e.key); if (n >= 1 && n <= Math.min(9, s.options.length) && !e.repeat) submit({choice: s.options[n - 1].value}); });
@@ -203,7 +226,7 @@
       const kb = L.widgets.keyboard(box, {low: s.keyboard.low, high: s.keyboard.high, start: s.keyboard.start, max: 16, onChange: notes => { validate.disabled = !notes.length; }});
       cleanup.push(kb.destroy);
       validate.addEventListener('click', () => submit({notes: kb.notes()}));
-      body.append(h('div', {class: 'cluster'}, player(), h('span', {class: 'fine', text: `${s.keyboard.length} notes · la première est marquée en doré sur le clavier`})), box, h('div', {}, validate));
+      body.append(h('div', {class: 'listen-row'}, player(true), h('p', {class: 'fine', text: `${s.keyboard.length} notes · la première est marquée en orange sur le clavier`})), box, h('div', {}, validate));
       requestAnimationFrame(() => { const st = box.querySelector('.is-start'); if (st) st.scrollIntoView({inline: 'center', block: 'nearest'}); });
       listen(true);
     } else if (item.response_type === 'tap' && ex === 'pulsation') {
@@ -211,32 +234,34 @@
       const tp = L.widgets.tapper(pad, {label: 'Touche ici, ou barre d’espace'}); cleanup.push(tp.destroy);
       const go = h('button', {type: 'button', class: 'btn btn-primary btn-big', text: 'Démarrer', 'data-autofocus': true});
       const state = h('p', {class: 'tap-state', 'aria-live': 'polite', text: `${s.tap.sync} clics : tape avec eux, puis continue seul ${s.tap.cont} fois jusqu’au son aigu de fin.`});
+      const phase = phases('Avec les clics', 'Seul');
       async function run() {
         go.disabled = true; message.textContent = '';
         const played = L.audio.play(s.audio, {extra: [{t: s.tap.end_signal, d: 0.35, midi: 88, v: 0.6}]});
         tp.start(played.startPerf);
-        state.textContent = 'Tape avec les clics…';
-        setTimeout(() => { state.textContent = 'Continue seul, au même tempo…'; }, s.tap.sync * s.tap.ioi * 1000 + 150);
+        state.textContent = 'Tape avec les clics…'; phase.at(0);
+        setTimeout(() => { state.textContent = 'Continue seul, au même tempo…'; phase.at(1); }, s.tap.sync * s.tap.ioi * 1000 + 150);
         await played.done;
         tp.stop(); stimulusEnd = performance.now();
-        state.textContent = 'Fin. Correction…';
+        state.textContent = 'Fin. Correction…'; phase.at(-1);
         submit({taps: tp.taps()});
       }
-      onInvalid = () => { go.disabled = false; go.textContent = 'Recommencer'; state.textContent = 'Recommence quand tu es prêt.'; };
+      onInvalid = () => { go.disabled = false; go.textContent = 'Recommencer'; state.textContent = 'Recommence quand tu es prêt.'; phase.at(-1); };
       go.addEventListener('click', run);
-      body.append(state, pad, h('div', {}, go));
+      body.append(phase.list, state, pad, h('div', {}, go));
     } else if (item.response_type === 'tap') {
       const pad = h('div', {class: 'tap-box'});
       const tp = L.widgets.tapper(pad, {label: 'Touche ici, ou barre d’espace'}); cleanup.push(tp.destroy);
       const mine = h('button', {type: 'button', class: 'btn btn-primary', text: 'À moi de taper', disabled: true});
       const validate = h('button', {type: 'button', class: 'btn btn-primary btn-big', text: 'Valider mon rythme', disabled: true});
       const state = h('p', {class: 'tap-state', 'aria-live': 'polite', text: `Écoute le décompte (4 clics) puis le rythme (${s.tap.expected} sons).`});
-      mine.addEventListener('click', () => { tp.start(performance.now()); mine.disabled = true; validate.disabled = false; state.textContent = 'Tape le rythme, puis valide (Entrée).'; });
+      const phase = phases('Écoute', 'À toi'); phase.at(0);
+      mine.addEventListener('click', () => { tp.start(performance.now()); mine.disabled = true; validate.disabled = false; state.textContent = 'Tape le rythme, puis valide (Entrée).'; phase.at(1); });
       validate.addEventListener('click', () => { tp.stop(); submit({taps: tp.taps()}); });
       bindKeys(e => { if (e.key === 'Enter' && !validate.disabled) { e.preventDefault(); validate.click(); } });
-      onInvalid = () => { tp.stop(); mine.disabled = false; validate.disabled = true; state.textContent = 'Réécoute si besoin, puis recommence.'; };
+      onInvalid = () => { tp.stop(); mine.disabled = false; validate.disabled = true; state.textContent = 'Réécoute si besoin, puis recommence.'; phase.at(0); };
       listen(true).then(() => { mine.disabled = false; });
-      body.append(state, h('div', {class: 'cluster'}, player(), mine), pad, h('div', {}, validate));
+      body.append(phase.list, state, h('div', {class: 'listen-row'}, player(true), mine), pad, h('div', {}, validate));
     }
   }
 
@@ -261,13 +286,25 @@
     const p = res.prediction;
     const detail = p && p.status === 'ok' ? h('details', {class: 'more'}, h('summary', {text: 'Détail technique'}), h('div', {class: 'more-body'},
       h('p', {class: 'fine', text: `Avant ta réponse, le modèle de référence O08 (une formule transparente, pas un réseau de neurones) avait estimé ${fmt.pct(p.p)} de chances de réussite, contre ${fmt.pct(p.baseline)} pour ton taux de réussite simple. Résultat : ${ok ? 'réussi' : 'non réussi'}. C’est une estimation enregistrée pour la recherche, pas un jugement sur toi.`}))) : null;
-    show([bar(r.progress, true), h('article', {class: `stage feedback enter ${ok ? 'is-ok' : 'is-ko'}`},
-      h('p', {class: 'stage-skill', text: `${item.title} · niveau ${item.level}`}),
-      h('div', {class: 'verdict'}, h('span', {class: 'verdict-mark'}, icon(ok ? 'check' : 'replay')), h('h1', {role: 'status', text: ok ? 'Juste !' : 'Pas encore'})),
-      h('p', {class: 'feedback-text', style: 'margin-top:16px', text: DS.tu(res.feedback)}),
+    // Après la réponse seulement : la comparaison note à note (même règle positionnelle que la correction du serveur)
+    // ou la portée revue avec son nom.
+    let review = null;
+    if (item.response_type === 'keyboard' && res.details.expected) {
+      const row = (label, notes, ref) => h('div', {}, h('span', {text: label}), h('ol', {}, notes.map((m, i) => {
+        const diff = ref && ref[i] !== m;
+        return h('li', {class: diff ? 'is-diff' : null}, L.widgets.noteName(m), diff ? h('span', {class: 'sr-only', text: ' (différente)'}) : null);
+      })));
+      review = h('div', {class: 'compare'}, row('Attendu', res.details.expected), row('Ta réponse', res.details.given, res.details.expected));
+    } else if (item.response_type === 'staff' && item.served.staff) {
+      review = h('div', {class: 'staff'}); L.widgets.staff(review, item.served.staff);
+    }
+    show([bar(r.progress, true, item), h('article', {class: `stage feedback enter ${ok ? 'is-ok' : 'is-ko'}${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'data-family': DS.family(item.exercise)},
+      h('div', {class: 'verdict'}, h('span', {class: 'verdict-mark'}, icon(ok ? 'check' : 'close')), h('h1', {role: 'status', text: ok ? 'Juste !' : 'Pas encore'})),
+      h('p', {class: 'feedback-text', text: DS.tu(res.feedback)}),
       metrics.length ? h('p', {class: 'fine', style: 'margin-top:8px', text: metrics.join(' · ')}) : null,
-      extra.length ? h('div', {class: 'cluster', style: 'margin-top:20px'}, extra) : null,
-      h('div', {class: 'next'}, next), h('div', {style: 'margin-top:24px'}, detail))], true);
+      review,
+      extra.length ? h('div', {class: 'listen-row', style: 'margin-top:20px'}, extra) : null,
+      h('div', {class: 'next'}, next), detail ? h('div', {style: 'margin-top:24px'}, detail) : null)], true);
     const onKey = e => { if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON' && document.activeElement?.tagName !== 'SUMMARY') next.click(); };
     document.addEventListener('keydown', onKey); cleanup.push(() => document.removeEventListener('keydown', onKey));
   }
@@ -276,8 +313,9 @@
   function measureScreen(item, r) {
     const done = r.progress.answered >= r.progress.total;
     const next = h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: () => done ? summaryScreen(session.id) : nextItem()}, done ? 'Voir le bilan' : 'Question suivante', icon('next'));
-    show([bar(r.progress, true), h('article', {class: 'stage enter'}, h('p', {class: 'stage-skill', text: item.title}), h('h1', {role: 'status', class: 'prompt', text: 'Réponse enregistrée'}),
-      h('p', {class: 'feedback-text', style: 'margin-top:16px', text: 'C’est une mesure : pas de correction pendant qu’elle se déroule, pour ne pas l’influencer. L’écart s’adapte à tes réponses et ton seuil apparaît dans le bilan.'}), h('div', {class: 'next', style: 'margin-top:24px'}, next))], true);
+    show([bar(r.progress, true, item), h('article', {class: 'stage enter', 'data-family': DS.family(item.exercise)},
+      h('span', {class: 'measure-mark', 'aria-hidden': 'true'}, icon('check')), h('h1', {role: 'status', class: 'prompt', text: 'Réponse enregistrée'}),
+      h('p', {class: 'feedback-text', style: 'margin-top:16px', text: 'C’est une mesure : pas de correction pendant qu’elle se déroule, pour ne pas l’influencer. L’écart s’adapte à tes réponses et ton seuil apparaît dans le bilan.'}), h('div', {class: 'next'}, next))], true);
   }
 
   // ------------------------------------------------------------------ bilan
@@ -296,25 +334,29 @@
     const headline = !s.answered ? 'Aucune réponse dans cette séance' : `${s.correct} réponse${s.correct > 1 ? 's' : ''} juste${s.correct > 1 ? 's' : ''} sur ${s.answered}`;
     const sub = !s.answered ? 'Rien n’a été enregistré : aucune question n’a reçu de réponse.' : s.unanswered_served ? `${fmt.plural(s.unanswered_served, 'question affichée est restée', 'questions affichées sont restées')} sans réponse : elle${s.unanswered_served > 1 ? 's' : ''} ne compte${s.unanswered_served > 1 ? 'nt' : ''} pas comme des erreurs.` :
       ended ? 'Toutes tes réponses sont enregistrées dans ta progression.' : 'Cette séance n’est pas terminée.';
-    show([h('div', {class: 'page-narrow stack'},
-      h('div', {}, h('p', {class: 'stage-skill', text: `${fmt.KIND[s.session.kind]} ${fmt.STATUS[s.session.status] || ''} · ${fmt.dateTime(s.session.created_at)}`}), h('h1', {text: headline}), h('p', {class: 'feedback-text', style: 'margin-top:12px', text: sub})),
+    const meter = (part, whole, label) => h('div', {class: 'meter', role: 'img', 'aria-label': label}, h('i', {style: `width:${(part / whole * 100).toFixed(0)}%`}));
+    const kindLine = `${fmt.KIND[s.session.kind]} ${fmt.STATUS[s.session.status] || ''} · ${fmt.dateTime(s.session.created_at)}`;
+    show([h('div', {class: 'page-narrow summary'},
+      h('div', {class: 'summary-score'}, h('p', {class: 'fine', text: kindLine}), h('h1', {text: headline}),
+        s.answered ? meter(s.correct, s.answered, `${s.correct} sur ${s.answered}`) : null, h('p', {text: sub})),
       // 1-2 : activité terminée et résultat observé, par exercice
-      blocks.length ? h('section', {'aria-labelledby': 'b-work'}, h('h2', {id: 'b-work', text: 'Ce que tu as travaillé'}),
-        h('ul', {class: 'divide', style: 'margin-top:12px'}, blocks.map(b => h('li', {class: 'row'}, h('div', {class: 'row-main'}, h('h3', {text: `${b.title} · niveau ${b.level}`}),
-          h('p', {text: `${b.correct} juste${b.correct > 1 ? 's' : ''} sur ${b.answered}${b.answered < b.planned ? ` (${b.planned} prévues)` : ''}`})),
-          h('div', {style: 'width:120px', role: 'img', 'aria-label': `${b.correct} sur ${b.answered}`}, h('div', {class: 'meter'}, h('i', {style: `width:${(b.correct / b.answered * 100).toFixed(0)}%`}))))))) : null,
+      blocks.length ? h('section', {class: 'section', 'aria-labelledby': 'b-work'}, h('h2', {id: 'b-work', text: 'Ce que tu as travaillé'}),
+        h('ul', {style: 'margin-top:12px'}, blocks.map(b => h('li', {class: 'summary-block', 'data-family': DS.family(b.exercise)}, h('i', {'aria-hidden': 'true'}),
+          h('div', {class: 'row-main'}, h('h3', {text: `${b.title} · niveau ${b.level}`}), h('p', {text: `${b.correct} juste${b.correct > 1 ? 's' : ''} sur ${b.answered}${b.answered < b.planned ? ` (${b.planned} prévues)` : ''}`})),
+          meter(b.correct, b.answered, `${b.correct} sur ${b.answered}`))))) : null,
       // 4 : corrections / difficultés importantes
-      s.errors.length ? h('section', {'aria-labelledby': 'b-err'}, h('h2', {id: 'b-err', text: 'À surveiller'}),
-        h('ul', {class: 'stack', style: 'margin-top:12px'}, s.errors.slice(0, 4).map(e => h('li', {text: `${e.title} : ${DS.tu(e.error)} (${e.count} fois dans cette séance).`})))) : null,
+      s.errors.length ? h('section', {class: 'section', 'aria-labelledby': 'b-err'}, h('h2', {id: 'b-err', text: 'À surveiller'}),
+        h('ul', {class: 'bullets stack', style: 'margin-top:12px'}, s.errors.slice(0, 4).map(e => h('li', {text: `${e.title} : ${DS.tu(e.error)} (${e.count} fois dans cette séance).`})))) : null,
       // 5 : progression constatée (documentée uniquement)
-      s.newly_mastered.length || t ? h('section', {'aria-labelledby': 'b-prog'}, h('h2', {id: 'b-prog', text: 'Ce qui avance'}),
+      s.newly_mastered.length || t ? h('section', {class: 'section', 'aria-labelledby': 'b-prog'}, h('h2', {id: 'b-prog', text: 'Ce qui avance'}),
         s.newly_mastered.length ? h('ul', {class: 'stack', style: 'margin-top:12px'}, s.newly_mastered.map(m => h('li', {}, h('span', {class: 'tag tag-strong', text: 'niveau acquis'}), ` ${m.title}, niveau ${m.level}`))) : null,
         t ? h('p', {style: 'margin-top:12px', text: t.threshold_cents ? `Ton seuil de hauteur est estimé à environ ${fmt.num(t.threshold_cents)} cents (100 cents = un demi-ton)${t.reliability.startsWith('indicatif') ? ', de façon indicative : moins de 4 changements de sens' : ''}.` : `Pas d’estimation fiable de ton seuil cette fois : ${DS.tu(t.reliability)}.`}) : null) : null,
       // 6 : prochaine activité recommandée
-      plan.length ? h('section', {'aria-labelledby': 'b-next'}, h('h2', {id: 'b-next', text: 'La suite que je te propose'}),
-        h('ul', {class: 'stack', style: 'margin-top:12px'}, plan.slice(0, 3).map(b => h('li', {}, h('strong', {text: `${titleOf(b.exercise)}, niveau ${b.level}`}), ` : ${reasonFr(b)}`)))) : null,
+      plan.length ? h('section', {class: 'section', 'aria-labelledby': 'b-next'}, h('h2', {id: 'b-next', text: 'La suite que je te propose'}),
+        h('ul', {style: 'margin-top:12px'}, plan.slice(0, 3).map(b => h('li', {class: 'summary-block is-plain', 'data-family': DS.family(b.exercise)}, h('i', {'aria-hidden': 'true'}),
+          h('div', {class: 'row-main'}, h('h3', {text: `${titleOf(b.exercise)}, niveau ${b.level}`}), h('p', {text: reasonFr(b)})))))) : null,
       // 7 : retour au dashboard
-      h('div', {class: 'cluster'}, h('a', {class: 'btn btn-primary btn-big', href: HOME, 'data-autofocus': true}, 'Retour à Aujourd’hui'),
+      h('div', {class: 'cluster section'}, h('a', {class: 'btn btn-primary btn-big', href: HOME, 'data-autofocus': true}, 'Retour à Aujourd’hui'),
         h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => { params.delete('bilan'); begin({kind: 'seance'}); }}, 'Faire une autre séance'),
         h('a', {class: 'btn btn-quiet', href: '/web/historique.html', text: 'Historique'})),
       // détails techniques, à la demande

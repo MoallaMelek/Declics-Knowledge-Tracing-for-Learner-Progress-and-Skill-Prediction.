@@ -23,7 +23,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   function svg(tag, attrs, ...kids) {
     const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null && v !== false) n.setAttribute(k, v);
     n.append(...kids.flat().filter(Boolean));
     return n;
   }
@@ -31,10 +31,10 @@
 
   // Icônes dessinées (trait 1,75, bouts ronds) : pas d'emoji ni de glyphe Unicode en guise d'icône.
   const ICONS = {
-    today: ['circle:12,12,4', 'M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'],
+    today: ['pad:3.5,3.5,7,7', 'rect:13.5,3.5,7,7', 'rect:3.5,13.5,7,7', 'rect:13.5,13.5,7,7'],
     practice: ['circle:12,12,9', 'M10 8.4v7.2l6-3.6z'],
-    skills: ['M5 20v-6M12 20V9M19 20V4'],
-    progress: ['M3 17l5.5-5.5 4 4L20 7', 'M15 7h5v5'],
+    skills: ['M6 4v16M12 4v16M18 4v16', 'pad:3.5,13,5,3.5', 'pad:9.5,7,5,3.5', 'pad:15.5,10,5,3.5'],
+    progress: ['pad:3,15,3.6,6', 'pad:8,12,3.6,9', 'pad:13,8,3.6,13', 'pad:18,3,3.6,18'],
     history: ['circle:12,12,9', 'M12 7v5.2l3.4 2'],
     user: ['circle:12,8,4', 'M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5'],
     lab: ['M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.200V3'],
@@ -53,6 +53,9 @@
     tap: ['circle:12,12,2.500', 'M7 12a5 5 0 0 1 10 0M4 12a8 8 0 0 1 16 0'],
     rhythm: ['M4 14v4M8 9v9M12 12v6M16 5v13M20 10v8'],
     flag: ['M6 21V4M6 5h11l-2 4 2 4H6'],
+    sun: ['circle:12,12,4', 'M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7'],
+    moon: ['M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z'],
+    auto: ['circle:12,12,8.5', 'solid:M12 3.5a8.5 8.5 0 0 1 0 17z'],
   };
   function icon(name, label) {
     const s = svg('svg', {viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
@@ -61,6 +64,8 @@
       if (part.startsWith('circle:')) { const [cx, cy, r] = part.slice(7).split(','); s.append(svg('circle', {cx, cy, r})); }
       else if (part.startsWith('rect:')) { const [x, y, w, hh] = part.slice(5).split(','); s.append(svg('rect', {x, y, width: w, height: hh, rx: '1.500'})); }
       else if (part.startsWith('ellipse:')) { const [cx, cy, rx, ry] = part.slice(8).split(','); s.append(svg('ellipse', {cx, cy, rx, ry, fill: 'currentColor'})); }
+      else if (part.startsWith('pad:')) { const [x, y, w, hh] = part.slice(4).split(','); s.append(svg('rect', {x, y, width: w, height: hh, rx: '1.2', fill: 'currentColor'})); }
+      else if (part.startsWith('solid:')) s.append(svg('path', {d: part.slice(6), fill: 'currentColor'}));
       else s.append(svg('path', {d: part}));
     }
     return s;
@@ -211,6 +216,26 @@
   }
   const skeleton = () => h('div', {class: 'skeleton', role: 'status', 'aria-label': 'Chargement'}, h('i'), h('i'), h('i'));
 
+  // ---------------------------------------------------------------- Thème (posé par theme.js avant le premier rendu)
+  const THEMES = [['system', 'Système', 'auto'], ['light', 'Clair', 'sun'], ['dark', 'Sombre', 'moon']];
+  function themeChoice() {
+    const T = root.DSTheme;
+    if (!T) return null;
+    return h('div', {class: 'theme-choice', role: 'group', 'aria-label': 'Apparence'},
+      THEMES.map(([value, label, ic]) => h('button', {type: 'button', 'data-theme-value': value, 'aria-pressed': String(T.pref() === value), onclick: () => T.set(value)}, icon(ic), label)));
+  }
+  function syncThemeControls() {
+    const T = root.DSTheme;
+    for (const b of document.querySelectorAll('[data-theme-value]')) b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-value') === T.pref()));
+    const quick = document.getElementById('theme-btn');
+    if (!quick) return;
+    const dark = T.current() === 'dark', label = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
+    quick.replaceChildren(icon(dark ? 'sun' : 'moon'));
+    quick.setAttribute('aria-label', label);
+    quick.setAttribute('title', label);
+  }
+  if (root.DSTheme) root.DSTheme.subscribe(syncThemeControls);
+
   // ---------------------------------------------------------------- Coque : barre, navigation, profil
   const NAV = [['today', 'Aujourd’hui', '/web/aujourdhui.html', 'today'], ['practice', 'Pratiquer', '/web/pratiquer.html', 'practice'], ['skills', 'Compétences', '/web/competences.html', 'skills'],
     ['progress', 'Progression', '/web/progression.html', 'progress'], ['history', 'Historique', '/web/historique.html', 'history']];
@@ -222,9 +247,10 @@
     const profileBtn = h('button', {type: 'button', class: 'profile-btn', id: 'profile-btn', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-label': 'Profil et paramètres', onclick: toggleMenu},
       h('span', {class: 'avatar', id: 'avatar', text: '?'}), h('span', {class: 'pname', id: 'pname', text: 'Profil'}), icon('down'));
     const bar = h('header', {class: 'app-bar'}, h('div', {class: 'app-bar-in', style: 'position:relative'},
-      h('a', {class: 'wordmark', href: '/web/aujourdhui.html', 'aria-label': 'DÉCLIC, aujourd’hui'}, 'déclic', h('span', {class: 'beat'})),
+      h('a', {class: 'wordmark', href: '/web/aujourdhui.html', 'aria-label': 'DÉCLIC, aujourd’hui'}, DS.wordmark ? DS.wordmark() : 'DÉCLIC'),
       immersive ? null : nav,
-      h('div', {class: 'bar-end', style: 'position:relative'}, immersive ? null : h('a', {class: 'lab-link', href: '/web/labo.html'}, icon('lab'), 'Laboratoire'), profileBtn)));
+      h('div', {class: 'bar-end', style: 'position:relative'}, immersive ? null : h('a', {class: 'lab-link', href: '/web/labo.html'}, icon('lab'), 'Laboratoire'),
+        root.DSTheme ? h('button', {type: 'button', class: 'icon-btn', id: 'theme-btn', onclick: () => root.DSTheme.set(root.DSTheme.current() === 'dark' ? 'light' : 'dark')}) : null, profileBtn)));
     const bottom = h('nav', {class: 'bottom-nav', 'aria-label': 'Navigation principale (mobile)'},
       NAV.map(([key, label, href, ic]) => h('a', {href, 'aria-current': key === page ? 'page' : null}, icon(ic), label)));
     return {bar, bottom};
@@ -259,7 +285,8 @@
       h('div', {class: 'menu-sep'}),
       h('button', {type: 'button', class: 'menu-item', onclick: () => { closeMenu(false); newProfileDialog(); }}, icon('plus'), 'Créer un profil'),
       h('a', {class: 'menu-item', href: '/web/profil.html'}, icon('user'), h('span', {}, 'Paramètres et données', h('small', {text: 'Exporter, supprimer ce profil'}))),
-      h('a', {class: 'menu-item', href: '/web/labo.html'}, icon('lab'), h('span', {}, 'Laboratoire scientifique', h('small', {text: 'Modèles, expériences, résultats'}))));
+      h('a', {class: 'menu-item', href: '/web/labo.html'}, icon('lab'), h('span', {}, 'Laboratoire scientifique', h('small', {text: 'Modèles, expériences, résultats'}))),
+      root.DSTheme ? h('div', {}, h('h3', {text: 'Apparence'}), themeChoice()) : null);
     const back = h('div', {class: 'backdrop', onclick: () => closeMenu()});
     const onKey = e => {
       if (e.key === 'Escape') { e.preventDefault(); closeMenu(); }
@@ -356,6 +383,7 @@
       h('p', {text: 'DÉCLIC · apprendre la musique à l’oreille, sans instrument.'}),
       h('nav', {class: 'cluster', 'aria-label': 'Liens utiles'}, h('a', {href: '/web/guide.html', text: 'Guide'}), h('a', {href: '/web/labo.html', text: 'Laboratoire scientifique'})))));
     document.body.append(bottom);
+    if (root.DSTheme) syncThemeControls();
     // Autre onglet : le profil actif a changé → on recharge sous la bonne identité (jamais de mélange).
     window.addEventListener('storage', e => {
       if (e.key !== KEY) return;
@@ -368,5 +396,5 @@
 
   Object.assign(DS, {h, svg, svgText, icon, api, call, ApiError, fmt: {num, pct, ago, date, dateShort, dateTime, KIND, STATUS, plural}, SKILL, GLYPH, TITLES, titleOf, MASTERY_LABEL,
     reasonFr, tu, minutes, store, isTest, boot, reload: () => run(), activate, toast, confirmDialog, problem, skeleton, newProfileDialog,
-    state, noProfileView, resolveProfile, updateProfileButton});
+    state, noProfileView, resolveProfile, updateProfileButton, themeChoice});
 })(window);
