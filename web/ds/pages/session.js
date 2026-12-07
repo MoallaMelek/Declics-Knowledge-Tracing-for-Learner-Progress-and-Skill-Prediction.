@@ -199,7 +199,7 @@
       const response_ms = Math.round(performance.now() - (stimulusEnd || started));
       try {
         const r = await api.answer(item.id, {response, response_ms, replays});
-        feedbackScreen(item, r);
+        feedbackScreen(item, r, response);
       } catch (e) {
         busy = false;
         if (e.status === 422) { message.textContent = DS.tu(e.message); if (onInvalid) onInvalid(); }
@@ -271,7 +271,7 @@
   }
 
   // ------------------------------------------------------------------ correction
-  function feedbackScreen(item, r) {
+  function feedbackScreen(item, r, response) {
     const res = r.result, ok = res.correct;
     if (item.exercise === 'hauteur-seuil') return measureScreen(item, r);
     const extra = [];
@@ -292,7 +292,9 @@
     const detail = p && p.status === 'ok' ? h('details', {class: 'more'}, h('summary', {text: 'Détail technique'}), h('div', {class: 'more-body'},
       h('p', {class: 'fine', text: `Avant ta réponse, le modèle de référence O08 (une formule transparente, pas un réseau de neurones) avait estimé ${fmt.pct(p.p)} de chances de réussite, contre ${fmt.pct(p.baseline)} pour ton taux de réussite simple. Résultat : ${ok ? 'réussi' : 'non réussi'}. C’est une estimation enregistrée pour la recherche, pas un jugement sur toi.`}))) : null;
     // Après la réponse seulement : la comparaison note à note (même règle positionnelle que la correction du serveur)
-    // ou la portée revue avec son nom.
+    // ou la portée revue avec son nom. Les illustrations (ds/review.js) sont réservées à l'entraînement : l'évaluation
+    // initiale garde le même retour qu'auparavant.
+    const illustrated = session && session.kind !== 'evaluation' && DS.review ? DS.review(item, res, response) : null;
     let review = null;
     if (item.response_type === 'keyboard' && res.details.expected) {
       const row = (label, notes, ref) => h('div', {}, h('span', {text: label}), h('ol', {}, notes.map((m, i) => {
@@ -307,7 +309,7 @@
       h('div', {class: 'verdict'}, h('span', {class: 'verdict-mark'}, icon(ok ? 'check' : 'close')), h('h1', {role: 'status', text: ok ? 'Juste !' : 'Pas encore'})),
       h('p', {class: 'feedback-text', text: DS.tu(res.feedback)}),
       metrics.length ? h('p', {class: 'fine', style: 'margin-top:8px', text: metrics.join(' · ')}) : null,
-      review,
+      review, illustrated,
       extra.length ? h('div', {class: 'listen-row', style: 'margin-top:20px'}, extra) : null,
       h('div', {class: 'next'}, next), detail ? h('div', {style: 'margin-top:24px'}, detail) : null)], true);
     const onKey = e => { if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON' && document.activeElement?.tagName !== 'SUMMARY') next.click(); };
@@ -329,32 +331,54 @@
     try { s = await api.summary(sid); } catch (e) { return fail(e, () => summaryScreen(sid, ctx)); }
     if (ctx && ctx.stale()) return;
     learner = await api.learner(learner.id).catch(() => learner);
+    // Réponses une par une (lecture seule) : pour montrer le déroulé et comparer à exercice et niveau égaux.
+    const history = await api.timeline(learner.id).then(t => t.attempts).catch(() => []);
+    const mastery = await api.progress(learner.id).then(p => p.mastery).catch(() => []);
+    if (ctx && ctx.stale()) return;
+    const mine = history.filter(a => a.session === s.session.id);
+    const earlier = b => {
+      if (!mine.length) return null;
+      const before = history.filter(a => a.exercise === b.exercise && a.level === b.level && a.session !== s.session.id && a.at < mine[0].at).slice(-10);
+      return before.length >= 4 ? `Avant cette séance, au même niveau : ${before.filter(a => a.correct).length} sur tes ${before.length} dernières réponses.` : 'Pas assez de réponses antérieures à ce niveau pour comparer.';
+    };
+    // Le champ `newly_mastered` du serveur compare avec tout l'historique : pour une séance ancienne il inclurait des
+    // niveaux franchis plus tard. On n'affiche que ceux dont la date de franchissement tombe pendant cette séance.
+    const gained = mine.length ? s.newly_mastered.filter(n => mastery.some(m => m.exercise === n.exercise && m.level === n.level
+      && m.mastered_at && m.mastered_at >= mine[0].at && m.mastered_at <= mine[mine.length - 1].at)) : [];
+    const ofBlock = b => mine.filter(a => a.exercise === b.exercise && a.level === b.level).map(a => a.correct);
     const ended = s.session.status === 'terminee';
     const scored = s.predictions.filter(p => p.status === 'ok');
     const abstained = s.predictions.filter(p => p.status === 'abstained').length;
     const t = s.pitch_threshold;
     const plan = s.next_plan || [];
     const blocks = s.blocks.filter(b => b.answered);
-    const rate = s.answered ? s.correct / s.answered : null;
     const headline = !s.answered ? 'Aucune réponse dans cette séance' : `${s.correct} réponse${s.correct > 1 ? 's' : ''} juste${s.correct > 1 ? 's' : ''} sur ${s.answered}`;
     const sub = !s.answered ? 'Rien n’a été enregistré : aucune question n’a reçu de réponse.' : s.unanswered_served ? `${fmt.plural(s.unanswered_served, 'question affichée est restée', 'questions affichées sont restées')} sans réponse : elle${s.unanswered_served > 1 ? 's' : ''} ne compte${s.unanswered_served > 1 ? 'nt' : ''} pas comme des erreurs.` :
       ended ? 'Toutes tes réponses sont enregistrées dans ta progression.' : 'Cette séance n’est pas terminée.';
-    const meter = (part, whole, label) => h('div', {class: 'meter', role: 'img', 'aria-label': label}, h('i', {style: `width:${(part / whole * 100).toFixed(0)}%`}));
     const kindLine = `${fmt.KIND[s.session.kind]} ${fmt.STATUS[s.session.status] || ''} · ${fmt.dateTime(s.session.created_at)}`;
     show([h('div', {class: 'page-narrow summary'},
       h('div', {class: 'summary-score'}, h('p', {class: 'fine', text: kindLine}), h('h1', {text: headline}),
-        s.answered ? meter(s.correct, s.answered, `${s.correct} sur ${s.answered}`) : null, h('p', {text: sub})),
+        mine.some(a => a.exercise !== 'hauteur-seuil') ? h('div', {class: 'summary-strip'}, DS.viz.answerDots(mine.filter(a => a.exercise !== 'hauteur-seuil').map(a => a.correct)), DS.viz.dotsKey(false),
+          mine.some(a => a.exercise === 'hauteur-seuil') ? h('p', {class: 'fine', text: 'Sans les réponses de la mesure de seuil.'}) : null) : null, h('p', {text: sub})),
       // 1-2 : activité terminée et résultat observé, par exercice
       blocks.length ? h('section', {class: 'section', 'aria-labelledby': 'b-work'}, h('h2', {id: 'b-work', text: 'Ce que tu as travaillé'}),
-        h('ul', {style: 'margin-top:12px'}, blocks.map(b => h('li', {class: 'summary-block', 'data-family': DS.family(b.exercise)}, h('i', {'aria-hidden': 'true'}),
-          h('div', {class: 'row-main'}, h('h3', {text: `${b.title} · niveau ${b.level}`}), h('p', {text: `${b.correct} juste${b.correct > 1 ? 's' : ''} sur ${b.answered}${b.answered < b.planned ? ` (${b.planned} prévues)` : ''}`})),
-          meter(b.correct, b.answered, `${b.correct} sur ${b.answered}`))))) : null,
+        h('ul', {style: 'margin-top:12px'}, blocks.map(b => {
+          const measure = b.exercise === 'hauteur-seuil', answers = ofBlock(b);
+          return h('li', {class: 'summary-block is-plain', 'data-family': DS.family(b.exercise)}, h('i', {'aria-hidden': 'true'}),
+            h('div', {class: 'row-main'}, h('h3', {text: `${b.title} · niveau ${b.level}`}),
+              h('p', {text: measure ? `${fmt.plural(b.answered, 'réponse', 'réponses')} de mesure : le résultat est le seuil, plus bas.` : `${b.correct} juste${b.correct > 1 ? 's' : ''} sur ${b.answered}${b.answered < b.planned ? ` (${b.planned} prévues)` : ''}`}),
+              !measure && answers.length ? DS.viz.answerDots(answers, {planned: Math.max(b.planned, answers.length)}) : null,
+              !measure && s.session.kind !== 'evaluation' && earlier(b) ? h('p', {class: 'fine', text: earlier(b)}) : null));
+        }))) : null,
       // 4 : corrections / difficultés importantes
       s.errors.length ? h('section', {class: 'section', 'aria-labelledby': 'b-err'}, h('h2', {id: 'b-err', text: 'À surveiller'}),
-        h('ul', {class: 'bullets stack', style: 'margin-top:12px'}, s.errors.slice(0, 4).map(e => h('li', {text: `${e.title} : ${DS.tu(e.error)} (${e.count} fois dans cette séance).`})))) : null,
+        h('ul', {class: 'errbars', style: 'margin-top:12px'}, s.errors.slice(0, 4).map(e => h('li', {'data-family': DS.family(e.exercise)},
+          h('span', {class: 'errbar-text'}, h('strong', {text: e.title}), ` : ${DS.tu(e.error)}`),
+          h('span', {class: 'errbar', 'aria-hidden': 'true'}, h('i', {style: `width:${e.count / s.errors[0].count * 100}%`})),
+          h('span', {class: 'errbar-n', text: `${e.count} fois`}))))) : null,
       // 5 : progression constatée (documentée uniquement)
-      s.newly_mastered.length || t ? h('section', {class: 'section', 'aria-labelledby': 'b-prog'}, h('h2', {id: 'b-prog', text: 'Ce qui avance'}),
-        s.newly_mastered.length ? h('ul', {class: 'stack', style: 'margin-top:12px'}, s.newly_mastered.map(m => h('li', {}, h('span', {class: 'tag tag-strong', text: 'niveau acquis'}), ` ${m.title}, niveau ${m.level}`))) : null,
+      gained.length || t ? h('section', {class: 'section', 'aria-labelledby': 'b-prog'}, h('h2', {id: 'b-prog', text: 'Ce qui avance'}),
+        gained.length ? h('ul', {class: 'stack', style: 'margin-top:12px'}, gained.map(m => h('li', {}, h('span', {class: 'tag tag-strong', text: 'niveau acquis'}), ` ${m.title}, niveau ${m.level}`))) : null,
         t ? h('p', {style: 'margin-top:12px', text: t.threshold_cents ? `Ton seuil de hauteur est estimé à environ ${fmt.num(t.threshold_cents)} cents (100 cents = un demi-ton)${t.reliability.startsWith('indicatif') ? ', de façon indicative : moins de 4 changements de sens' : ''}.` : `Pas d’estimation fiable de ton seuil cette fois : ${DS.tu(t.reliability)}.`}) : null) : null,
       // 6 : prochaine activité recommandée
       plan.length ? h('section', {class: 'section', 'aria-labelledby': 'b-next'}, h('h2', {id: 'b-next', text: 'La suite que je te propose'}),
