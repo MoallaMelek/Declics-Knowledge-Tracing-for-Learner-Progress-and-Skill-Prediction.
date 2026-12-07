@@ -142,7 +142,7 @@
   }
 
   // ---------------------------------------------------------------- « Qu'est-ce qui tient, qu'est-ce qui résiste ? »
-  const GROUPS = [['solide', 'Ça tient', 'nettement au-dessus du hasard'], ['renforcer', 'À renforcer', 'proche de ce que donnerait le hasard'],
+  const GROUPS = [['solide', 'Ça tient', 'nettement au-dessus du hasard'], ['renforcer', 'À renforcer', 'peu au-dessus de ce que donnerait le hasard'],
     ['milieu', 'En chemin', 'au-dessus du hasard, pas encore solide'], ['inconnu', 'Pas assez de réponses', 'moins de 6 : rien à conclure']];
   function skillGroup(s, thresholds) {
     if (s.status !== 'evalue' || s.above_chance == null) return 'inconnu';

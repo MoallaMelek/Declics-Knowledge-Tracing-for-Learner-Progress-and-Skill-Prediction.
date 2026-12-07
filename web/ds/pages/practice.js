@@ -9,28 +9,35 @@
   const CATEGORIES = [['tous', 'Tous'], ['ecoute', 'Écoute'], ['rythme', 'Rythme'], ['clavier', 'Clavier'], ['lecture', 'Lecture'], ['harmonie', 'Harmonie']];
   const STATES = [['tous', 'Tous'], ['reprendre', 'À reprendre'], ['nouveau', 'Nouveaux'], ['acquis', 'Acquis']];
   const HOW = {choice: 'Tu écoutes, puis tu choisis ta réponse.', keyboard: 'Tu écoutes une mélodie, puis tu la rejoues sur le clavier à l’écran.', tap: 'Tu tapes en rythme, du doigt, à la souris ou avec la barre d’espace.', staff: 'Tu regardes une note sur la portée et tu la nommes.'};
-  let filters = {q: '', cat: 'tous', state: 'tous'};
+  let filters = {q: '', cat: 'tous', state: 'tous', fam: null};
+  const FAMILY_NAMES = Object.fromEntries(DS.FAMILIES);
+  const LABEL = {nouveau: 'Nouveau', reprendre: 'En cours', acquis: 'Acquis'};
 
   DS.boot({page: 'practice', title: 'Pratiquer', needsProfile: true, load});
 
   async function load(ctx) {
     const [cat, p, l] = await Promise.all([api.catalog(), api.progress(ctx.id), api.learner(ctx.id)]);
     if (ctx.stale()) return null;
-    filters = {q: '', cat: 'tous', state: 'tous'};
+    // Le tableau de bord peut ouvrir le catalogue sur une famille (?famille=rythme).
+    const wanted = new URLSearchParams(location.search).get('famille');
+    filters = {q: '', cat: 'tous', state: 'tous', fam: FAMILY_NAMES[wanted] ? wanted : null};
     const view = model(cat, p);
     const list = h('div', {id: 'list', 'aria-live': 'polite'});
     const count = h('p', {class: 'fine', role: 'status', id: 'count'});
     const search = h('input', {class: 'input', type: 'search', id: 'q', placeholder: 'Rechercher un exercice (intervalle, rythme, clavier…)', 'aria-label': 'Rechercher un exercice', oninput: e => { filters.q = e.target.value; draw(); }});
     const chips = (items, key, label) => h('div', {class: 'chips', role: 'group', 'aria-label': label}, items.map(([v, t]) => h('button', {type: 'button', class: 'chip', 'aria-pressed': String(filters[key] === v), 'data-v': v,
-      onclick: e => { filters[key] = v; e.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === v))); draw(); }, text: t})));
+      onclick: e => { filters[key] = v; if (key === 'cat') clearFamily(); e.currentTarget.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === v))); draw(); }, text: t})));
+    const pill = h('button', {type: 'button', class: 'fam-pill', hidden: !filters.fam, 'data-family': filters.fam, onclick: () => { clearFamily(); draw(); search.focus(); },
+      'aria-label': filters.fam ? `Retirer le filtre de famille ${FAMILY_NAMES[filters.fam]}` : null}, h('i', {'aria-hidden': 'true'}), filters.fam ? `Famille : ${FAMILY_NAMES[filters.fam]}` : '', h('span', {'aria-hidden': 'true', text: '×'}));
+    function clearFamily() { filters.fam = null; pill.hidden = true; if (location.search) history.replaceState(null, '', location.pathname); }
     function draw() {
       const q = filters.q.trim().toLowerCase();
-      const rows = view.rows.filter(r => (filters.cat === 'tous' || r.category === filters.cat) && (filters.state === 'tous' || r.state === filters.state)
+      const rows = view.rows.filter(r => (filters.cat === 'tous' || r.category === filters.cat) && (!filters.fam || DS.family(r.skill) === filters.fam) && (filters.state === 'tous' || r.state === filters.state)
         && (!q || `${r.title} ${r.objective} ${r.skillLabel}`.toLowerCase().includes(q)));
       count.textContent = rows.length ? `${fmt.plural(rows.length, 'exercice', 'exercices')}` : '';
       if (!rows.length) {
         list.replaceChildren(h('div', {class: 'empty'}, h('h3', {text: 'Aucun exercice ne correspond'}), h('p', {text: 'Essaie un autre mot ou retire un filtre.'}),
-          h('button', {type: 'button', class: 'btn btn-secondary', text: 'Tout afficher', onclick: () => { filters = {q: '', cat: 'tous', state: 'tous'}; search.value = ''; DS.reload(); }})));
+          h('button', {type: 'button', class: 'btn btn-secondary', text: 'Tout afficher', onclick: () => { search.value = ''; if (location.search) history.replaceState(null, '', location.pathname); DS.reload(); }})));
         return;
       }
       // Regroupés par famille : la couleur et l'emblème disent d'un coup d'œil de quel travail il s'agit.
@@ -40,18 +47,20 @@
           h('h3', {class: 'group-title', id: `fam-${fam}`}, h('i', {'aria-hidden': 'true'}), name), h('ul', {}, group.map(r => row(r, view)))) : null;
       }).filter(Boolean));
     }
-    const recommended = l.initial_assessment_done && p.next_plan.length ? h('section', {'aria-labelledby': 'rec'}, h('h2', {id: 'rec', text: 'Recommandés pour toi'}),
-      h('ul', {class: 'recommended', style: 'margin-top:12px'}, p.next_plan.slice(0, 3).map(b => h('li', {},
-        h('a', {class: 'reco', 'data-family': DS.family(b.exercise), href: `${SESSION}?exercise=${encodeURIComponent(b.exercise)}&level=${b.level}`},
-          h('span', {class: 'fam-field', 'aria-hidden': 'true'}, DS.motif(b.exercise)),
-          h('div', {class: 'reco-body'}, h('h3', {text: `${titleOf(b.exercise)} · niveau ${b.level}`}), h('p', {text: DS.reasonFr(b)}),
-            h('span', {class: 'reco-go'}, h('i', {'aria-hidden': 'true'}, icon('play')), 'S’entraîner'))))))) : null;
+    const recommended = l.initial_assessment_done && p.next_plan.length ? h('section', {'aria-labelledby': 'rec'}, h('h2', {id: 'rec', class: 'cat-h', text: 'Recommandés pour toi'}),
+      h('ul', {class: 'reco-slim'}, p.next_plan.slice(0, 3).map(b => h('li', {},
+        h('a', {'data-family': DS.family(b.exercise), href: `${SESSION}?exercise=${encodeURIComponent(b.exercise)}&level=${b.level}`},
+          h('span', {class: 'fam-chip', 'aria-hidden': 'true'}, DS.motif(b.exercise)),
+          h('span', {class: 'reco-text'}, h('strong', {text: `${titleOf(b.exercise)} · niveau ${b.level}`}), h('small', {text: DS.reasonFr(b)})),
+          h('span', {class: 'go', 'aria-hidden': 'true'}, icon('play'))))))) : null;
     draw();
     return h('div', {class: 'page'},
       h('header', {class: 'page-head'}, h('h1', {text: 'Pratiquer'}), h('p', {text: 'Choisis un exercice, ou laisse DÉCLIC composer ta séance depuis Aujourd’hui.'})),
       recommended,
-      h('section', {class: recommended ? 'section' : '', 'aria-labelledby': 'all'}, h('h2', {id: 'all', text: 'Tous les exercices'}),
-        h('div', {class: 'toolbar', style: 'margin-top:16px'}, h('div', {class: 'search'}, icon('search'), search), chips(CATEGORIES, 'cat', 'Catégorie'), chips(STATES, 'state', 'État'), count), list));
+      h('section', {class: recommended ? 'cat-all' : '', 'aria-labelledby': 'all'}, h('h2', {id: 'all', class: 'cat-h', text: 'Tous les exercices'}),
+        h('div', {class: 'search'}, icon('search'), search),
+        h('div', {class: 'filterbar'}, chips(CATEGORIES, 'cat', 'Catégorie'), chips(STATES, 'state', 'État')),
+        pill, count, list));
   }
 
   // Un modèle par exercice : état dérivé des données réelles du profil, jamais inventé.
@@ -73,17 +82,20 @@
 
   function row(r, view) {
     const e = r.e, f = r.f;
+    const measure = e.mastery_window == null;
     const ticks = r.levels.length ? DS.beats(r.levels.map(m => { const st = DS.viz.levelState(m, f); return st === 'done' ? 'on' : st === 'now' ? 'now' : ''; }),
       {label: `${r.done} niveau${r.done > 1 ? 'x' : ''} acquis sur ${r.levels.length}`, cls: 'ex-levels'}) : null;
-    const status = e.mastery_window == null ? 'Mesure sans niveaux' : r.state === 'acquis' ? 'Tous les niveaux sont acquis'
-      : f && f.level != null ? `${r.attempts ? 'Prochaine étape' : 'À découvrir'} : niveau ${f.level} sur ${r.levels.length}` : '';
+    const state = measure ? 'Mesure' : LABEL[r.state];
+    const detail = measure ? 'sans niveaux' : r.state === 'acquis' ? `${r.done} niveaux sur ${r.levels.length}`
+      : f && f.level != null ? `niveau ${f.level} sur ${r.levels.length}` : '';
     const needs = f && f.prerequisites.filter(x => !x.met);
-    const start = e.mastery_window == null ? 1 : (f && f.level != null ? f.level : 1);
+    const start = measure ? 1 : (f && f.level != null ? f.level : 1);
+    const action = measure ? 'Faire la mesure' : 'S’entraîner';
     return h('li', {class: 'ex', 'data-family': DS.family(e.skill)}, h('span', {class: 'fam-chip', 'aria-hidden': 'true'}, DS.motif(e.id)),
-      h('div', {class: 'row-main'}, h('h4', {text: r.title}), h('p', {class: 'ex-sub', text: r.objective}),
-        h('p', {class: 'ex-sub muted', text: `${r.skillLabel}${status ? ` · ${status}` : ''}`}), ticks,
-        needs && needs.length ? h('p', {class: 'ex-sub', style: 'margin-top:4px'}, h('span', {class: 'tag tag-new', text: 'conseillé d’abord'}), ` ${needs.map(x => `${x.title}, niveau ${x.level}`).join(' ; ')}`) : null),
-      h('div', {class: 'ex-act'}, h('a', {class: 'btn btn-primary', href: `${SESSION}?exercise=${encodeURIComponent(e.id)}&level=${start}`, 'aria-label': `S’entraîner : ${r.title}`, text: e.mastery_window == null ? 'Faire la mesure' : 'S’entraîner'}),
+      h('div', {class: 'row-main'}, h('h4', {text: r.title}), h('p', {class: 'ex-sub muted', text: r.objective}),
+        h('div', {class: 'ex-meta'}, h('span', {class: `ex-state is-${measure ? 'mesure' : r.state}`, text: state}), h('span', {class: 'fine', text: detail}), ticks),
+        needs && needs.length ? h('p', {class: 'fine', text: `Conseillé d’abord : ${needs.map(x => `${x.title}, niveau ${x.level}`).join(' ; ')}`}) : null),
+      h('div', {class: 'ex-act'}, h('a', {class: 'btn btn-primary ex-go', href: `${SESSION}?exercise=${encodeURIComponent(e.id)}&level=${start}`, 'aria-label': `${action} : ${r.title}`}, icon('play'), h('span', {text: action})),
         h('button', {type: 'button', class: 'btn btn-quiet', onclick: () => sheet(r, view), 'aria-label': `Fiche de l’exercice : ${r.title}`, text: 'Fiche'})));
   }
 
