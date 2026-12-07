@@ -1,5 +1,7 @@
 # Design system « salle de travail calme »
 
+> Version V1, conservée pour l'historique. La V2 « Pupitre » est décrite dans `07-DESIGN-SYSTEM-V2.md`.
+
 Fichiers : `web/ds/declic-ds.css` (jetons et composants), `web/ds/app.js` (noyau : DOM sans HTML brut, API, profil, menu, dialogues, états), `web/ds/viz.js` (graphiques calculés sur les données réelles), `web/ds/pages/*.js` (une page par fichier).
 
 **Couleurs** : ivoire `#F7F6F0`, forêt `#142D27`, sauge `#A6C5AE`, or `#C99A54`, encre `#202722` ; texte secondaire `#454F48` (≥ 8:1) ; ocre `#7A4E0E` pour « à travailler » ; rouge `#9C2F27` pour les erreurs système seulement ; focus `#0F4A8A`.
