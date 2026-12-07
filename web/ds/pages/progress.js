@@ -1,47 +1,148 @@
 'use strict';
-/* Progression : l'évolution dans le temps, uniquement à partir des réponses enregistrées. Aucune courbe n'est lissée
-   ni complétée : sous 3 jours de pratique on liste les jours au lieu de dessiner une tendance. */
+/* Progression : l'analyse dans le temps. Les dates sont réelles, les jours sans pratique restent vides, et une
+   réussite n'est comparée qu'avec une réussite au même exercice et au même niveau. */
 (function (DS) {
-  const {h, api, fmt, icon, titleOf} = DS;
+  const {h, api, fmt, titleOf} = DS;
+  const SHOWN = 4;           // petits multiples visibles avant « voir les autres »
+  const COMPARABLE = 4;      // réponses minimales par jour pour comparer deux jours
 
   DS.boot({page: 'progress', title: 'Progression', needsProfile: true, load});
 
   async function load(ctx) {
-    const [cat, p] = await Promise.all([api.catalog(), api.progress(ctx.id)]);
+    const [p, t] = await Promise.all([api.progress(ctx.id), api.timeline(ctx.id)]);
     if (ctx.stale()) return null;
-    const head = h('header', {class: 'page-head'}, h('h1', {text: 'Progression'}), h('p', {text: 'Comment ta pratique évolue dans le temps.'}));
-    if (!p.totals.answers) return h('div', {class: 'page'}, head, h('div', {class: 'empty'}, h('h2', {text: 'Ta progression commencera avec ta première séance'}),
+    const head = h('header', {class: 'page-head'}, h('h1', {text: 'Progression'}), h('p', {text: 'Ce qui change avec le temps, et ce que tes réponses permettent d’en dire.'}));
+    if (!t.attempts.length) return h('div', {class: 'page'}, head, h('div', {class: 'empty'}, h('h2', {text: 'Ta progression commencera avec ta première séance'}),
       h('p', {text: 'Chaque réponse est enregistrée : tu verras ici ta pratique jour après jour et les niveaux que tu franchis.'}), h('a', {class: 'btn btn-primary', href: '/web/aujourdhui.html', text: 'Aller à Aujourd’hui'})));
 
-    const first = p.days.length ? p.days[0].date : null;
-    const facts = h('ul', {class: 'facts', 'aria-label': 'Repères'},
-      fact(fmt.num(p.totals.answers, 0), 'réponses enregistrées'), fact(fmt.pct(p.totals.correct / p.totals.answers), 'de réponses justes au total'),
-      fact(fmt.num(p.totals.sessions_finished, 0), p.totals.sessions_finished > 1 ? 'séances terminées' : 'séance terminée'), fact(fmt.num(p.days.length, 0), p.days.length > 1 ? 'jours de pratique' : 'jour de pratique'));
-
-    const levels = p.mastery.filter(m => m.status === 'maitrise' && m.mastered_at).sort((a, b) => b.mastered_at.localeCompare(a.mastered_at));
-    const trends = p.skills.filter(s => s.trend);
-    return h('div', {class: 'page'}, head, facts,
-      first ? h('p', {class: 'fine', text: `Première pratique : ${fmt.date(first)}. Dernière : ${fmt.ago(p.last_activity)}.`}) : null,
-      h('section', {class: 'section', 'aria-labelledby': 'p-days'}, h('h2', {id: 'p-days', style: 'margin-bottom:12px', text: 'Ta pratique'}), DS.viz.practiceGrid(p.days)),
-      h('section', {class: 'section', 'aria-labelledby': 'p-lv'}, h('h2', {id: 'p-lv', text: 'Niveaux franchis'}),
-        levels.length ? h('ul', {class: 'timeline', style: 'margin-top:12px'}, levels.slice(0, 12).map(m => h('li', {'data-family': DS.family(m.exercise)}, h('i', {'aria-hidden': 'true'}),
-          h('div', {class: 'row-main'}, h('h3', {text: `${titleOf(m.exercise)} · niveau ${m.level}`}), h('p', {text: `Acquis le ${fmt.date(m.mastered_at)}${m.label ? ` (${m.label})` : ''}.`})), h('span', {class: 'tag tag-strong'}, icon('check'), 'acquis'))))
-          : h('p', {class: 'muted', style: 'margin-top:12px', text: 'Aucun niveau n’est encore acquis : un niveau compte comme acquis quand tes dernières réponses y sont assez régulières.'}),
-        levels.length > 12 ? h('p', {class: 'fine', text: `Les 12 plus récents sur ${levels.length}.`}) : null),
-      h('section', {class: 'section', 'aria-labelledby': 'p-sk'}, h('h2', {id: 'p-sk', text: 'Évolution par compétence'}),
-        trends.length ? h('div', {}, h('p', {class: 'muted', style: 'margin-top:8px', text: 'On compare la première moitié de ta pratique à la seconde, avec le niveau moyen travaillé. Quand tu montes de niveau, la réussite baisse normalement.'}),
-          h('div', {style: 'margin-top:12px'}, trends.map(s => {
-            const dl = s.trend.second_mean_level - s.trend.first_mean_level, dr = s.trend.second_rate - s.trend.first_rate;
-            const read = dl > 0.3 ? (dr > -0.1 ? 'Tu travailles des niveaux plus élevés avec une réussite qui tient.' : 'Tu as monté de niveau : la réussite baisse, c’est attendu au début d’un niveau.') : dr > 0.05 ? 'Ta réussite progresse.' : dr < -0.1 ? 'Ta réussite baisse sans changement de niveau : une séance ciblée peut aider.' : 'Plutôt stable.';
-            const pair = (label, rate, level, cls) => h('div', {class: `trend-pair ${cls}`}, h('span', {text: label}), h('div', {class: 'meter is-thin', 'aria-hidden': 'true'}, h('i', {style: `width:${rate * 100}%`})),
-              h('strong', {text: fmt.pct(rate)}), h('span', {text: `niveau ${fmt.num(level)}`}));
-            return h('div', {class: 'trend', 'data-family': DS.family(s.id)}, h('div', {class: 'row-main'}, h('h3', {text: s.label}), h('p', {text: read})),
-              h('div', {}, pair('Avant', s.trend.first_rate, s.trend.first_mean_level, 'is-before'), pair('Ensuite', s.trend.second_rate, s.trend.second_mean_level, '')));
-          }))) : h('p', {class: 'muted', style: 'margin-top:12px', text: 'Il faut au moins 10 réponses dans une compétence pour comparer son début et sa fin. Continue de pratiquer.'})),
-      p.pitch_threshold ? h('section', {class: 'section', 'aria-labelledby': 'p-th'}, h('h2', {id: 'p-th', text: 'Seuil de hauteur'}),
-        h('p', {style: 'margin-top:8px', text: `Ta dernière mesure donne un seuil d’environ ${fmt.num(p.pitch_threshold.threshold_cents)} cents (100 cents = un demi-ton), mesuré le ${fmt.date(p.pitch_threshold.measured_at)}.`}),
-        h('p', {class: 'fine', text: `Fiabilité : ${DS.tu(p.pitch_threshold.reliability)}. Une seule mesure ne dit rien de l’évolution : refais-la de temps en temps pour comparer.`})) : null,
-      h('p', {class: 'fine', style: 'margin-top:32px'}, 'Prévisions et calibration du modèle de référence : voir le ', h('a', {href: '/web/parcours.html#o08', text: 'laboratoire'}), '. Elles ne changent rien à ce que tu vois ici, qui vient uniquement de tes réponses.'));
+    const {viz} = DS;
+    const span = viz.dayGap(viz.dayKey(t.attempts[0].at), viz.todayKey());
+    const body = h('div', {class: 'prog-body'});
+    const periods = [['all', 'Depuis le début', null], ['30', '30 derniers jours', 30], ['7', '7 derniers jours', 7]];
+    let buttons = [];
+    const pick = (id, n) => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(periods[i][0] === id)));
+      body.replaceChildren(...render(p, t, n == null ? null : viz.dayShift(viz.todayKey(), 1 - n)));
+    };
+    buttons = periods.map(([id, label, n]) => h('button', {type: 'button', class: 'chip', 'aria-pressed': 'false', disabled: n != null && span < n,
+      title: n != null && span < n ? 'Ta pratique ne remonte pas assez loin' : null, onclick: () => pick(id, n)}, label));
+    pick('all', null);
+    return h('div', {class: 'page'}, head, h('div', {class: 'chips', role: 'group', 'aria-label': 'Période affichée'}, buttons), body);
   }
-  const fact = (v, t) => h('li', {}, h('strong', {text: v}), t);
+
+  function render(p, t, from) {
+    const {viz} = DS;
+    const attempts = from ? t.attempts.filter(a => viz.dayKey(a.at) >= from) : t.attempts;
+    const days = viz.practiceDays(attempts);
+    const gained = viz.milestones(p.mastery).filter(m => !from || viz.dayKey(m.mastered_at) >= from);
+    const right = attempts.filter(a => a.correct).length;
+    const summary = attempts.length
+      ? `Sur cette période : ${fmt.plural(attempts.length, 'réponse', 'réponses')} (${right} juste${right > 1 ? 's' : ''}) sur ${fmt.plural(days.length, 'jour pratiqué', 'jours pratiqués')}, ${fmt.plural(gained.length, 'niveau franchi', 'niveaux franchis')}.`
+      : 'Aucune réponse sur cette période.';
+    const overview = h('section', {class: 'prog-sec', 'aria-labelledby': 'p-over'}, h('h2', {id: 'p-over', text: 'Vue d’ensemble'}),
+      h('div', {class: 'panel stack'}, h('p', {class: 'dash-summary', text: summary}), viz.levelsTimeline(t.attempts, p.mastery, {from, minDays: 1})));
+    if (!attempts.length) return [overview];
+    return [overview, byExercise(attempts), recurring(p), levelsGained(gained, from), threshold(p),
+      h('p', {class: 'fine prog-note'}, 'Prévisions et calibration du modèle de référence : voir le ', h('a', {href: '/web/parcours.html#o08', text: 'laboratoire'}), '. Elles ne changent rien à cette page, qui vient uniquement de tes réponses.')].filter(Boolean);
+  }
+
+  // ------------------------------------------------------------ exercice par exercice, à niveau égal
+  function points(rows) {
+    const groups = new Map();
+    for (const a of rows) {
+      const key = DS.viz.dayKey(a.at), k = `${key}|${a.level}`;
+      if (!groups.has(k)) groups.set(k, {key, level: a.level, n: 0, right: 0});
+      const g = groups.get(k); g.n++; g.right += a.correct ? 1 : 0;
+    }
+    return [...groups.values()].sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : a.level - b.level);
+  }
+  const COLUMNS = 8;         // jours affichés au plus par niveau
+  const dot = s => s.endsWith('.') ? s : `${s}.`;
+  const right = n => `${n} juste${n > 1 ? 's' : ''}`;
+  const shortDate = key => `${key.slice(8, 10)}/${key.slice(5, 7)}`;
+  // Premier et dernier jour comparables d'un même niveau.
+  function reading(same) {
+    const ok = same.filter(q => q.n >= COMPARABLE);
+    if (ok.length < 2) return `Pas encore deux jours avec au moins ${COMPARABLE} réponses à ce niveau : rien à comparer.`;
+    const a = ok[0], b = ok[ok.length - 1];
+    return dot(`${right(a.right)} sur ${a.n} le ${DS.viz.dayLabel(a.key)}, puis ${b.right} sur ${b.n} le ${DS.viz.dayLabel(b.key)}`);
+  }
+  // Le niveau montré d'abord : le plus récemment travaillé qui a deux jours comparables, sinon le plus récent.
+  function firstLevel(pts) {
+    const recent = [...new Set([...pts].reverse().map(q => q.level))];
+    return recent.find(l => pts.filter(q => q.level === l && q.n >= COMPARABLE).length >= 2) ?? recent[0];
+  }
+  function columns(exercise, level, same) {
+    const shown = same.slice(-COLUMNS);
+    const label = q => `${DS.viz.dayLabel(q.key)} : ${right(q.right)} sur ${q.n}`;
+    return h('div', {class: 'cols', role: 'img', 'aria-label': `${titleOf(exercise)}, niveau ${level}, part de justes par jour pratiqué. ${shown.map(label).join(' ; ')}.`},
+      shown.map(q => h('div', {class: `col ${q.n < COMPARABLE ? 'is-thin' : ''}`, title: label(q), 'aria-hidden': 'true'},
+        h('span', {class: 'col-v', text: `${q.right}/${q.n}`}), h('span', {class: 'col-track'}, h('i', {style: `height:${q.right / q.n * 100}%`})), h('span', {class: 'col-d', text: shortDate(q.key)}))));
+  }
+  function exerciseCard(ex, rows) {
+    const head = h('header', {}, h('i', {class: 'fam-mark', 'aria-hidden': 'true'}), h('h3', {text: titleOf(ex)}), h('span', {class: 'fine', text: fmt.plural(rows.length, 'réponse', 'réponses')}));
+    const card = h('li', {class: 'multi', 'data-family': DS.family(ex)}, head);
+    if (ex === 'hauteur-seuil') {
+      card.append(h('p', {class: 'fine', text: 'Mesure adaptative : l’écart se resserre quand tu réussis, le taux de justes ne dit donc rien. Son résultat est le seuil de hauteur, plus bas.'}));
+      return card;
+    }
+    const pts = points(rows);
+    const levels = [...new Set(pts.map(q => q.level))].sort((a, b) => a - b);
+    const view = h('div', {class: 'multi-view'});
+    const tabs = levels.map(l => h('button', {type: 'button', class: 'lv-tab', 'aria-label': `Niveau ${l}`, onclick: () => show(l)}, String(l)));
+    const show = level => {
+      tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(levels[i] === level)));
+      const same = pts.filter(q => q.level === level);
+      view.replaceChildren(columns(ex, level, same), h('p', {class: 'multi-read', text: reading(same)}),
+        ...(same.length > COLUMNS ? [h('p', {class: 'fine', text: `${COLUMNS} derniers jours pratiqués à ce niveau, sur ${same.length}.`})] : []));
+    };
+    card.append(h('div', {class: 'lv-tabs', role: 'group', 'aria-label': `Niveau de ${titleOf(ex)}`}, h('span', {class: 'fine', 'aria-hidden': 'true', text: 'Niveau'}), tabs), view);
+    show(firstLevel(pts));
+    return card;
+  }
+  function byExercise(attempts) {
+    const groups = new Map();
+    for (const a of attempts) { if (!groups.has(a.exercise)) groups.set(a.exercise, []); groups.get(a.exercise).push(a); }
+    // Le dernier travaillé d'abord.
+    const list = [...groups.entries()].sort((a, b) => a[1][a[1].length - 1].at < b[1][b[1].length - 1].at ? 1 : -1);
+    const ul = h('ul', {class: 'multis'}, list.slice(0, SHOWN).map(([ex, rows]) => exerciseCard(ex, rows)));
+    const rest = list.slice(SHOWN);
+    const more = rest.length ? h('button', {type: 'button', class: 'btn', onclick: () => { ul.append(...rest.map(([ex, rows]) => exerciseCard(ex, rows))); more.remove(); }},
+      rest.length > 1 ? `Voir les ${rest.length} autres exercices` : 'Voir l’autre exercice') : null;
+    return h('section', {class: 'prog-sec', 'aria-labelledby': 'p-ex'}, h('h2', {id: 'p-ex', text: 'Exercice par exercice'}),
+      h('p', {class: 'muted', text: `À niveau égal : une colonne par jour pratiqué, avec les justes sur le total. Les jours sans pratique n’apparaissent pas. Colonne hachurée : moins de ${COMPARABLE} réponses.`}),
+      ul, more);
+  }
+
+  // ------------------------------------------------------------ ce qui revient
+  function recurring(p) {
+    if (!p.recurring_errors.length) return null;
+    const most = p.recurring_errors[0].count;
+    return h('section', {class: 'prog-sec', 'aria-labelledby': 'p-err'}, h('h2', {id: 'p-err', text: 'Ce qui revient'}),
+      h('p', {class: 'muted', text: 'Erreurs vues au moins deux fois parmi tes 40 dernières réponses (toutes périodes). La liste dit ce qui s’est passé, pas pourquoi.'}),
+      h('ul', {class: 'errbars'}, p.recurring_errors.slice(0, 5).map(e => h('li', {'data-family': DS.family(e.exercise)},
+        h('span', {class: 'errbar-text'}, h('strong', {text: titleOf(e.exercise)}), ` : ${DS.tu(e.error)}`),
+        h('span', {class: 'errbar', 'aria-hidden': 'true'}, h('i', {style: `width:${e.count / most * 100}%`})),
+        h('span', {class: 'errbar-n', text: `${e.count} fois`})))));
+  }
+
+  function levelsGained(gained, from) {
+    const title = h('h2', {id: 'p-lv', text: 'Niveaux franchis'});
+    if (!gained.length) return h('section', {class: 'prog-sec', 'aria-labelledby': 'p-lv'}, title,
+      h('p', {class: 'muted', text: from ? 'Aucun nouveau niveau sur cette période.' : 'Aucun niveau pour l’instant : un niveau est franchi quand tes dernières réponses à ce niveau sont presque toutes justes.'}));
+    const byDay = new Map();
+    for (const m of gained) { const k = DS.viz.dayKey(m.mastered_at); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(m); }
+    return h('section', {class: 'prog-sec', 'aria-labelledby': 'p-lv'}, title,
+      h('ol', {class: 'milestones'}, [...byDay.entries()].reverse().map(([k, list]) => h('li', {}, h('time', {datetime: k, text: DS.viz.dayLabel(k)}),
+        h('ul', {}, list.map(m => h('li', {'data-family': DS.family(m.exercise)}, h('i', {'aria-hidden': 'true'}), `${titleOf(m.exercise)}, niveau ${m.level}`,
+          m.status === 'a_consolider' ? h('span', {class: 'tag', text: 'à consolider'}) : null)))))));
+  }
+
+  function threshold(p) {
+    const th = p.pitch_threshold;
+    if (!th) return null;
+    return h('section', {class: 'prog-sec', 'aria-labelledby': 'p-th'}, h('h2', {id: 'p-th', text: 'Seuil de hauteur'}),
+      h('p', {text: th.threshold_cents != null ? `Dernière mesure, le ${fmt.date(th.measured_at)} : environ ${fmt.num(th.threshold_cents)} cents (100 cents = un demi-ton).` : `Dernière mesure, le ${fmt.date(th.measured_at)} : seuil non estimé.`}),
+      h('p', {class: 'fine', text: `Fiabilité : ${DS.tu(th.reliability)}. Une seule mesure ne dit rien d’une évolution ; refais-la de temps en temps pour comparer.`}));
+  }
 })(window.DS);

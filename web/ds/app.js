@@ -110,6 +110,7 @@
     finish: sid => call(`/api/learn/sessions/${enc(sid)}/finish`, {method: 'POST'}),
     summary: sid => call(`/api/learn/sessions/${enc(sid)}/summary`),
     progress: id => call(`/api/learn/learners/${enc(id)}/progress`),
+    timeline: id => call(`/api/learn/learners/${enc(id)}/timeline`),
     exportUrl: id => `/api/learn/learners/${enc(id)}/export`,
   };
 

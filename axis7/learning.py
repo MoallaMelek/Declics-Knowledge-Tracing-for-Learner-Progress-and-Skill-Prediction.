@@ -688,6 +688,19 @@ def progress(learner_id: str):
     }
 
 
+@router.get('/learners/{learner_id}/timeline')
+def timeline(learner_id: str):
+    """Read-only list of answered items in time order, for the learner's own charts.
+
+    Presentation data only: nothing is computed from it on the server and nothing is written."""
+    with connect() as conn:
+        _learner(conn, learner_id)
+        history = _history(conn, learner_id)
+    return {'thresholds': {'strength_above_chance': STRENGTH_ABOVE_CHANCE, 'weakness_above_chance': WEAKNESS_ABOVE_CHANCE},
+            'attempts': [{'session': h['session'], 'exercise': h['exercise'], 'level': h['level'],
+                          'correct': h['correct'], 'at': h['answered_at']} for h in history]}
+
+
 def neural_compatibility():
     """Why the trained O08 networks abstain on DÉCLIC learner data (checked against the registry)."""
     try:

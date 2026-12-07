@@ -1,41 +1,119 @@
 'use strict';
-/* DÉCLIC · visualisations de l'espace apprenant. Toutes calculées sur les données réelles du serveur ;
-   aucune série n'est lissée, complétée ni inventée. La « grille de pratique » se lit comme un séquenceur : une
-   ligne par famille d'exercices, une colonne par jour réellement pratiqué ; un tableau chiffré reste disponible. */
+/* DÉCLIC · visualisations de l'espace apprenant. Chacune répond à une question, à partir des réponses
+   enregistrées : rien n'est lissé, interpolé ni complété. Un jour sans pratique reste vide (ce n'est pas zéro),
+   les réussites ne sont comparées qu'à niveau égal, et chaque valeur reste lisible sans couleur ni survol. */
 (function (DS) {
-  const {h, fmt} = DS;
-  const label = iso => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
-  const NAMES = {ecoute: 'Écoute', rythme: 'Rythme', jeu: 'Clavier, lecture', harmonie: 'Harmonie'};
-  const step = n => !n ? 0 : n < 10 ? 1 : n < 30 ? 2 : 3;
+  const {h, svg, fmt, icon, titleOf} = DS;
+  const FAMILY_NAME = {ecoute: 'Écoute', rythme: 'Rythme', jeu: 'Clavier et lecture', harmonie: 'Harmonie'};
 
-  function practiceGrid(days, {max = 14, minDays = 3} = {}) {
-    if (days.length < minDays) {
-      return h('div', {class: 'empty'}, h('p', {text: days.length
-        ? `Tu as pratiqué ${days.length === 1 ? 'un seul jour' : `${days.length} jours`} pour l’instant : il faut au moins ${minDays} jours pour dessiner une évolution qui ait un sens.`
-        : 'Aucune réponse enregistrée pour l’instant.'}),
-        days.length ? h('ul', {class: 'stack'}, days.map(d => h('li', {text: `${fmt.date(d.date)} : ${fmt.plural(d.answers, 'réponse', 'réponses')}, ${fmt.pct(d.correct / d.answers)} justes`}))) : null);
+  // ---------------------------------------------------------------- dates (jour local de l'apprenant)
+  const pad = n => String(n).padStart(2, '0');
+  const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dayKey = iso => keyOf(new Date(iso));
+  const dayDate = key => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+  const dayLabel = (key, long) => dayDate(key).toLocaleDateString('fr-FR', long ? {weekday: 'long', day: 'numeric', month: 'long'} : {day: 'numeric', month: 'short'});
+  const dayShift = (key, n) => { const d = dayDate(key); d.setDate(d.getDate() + n); return keyOf(d); };
+  const dayGap = (a, b) => Math.round((dayDate(b) - dayDate(a)) / 86400000);
+  const todayKey = () => keyOf(new Date());
+
+  function practiceDays(attempts) {
+    const days = new Map();
+    for (const a of attempts) {
+      const k = dayKey(a.at);
+      if (!days.has(k)) days.set(k, {key: k, answers: 0, correct: 0});
+      const d = days.get(k); d.answers++; d.correct += a.correct ? 1 : 0;
     }
-    const shown = days.slice(-max);
-    const old = i => i < shown.length - 7 ? 'is-old is-older' : i < shown.length - 5 ? 'is-older' : null;   // petit écran : les 7, puis 5 derniers jours (le tableau garde tout)
-    const count = (d, fam) => Object.entries(d.skills || {}).reduce((a, [skill, v]) => a + (DS.family(skill) === fam ? v.answers : 0), 0);
-    const sequencer = h('table', {class: 'sequencer', style: `--days:${shown.length}`},
-      h('caption', {class: 'sr-only', text: 'Nombre de réponses par famille d’exercices et part de réponses justes, par jour de pratique'}),
-      h('thead', {}, h('tr', {}, h('td'), shown.map((d, i) => h('th', {scope: 'col', class: old(i), text: label(d.date)})))),
-      h('tbody', {}, DS.FAMILIES.map(([fam]) => h('tr', {'data-family': fam}, h('th', {scope: 'row', text: NAMES[fam]}), shown.map((d, i) => {
-        const n = count(d, fam);
-        return h('td', {class: old(i), title: `${fmt.date(d.date)} · ${NAMES[fam]} : ${fmt.plural(n, 'réponse', 'réponses')}`}, h('i', {class: `l${step(n)}`, 'aria-hidden': 'true'}), h('span', {class: 'sr-only', text: String(n)}));
-      }))),
-        h('tr', {class: 'seq-rate'}, h('th', {scope: 'row', text: 'Justes'}), shown.map((d, i) => h('td', {class: old(i), title: `${d.correct} sur ${d.answers}`, text: fmt.pct(d.correct / d.answers)})))));
-    const legend = h('p', {class: 'seq-legend'}, h('span', {text: 'Réponses :'}), [['l0', 'aucune'], ['l1', '1 à 9'], ['l2', '10 à 29'], ['l3', '30 et plus']].map(([c, t]) => h('span', {}, h('i', {class: c, 'aria-hidden': 'true'}), t)));
-    const table = h('table', {}, h('caption', {text: 'Pratique jour par jour'}),
-      h('thead', {}, h('tr', {}, ['Jour', 'Réponses', 'Justes', 'Part de justes'].map(t => h('th', {scope: 'col', text: t})))),
-      h('tbody', {}, shown.map(d => h('tr', {}, h('td', {text: fmt.date(d.date)}), h('td', {text: d.answers}), h('td', {text: d.correct}), h('td', {text: fmt.pct(d.correct / d.answers)})))));
-    return h('figure', {class: 'stack'}, sequencer, legend,
-      h('figcaption', {class: 'fine', text: `Chaque colonne est un jour où tu as pratiqué${days.length > shown.length ? ' (les plus récents)' : ''}. Quand tu passes à un niveau plus difficile, la part de réussite baisse normalement : regarde aussi les niveaux dans Compétences.`}),
-      h('details', {class: 'more'}, h('summary', {text: 'Lire sous forme de tableau'}), h('div', {class: 'more-body', style: 'overflow-x:auto'}, table)));
+    return [...days.values()].sort((a, b) => a.key < b.key ? -1 : 1);
+  }
+  // Un niveau franchi est daté du jour où le critère a été atteint pour la première fois (règle du serveur).
+  const milestones = mastery => mastery.filter(m => m.mastered_at).sort((a, b) => a.mastered_at < b.mastered_at ? -1 : 1);
+
+  // ---------------------------------------------------------------- carrés de réponses
+  /* Un carré par question : plein = juste, barré = fausse, pointillé = prévue mais sans réponse. */
+  function answerDots(results, {planned = results.length, label, cls = ''} = {}) {
+    const right = results.filter(Boolean).length;
+    const text = label || `${right} juste${right > 1 ? 's' : ''} sur ${results.length}${planned > results.length ? `, ${planned - results.length} sans réponse` : ''}`;
+    return h('span', {class: `dots ${cls}`, role: 'img', 'aria-label': text},
+      results.map(ok => h('i', {class: ok ? 'ok' : 'ko'})),
+      Array.from({length: Math.max(0, planned - results.length)}, () => h('i', {class: 'none'})));
+  }
+  const dotsKey = (withNone = true) => h('p', {class: 'dots-key'}, [['ok', 'juste'], ['ko', 'fausse'], withNone ? ['none', 'sans réponse'] : null].filter(Boolean).map(([c, t]) =>
+    h('span', {}, h('span', {class: 'dots', 'aria-hidden': 'true'}, h('i', {class: c})), t)));
+
+  // ---------------------------------------------------------------- « Est-ce que je progresse, et quand ai-je pratiqué ? »
+  /* Courbe en marches du nombre de niveaux franchis (cumul), sur un axe de temps réel, au-dessus d'une barre par
+     jour pratiqué. `from` limite l'affichage à une période ; le cumul garde les niveaux franchis auparavant. */
+  function levelsTimeline(attempts, mastery, {from = null, minDays = 2, table = true} = {}) {
+    const all = practiceDays(attempts);
+    const done = milestones(mastery);
+    if (all.length < minDays) {
+      return h('div', {class: 'empty'}, h('p', {text: all.length
+        ? `Un seul jour de pratique pour l’instant : il en faut au moins ${minDays} pour montrer une évolution.`
+        : 'Aucune réponse enregistrée pour l’instant : la courbe commencera à ta première séance.'}),
+        all.map(d => h('p', {text: `${dayLabel(d.key, true)} : ${fmt.plural(d.answers, 'réponse', 'réponses')}, ${d.correct} juste${d.correct > 1 ? 's' : ''}.`})));
+    }
+    const end = todayKey() > all[all.length - 1].key ? todayKey() : all[all.length - 1].key;
+    const start = from && from > all[0].key ? from : all[0].key;
+    const days = all.filter(d => d.key >= start);
+    const span = Math.max(1, dayGap(start, end));
+    const x = key => Math.min(1, Math.max(0, dayGap(start, key) / span));
+    const gained = key => done.filter(m => dayKey(m.mastered_at) === key);
+    const before = done.filter(m => dayKey(m.mastered_at) < start).length;
+    const top = Math.max(4, Math.ceil(done.length / 4) * 4);
+    const y = n => 100 - (n / top) * 100;
+
+    // Marches : le cumul ne change qu'un jour où un niveau est franchi.
+    let path = `M0 ${y(before)}`, count = before;
+    const marks = [];
+    for (const d of days) {
+      const n = gained(d.key).length;
+      if (!n) continue;
+      path += ` H${x(d.key) * 100} V${y(count + n)}`;
+      count += n;
+      marks.push({at: x(d.key), n: count, gain: n});
+    }
+    path += ' H100';
+
+    const most = Math.max(...days.map(d => d.answers), 1);
+    const readout = h('p', {class: 'tl-readout', 'aria-live': 'polite'});
+    let bars = [];
+    const show = d => {
+      const got = gained(d.key);
+      readout.replaceChildren(h('strong', {text: dayLabel(d.key, true)}), ` : ${fmt.plural(d.answers, 'réponse', 'réponses')}, dont ${d.correct} juste${d.correct > 1 ? 's' : ''}. `,
+        got.length ? `Niveau${got.length > 1 ? 'x' : ''} franchi${got.length > 1 ? 's' : ''} : ${got.map(m => `${titleOf(m.exercise)} (niveau ${m.level})`).join(', ')}.` : 'Pas de nouveau niveau ce jour-là.');
+      for (const b of bars) b.setAttribute('aria-pressed', String(b.dataset.day === d.key));
+    };
+    bars = days.map(d => h('button', {type: 'button', class: `tl-day ${gained(d.key).length ? 'has-level' : ''}`, 'data-day': d.key, style: `--x:${x(d.key)}`,
+      'aria-label': `${dayLabel(d.key, true)} : ${d.answers} réponses, ${d.correct} justes, niveaux franchis : ${gained(d.key).length}`,
+      onclick: () => show(d), onmouseenter: () => show(d), onfocus: () => show(d)}, h('i', {style: `height:${Math.max(10, Math.round(d.answers / most * 100))}%`})));
+    const axis = [start, span > 9 ? dayShift(start, Math.round(span / 2)) : null, end].filter(Boolean);
+
+    const node = h('figure', {class: 'timeline'},
+      h('div', {class: 'tl-grid'},
+        h('div', {class: 'tl-ylab', 'aria-hidden': 'true'}, h('span', {text: String(top)}), h('span', {text: String(top / 2)}), h('span', {text: '0'})),
+        h('div', {class: 'tl-plot', role: 'img', 'aria-label': `Niveaux franchis : ${before} au début de la période, ${count} aujourd’hui.`},
+          svg('svg', {viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true'},
+            [0, 50, 100].map(v => svg('line', {x1: 0, x2: 100, y1: v, y2: v, class: 'tl-gridline', 'vector-effect': 'non-scaling-stroke'})),
+            svg('path', {d: path, class: 'tl-line', fill: 'none', 'vector-effect': 'non-scaling-stroke'})),
+          marks.map(m => h('span', {class: 'tl-mark', 'aria-hidden': 'true', style: `--x:${m.at};bottom:${m.n / top * 100}%`}, `+${m.gain}`))),
+        h('div', {class: 'tl-ylab', 'aria-hidden': 'true'}, h('span', {text: String(most)}), h('span', {text: 'rép.'})),
+        h('div', {class: 'tl-days', role: 'group', 'aria-label': 'Jours pratiqués : choisis un jour pour le détail'}, bars),
+        h('span', {}),
+        h('div', {class: 'tl-axis', 'aria-hidden': 'true'}, axis.map((k, i) => h('span', {text: i === axis.length - 1 && k === todayKey() ? 'aujourd’hui' : dayLabel(k)})))),
+      readout,
+      h('figcaption', {class: 'fine'}, `Courbe : niveaux franchis, cumul (${count} aujourd’hui). Barres : réponses par jour pratiqué. Un vide = pas de pratique.`),
+      table ? h('details', {class: 'more'}, h('summary', {text: 'Lire sous forme de tableau'}), h('div', {class: 'more-body', style: 'overflow-x:auto'},
+        h('table', {}, h('caption', {class: 'sr-only', text: 'Jours pratiqués et niveaux franchis'}),
+          h('thead', {}, h('tr', {}, ['Jour', 'Réponses', 'Justes', 'Niveaux franchis'].map(t => h('th', {scope: 'col', text: t})))),
+          h('tbody', {}, days.slice().reverse().map(d => h('tr', {}, h('td', {text: dayLabel(d.key)}), h('td', {text: d.answers}), h('td', {text: d.correct}),
+            h('td', {text: gained(d.key).map(m => `${titleOf(m.exercise)} ${m.level}`).join(', ') || '—'})))))))
+        : null);
+    if (days.length) show(days[days.length - 1]);
+    else readout.textContent = 'Aucune pratique sur cette période.';
+    return node;
   }
 
-  // Niveaux d'un exercice : une mesure (état du niveau) par segment.
+  // ---------------------------------------------------------------- niveaux
   function levelState(m, f) {
     if (m.status === 'maitrise') return 'done';
     if (m.covered_by) return 'done';
@@ -43,12 +121,63 @@
     if (m.status === 'en_cours' || m.status === 'a_consolider') return 'part';
     return 'todo';
   }
+  const LEVEL_TEXT = {done: 'acquis', now: 'prochaine étape', part: 'en cours', todo: 'à venir'};
   const levelButtons = (levels, frontier, {onPick} = {}) => h('div', {class: 'levels', role: 'group', 'aria-label': 'Niveaux'}, levels.map(m => {
     const st = levelState(m, frontier);
-    const text = st === 'done' ? 'acquis' : st === 'now' ? 'prochaine étape' : st === 'part' ? 'en cours' : 'à venir';
-    return h('button', {type: 'button', class: `lvl ${st === 'done' ? 'is-done' : st === 'now' ? 'is-now' : ''}`, 'aria-label': `Niveau ${m.level} : ${text}. S’entraîner à ce niveau.`,
-      onclick: () => onPick && onPick(m)}, st === 'done' ? DS.icon('check') : null, `N${m.level}`, h('span', {class: 'm', text: text}));
+    return h('button', {type: 'button', class: `lvl ${st === 'done' ? 'is-done' : st === 'now' ? 'is-now' : ''}`, 'aria-label': `Niveau ${m.level} : ${LEVEL_TEXT[st]}. S’entraîner à ce niveau.`,
+      onclick: () => onPick && onPick(m)}, st === 'done' ? icon('check') : null, `N${m.level}`, h('span', {class: 'm', text: LEVEL_TEXT[st]}));
   }));
+  // Segments compacts : un groupe par exercice de la compétence (les mesures n'ont pas de niveaux).
+  function levelSegments(entries, frontier) {
+    const byEx = new Map();
+    for (const m of entries) {
+      if (m.status === 'mesure') continue;
+      if (!byEx.has(m.exercise)) byEx.set(m.exercise, []);
+      byEx.get(m.exercise).push(m);
+    }
+    const flat = [...byEx.values()].flat();
+    const done = flat.filter(m => levelState(m, frontier[m.exercise]) === 'done').length;
+    return {done, total: flat.length, node: h('span', {class: 'segs', role: 'img', 'aria-label': `${done} niveau${done > 1 ? 'x' : ''} acquis sur ${flat.length}`},
+      [...byEx.entries()].map(([ex, list]) => h('span', {class: 'seg-ex', style: `flex-grow:${list.length}`}, list.map(m => h('i', {class: levelState(m, frontier[ex])})))))};
+  }
 
-  DS.viz = {practiceGrid, levelState, levelButtons};
+  // ---------------------------------------------------------------- « Qu'est-ce qui tient, qu'est-ce qui résiste ? »
+  const GROUPS = [['solide', 'Ça tient', 'nettement au-dessus du hasard'], ['renforcer', 'À renforcer', 'proche de ce que donnerait le hasard'],
+    ['milieu', 'En chemin', 'au-dessus du hasard, pas encore solide'], ['inconnu', 'Pas assez de réponses', 'moins de 6 : rien à conclure']];
+  function skillGroup(s, thresholds) {
+    if (s.status !== 'evalue' || s.above_chance == null) return 'inconnu';
+    if (s.above_chance >= thresholds.strength_above_chance) return 'solide';
+    if (s.above_chance < thresholds.weakness_above_chance) return 'renforcer';
+    return 'milieu';
+  }
+  const chanceText = s => s.chance > 0 ? `le hasard donnerait ${fmt.pct(s.chance)}` : 'pas de réussite au hasard';
+  function successBar(s) {
+    return h('span', {class: 'meter', role: 'img', 'aria-label': `${fmt.pct(s.recent_rate)} de réussite sur les ${s.recent_count} dernières réponses ; ${chanceText(s)}`},
+      h('i', {style: `width:${Math.round(s.recent_rate * 100)}%`}), s.chance > 0 ? h('b', {style: `left:${Math.round(s.chance * 100)}%`}) : null);
+  }
+  /* Une ligne par compétence, rangée selon ce que les réponses permettent de dire. `row(skill, group, parts)` permet
+     à la page Compétences d'ouvrir le détail sur place ; sinon chaque ligne mène à la page Compétences. */
+  function skillMap(p, thresholds, {row = null, foldUnknown = false} = {}) {
+    const entries = id => p.mastery.filter(m => DS.SKILL_OF[m.exercise] === id);
+    const line = (s, group) => {
+      const seg = levelSegments(entries(s.id), p.frontier);
+      const value = group === 'inconnu'
+        ? h('span', {class: 'smap-val is-thin'}, s.attempts ? `${s.attempts} réponse${s.attempts > 1 ? 's' : ''} sur 6` : 'pas encore travaillée')
+        : h('span', {class: 'smap-val'}, successBar(s), h('strong', {text: fmt.pct(s.recent_rate)}), h('small', {text: `sur ${s.recent_count}`}));
+      const parts = [h('i', {class: 'fam-mark', 'aria-hidden': 'true'}), h('span', {class: 'smap-name'}, h('span', {text: s.label}), h('small', {text: `${seg.done} / ${seg.total} niveaux`})), seg.node, value];
+      return row ? row(s, group, parts) : h('a', {class: 'smap-row', href: `/web/competences.html#s-${s.id}`, 'data-family': DS.family(s.id)}, parts);
+    };
+    const groups = GROUPS.map(([key, title, why]) => [key, title, why, p.skills.filter(s => skillGroup(s, thresholds) === key)
+      .sort((a, b) => (b.above_chance ?? -1) - (a.above_chance ?? -1) || b.attempts - a.attempts)]).filter(g => g[3].length);
+    return h('div', {class: 'smap'},
+      h('div', {class: 'smap-groups'}, groups.filter(g => !(foldUnknown && g[0] === 'inconnu')).map(([key, title, why, list]) => h('section', {class: `smap-group is-${key}`, 'aria-label': title},
+        h('h3', {}, title, h('small', {text: why})), h('div', {class: 'smap-rows'}, list.map(s => line(s, key)))))),
+      foldUnknown ? groups.filter(g => g[0] === 'inconnu').map(([, title, , list]) => h('p', {class: 'smap-folded'}, h('strong', {text: `${title} : `}),
+        list.map((s, i) => [i ? ', ' : '', h('a', {href: `/web/competences.html#s-${s.id}`, text: s.label}), ` (${s.attempts} sur 6)`]))) : null,
+      h('p', {class: 'fine smap-key'}, h('span', {class: 'segs', 'aria-hidden': 'true'}, h('span', {class: 'seg-ex'}, h('i', {class: 'done'}), h('i', {class: 'now'}), h('i', {class: 'part'}), h('i', {class: 'todo'}))),
+        ' Niveaux : acquis, prochaine étape, en cours, à venir. Barre : réussite sur les 20 dernières réponses au plus ; le trait marque le hasard. Ce n’est pas une note : monter de niveau fait baisser la réussite.'));
+  }
+
+  DS.viz = {FAMILY_NAME, dayKey, dayDate, dayLabel, dayShift, dayGap, todayKey, practiceDays, milestones, answerDots, dotsKey, levelsTimeline,
+    levelState, levelButtons, levelSegments, skillGroup, skillMap, successBar, chanceText};
 })(window.DS);
