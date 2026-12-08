@@ -60,7 +60,11 @@
       h('section', {class: recommended ? 'cat-all' : '', 'aria-labelledby': 'all'}, h('h2', {id: 'all', class: 'cat-h', text: 'Tous les exercices'}),
         h('div', {class: 'search'}, icon('search'), search),
         h('div', {class: 'filterbar'}, chips(CATEGORIES, 'cat', 'Catégorie'), chips(STATES, 'state', 'État')),
-        pill, count, list));
+        pill, count, list),
+      h('section', {class: 'cat-all', 'aria-labelledby': 'instrument'}, h('h2', {id: 'instrument', class: 'cat-h', text: 'Avec ton instrument'}),
+        h('div', {class: 'panel row'}, h('div', {class: 'row-main'}, h('h3', {text: 'Jouer avec la partition'}),
+          h('p', {text: 'Enregistre un passage joué sur ton instrument : DÉCLIC mesure, note par note, ton avance ou ton retard sur la partition. Expérimental, sans effet sur tes niveaux.'})),
+          h('a', {class: 'btn btn-secondary', href: '/web/coordination.html', text: 'Analyser un enregistrement'}))));
   }
 
   // Un modèle par exercice : état dérivé des données réelles du profil, jamais inventé.

@@ -6,9 +6,9 @@ from axis7 import server
 from axis7.data import ROOT
 
 WEB=ROOT/'web'
-NEW=['aujourdhui','pratiquer','competences','progression','historique','profil','seance']
+NEW=['aujourdhui','pratiquer','competences','progression','historique','profil','seance','coordination']
 LEGACY=['index','parcours','exercices','guide','labo','o08','multimodal']
-PAGES={'aujourdhui':'today','pratiquer':'practice','competences':'skills','progression':'progress','historique':'history','profil':'profile'}
+PAGES={'coordination':'coordination','aujourdhui':'today','pratiquer':'practice','competences':'skills','progression':'progress','historique':'history','profil':'profile'}
 client=TestClient(server.app)
 
 @pytest.mark.parametrize('name',NEW+LEGACY)
@@ -41,7 +41,10 @@ def test_profile_switch_invalidates_stale_state_and_is_not_presented_as_authenti
 def test_learner_o08_is_never_called_a_neural_network():
     t=ds_text().lower()
     for bad in ('neural network','deep learning','intelligence artificielle'):assert bad not in t
-    for m in re.finditer('réseau de neurones',t):assert t[max(0,m.start()-7):m.start()]=='pas un ','only the negation is allowed'
+    # The reference formula is never called neural; the only network named is the shadow one, always 'expérimental'.
+    for m in re.finditer('réseau de neurones',t):
+        before,after=t[max(0,m.start()-7):m.start()],t[m.end():m.end()+13]
+        assert before=='pas un ' or before.endswith('sans ') or after==' expérimental',t[m.start()-40:m.end()+20]
     assert 'modèle de référence' in t
 
 def test_legacy_technical_pages_point_back_to_learner_space():

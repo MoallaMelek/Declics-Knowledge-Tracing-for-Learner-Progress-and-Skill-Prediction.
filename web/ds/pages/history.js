@@ -12,12 +12,20 @@
   DS.boot({page: 'history', title: 'Historique', needsProfile: true, load});
 
   async function load(ctx) {
-    const [p, t] = await Promise.all([api.progress(ctx.id), api.timeline(ctx.id)]);
+    // Les analyses d'enregistrement sont facultatives : si le service manque, l'historique des séances reste lisible.
+    const [p, t, takes] = await Promise.all([api.progress(ctx.id), api.timeline(ctx.id), api.takes(ctx.id).then(r => r.analyses, () => [])]);
     if (ctx.stale()) return null;
     const all = p.sessions.slice().reverse().filter(s => s.status === 'active' || s.answered);
     const head = h('header', {class: 'page-head'}, h('h1', {text: 'Historique'}), h('p', {text: 'Tes séances, jour par jour, de la plus récente à la plus ancienne.'}));
+    const recordings = takes.length ? h('section', {class: 'stack', style: 'margin-top:32px', 'aria-labelledby': 'enregistrements'},
+      h('h2', {id: 'enregistrements', text: 'Enregistrements analysés'}),
+      h('p', {class: 'hint', text: 'Passages joués sur ton instrument et comparés à leur partition. Mesures indicatives, sans effet sur tes niveaux.'}),
+      h('ul', {class: 'panel divide', style: 'list-style:none'}, takes.map(a => h('li', {class: 'row'},
+        h('div', {class: 'row-main'}, h('h3', {text: `${a.piece} · essai ${a.attempt}`}),
+          h('p', {text: `${fmt.dateTime(a.created_at)} · ${fmt.plural(a.summary.notes, 'note', 'notes')} · ${fmt.pct(a.summary.within_tolerance)} à moins de ${a.summary.tolerance_ms} ms`})),
+        h('a', {class: 'btn', href: `/web/coordination.html?analyse=${encodeURIComponent(a.id)}`, 'aria-label': `Voir l’analyse : ${a.piece}, essai ${a.attempt}`, text: 'Voir'}))))) : null;
     if (!all.length) return h('div', {class: 'page'}, head, h('div', {class: 'empty'}, h('h2', {text: 'Pas encore de séance'}), h('p', {text: 'Tes séances apparaîtront ici dès que tu auras répondu à une première question.'}),
-      h('a', {class: 'btn btn-primary', href: '/web/aujourdhui.html', text: 'Aller à Aujourd’hui'})));
+      h('a', {class: 'btn btn-primary', href: '/web/aujourdhui.html', text: 'Aller à Aujourd’hui'})), recordings);
     const answers = new Map();
     for (const a of t.attempts) { if (!answers.has(a.session)) answers.set(a.session, []); answers.get(a.session).push(a); }
     const f = {kind: 'tous', status: 'tous'};
@@ -67,6 +75,6 @@
 
     draw();
     return h('div', {class: 'page'}, head, h('div', {class: 'toolbar is-row'}, select('kind', KINDS, 'Type de séance'), select('status', STATUSES, 'État de la séance'), count),
-      t.attempts.length ? DS.viz.dotsKey(true) : null, list);
+      t.attempts.length ? DS.viz.dotsKey(true) : null, list, recordings);
   }
 })(window.DS);

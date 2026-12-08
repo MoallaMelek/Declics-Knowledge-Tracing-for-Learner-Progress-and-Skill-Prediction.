@@ -91,6 +91,11 @@ def connect(write=False):
         learner TEXT NOT NULL, computed_at TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, reason TEXT,
         item_key TEXT, p REAL, p_min REAL, p_max REAL, members TEXT, history_n INTEGER NOT NULL);
       CREATE INDEX IF NOT EXISTS dl_predictions_learner ON dl_predictions(learner);
+      CREATE TABLE IF NOT EXISTS coordination_analyses(id TEXT PRIMARY KEY,
+        learner TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE, created_at TEXT NOT NULL, instrument TEXT NOT NULL,
+        piece TEXT NOT NULL, attempt INTEGER NOT NULL, reference_sha256 TEXT NOT NULL, reference TEXT NOT NULL,
+        audio TEXT NOT NULL, notes TEXT NOT NULL, summary TEXT NOT NULL, model_sha256 TEXT NOT NULL, schema TEXT NOT NULL);
+      CREATE INDEX IF NOT EXISTS coordination_learner ON coordination_analyses(learner, created_at);
     ''')
     try:
         if write:
@@ -814,6 +819,10 @@ def export(learner_id: str):
         history = _history(conn, learner_id)
         neural = {r['item_id']: dl_shadow.public(r) | {'item_key': r['item_key'], 'computed_at': r['computed_at']}
                   for r in conn.execute('SELECT * FROM dl_predictions WHERE learner=?', (learner_id,))}
+        takes = [{'time': r['created_at'], 'instrument': r['instrument'], 'piece': r['piece'], 'attempt': r['attempt'],
+                  'reference_sha256': r['reference_sha256'], 'audio_sha256': json.loads(r['audio'])['sha256'],
+                  'features': json.loads(r['summary']), 'model_sha256': r['model_sha256'], 'provenance': r['schema']}
+                 for r in conn.execute('SELECT * FROM coordination_analyses WHERE learner=? ORDER BY created_at', (learner_id,))]
     vocab = [s['id'] for s in cat.SKILLS]
     items = sorted({f"{h['exercise']}@{h['level']}" for h in history})
     rows = [{'learner': learner_id, 'time': h['answered_at'], 'exercise': f"{h['exercise']}@{h['level']}",
@@ -823,6 +832,8 @@ def export(learner_id: str):
             'skill_vocabulary': vocab, 'item_vocabulary': items,
             'attempts': [{k: h[k] for k in ('exercise', 'level', 'skill', 'correct', 'score', 'answered_at', 'created_at', 'response_ms')} | {'prediction': h['prediction'], 'neural_shadow': neural.get(h['id'])} for h in history],
             'o08_prepared_rows': rows, 'encode_check': check, 'neural_model': dl_shadow.model_card(),
+            'coordination_features': {'status': 'enregistrées, non utilisées par un modèle de progression : aucune validation longitudinale',
+                                      'takes': takes},
             'limitations': ["Format compatible avec l’encodeur O08 (cloud_training.encode). Le réseau expérimental n’a appris que sur des apprenants simulés ; il n’influence ni les séances ni les conseils.",
                             'Un seul apprenant ne suffit pas à entraîner ni à valider un réseau : il faut de nombreux apprenants et une partition par apprenant.']}
 

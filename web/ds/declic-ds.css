@@ -816,3 +816,27 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .rv-chords.is-cadence li:nth-child(n+3) { border-bottom: 4px solid var(--text); }
 .rv-why { margin-top: var(--s3); font-weight: 700; font-size: var(--t-sm); }
 .smap-thin { display: block; font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.2; }
+
+/* Jouer avec la partition : formulaire, nuage des écarts note par note */
+.coord-form { display: grid; gap: var(--s4); max-width: 46rem; }
+.coord-form .field { margin-top: 0; }
+.coord-form textarea.input { min-height: 8rem; font-variant-numeric: tabular-nums; }
+.coord-ref { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); border: 0; padding: 0; margin: 0; }
+.coord-ref legend { font-weight: 750; margin-bottom: var(--s2); padding: 0; }
+.check { display: flex; gap: var(--s3); align-items: flex-start; min-height: 44px; padding-block: var(--s2); cursor: pointer; }
+.check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--action); }
+.coord-plot { display: block; width: 100%; height: auto; max-width: 760px; }
+.coord-plot .band { fill: var(--ok-bg); }
+.coord-plot .axis { stroke: var(--line); }
+.coord-plot .zero { stroke: var(--muted); stroke-dasharray: 3 3; }
+.coord-plot text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.coord-plot .is-ok { fill: var(--ok); }
+.coord-plot .is-early { fill: var(--link); }
+.coord-plot .is-late { fill: var(--ko); }
+.coord-key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--t-sm); color: var(--muted); }
+.coord-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.coord-key .is-ok { background: var(--ok); }
+.coord-key .is-early { background: var(--link); }
+.coord-key .is-late { background: var(--ko); }
+.coord-form [hidden] { display: none !important; }
+#resultat:focus { outline: none; }

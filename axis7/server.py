@@ -275,4 +275,7 @@ app.include_router(_multimodal_router)
 from .scientific_integration import router as _scientific_integration_router
 app.include_router(_scientific_integration_router)
 app.add_middleware(O08BodyLimit,max_bytes=131072,prefixes=('/api/science',),label='Scientific integration')
+from .coordination_service import router as _coordination_router
+app.include_router(_coordination_router)
+app.add_middleware(O08BodyLimit,max_bytes=17_000_000,prefixes=('/api/coordination',),label='Coordination upload')
 app.mount('/web',StaticFiles(directory=ROOT/'web'),name='web')

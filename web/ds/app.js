@@ -86,13 +86,16 @@
       if (guard.signal.reason === 'stale') { const s = new ApiError('stale', 0, 'stale'); throw s; }
       throw new ApiError(guard.signal.aborted
         ? 'Le serveur DÉCLIC met trop de temps à répondre. Vérifie qu’il tourne toujours, puis réessaie.'
-        : 'Le serveur DÉCLIC ne répond pas. Relance « Lancer DECLIC », puis réessaie : tes résultats déjà enregistrés sont conservés.', 0, 'network');
+        : 'Le serveur DÉCLIC ne répond pas. Relance « Lancer VERSION FINALE » (dans le dossier de DÉCLIC), puis réessaie : tes résultats déjà enregistrés sont conservés.', 0, 'network');
     } finally { clearTimeout(timer); inflight.delete(guard); }
     const data = await response.json().catch(() => null);
     if (!response.ok) {
-      let detail = data && data.detail;
+      let detail = data && data.detail, code = null;
       if (Array.isArray(detail)) detail = 'Requête refusée : ' + detail.map(d => d.msg).join(' ; ');
-      throw new ApiError(detail || `Erreur ${response.status} du serveur.`, response.status, response.status >= 500 ? 'server' : 'request');
+      else if (detail && typeof detail === 'object') { code = detail.code || null; detail = detail.detail || 'Requête refusée.'; }
+      const error = new ApiError(detail || `Erreur ${response.status} du serveur.`, response.status, response.status >= 500 ? 'server' : 'request');
+      error.code = code;
+      throw error;
     }
     return data;
   }
@@ -113,6 +116,12 @@
     timeline: id => call(`/api/learn/learners/${enc(id)}/timeline`),
     neural: id => call(`/api/learn/learners/${enc(id)}/neural`),
     exportUrl: id => `/api/learn/learners/${enc(id)}/export`,
+    coordinationStatus: () => call('/api/coordination/status'),
+    takes: id => call(`/api/coordination/learners/${enc(id)}/analyses`),
+    take: (id, aid) => call(`/api/coordination/learners/${enc(id)}/analyses/${enc(aid)}`),
+    readScore: body => call('/api/coordination/reference', {method: 'POST', body, timeout: 30000}),
+    analyseTake: body => call('/api/coordination/analyses', {method: 'POST', body, timeout: 180000}),
+    deleteTake: (id, aid) => call(`/api/coordination/learners/${enc(id)}/analyses/${enc(aid)}`, {method: 'DELETE'}),
   };
 
   // ---------------------------------------------------------------- Formats (tutoiement partout)
