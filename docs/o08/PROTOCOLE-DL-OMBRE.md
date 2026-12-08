@@ -21,6 +21,8 @@ Le réseau ne répond pas si :
 3. un fichier de modèle est absent ou son empreinte ne correspond pas à sa configuration ;
 4. PyTorch n'est pas disponible.
 
+Précision ajoutée avant tout calcul sur l'historique réel : les cinq vocabulaires diffèrent légèrement (48 à 50 questions connues). La condition 1 est appliquée au sens le plus strict : la question doit être connue des cinq modèles.
+
 ## Effet sur le produit
 
 Aucun. Les séances, la difficulté et les recommandations restent décidées par les règles et la formule `declic-elo-v1`. La prévision du réseau est affichée comme expérimentale et enregistrée à côté de la réponse observée.

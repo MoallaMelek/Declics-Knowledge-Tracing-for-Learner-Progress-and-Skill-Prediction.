@@ -1,5 +1,5 @@
 """Start the unified local product, without changing another running process."""
-import argparse,json,os,site,socket,sys,threading,time,urllib.request,webbrowser
+import argparse,json,os,site,socket,subprocess,sys,threading,time,urllib.request,webbrowser
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 # Append dependencies after stdlib: never let an obsolete user typing.py shadow it.
@@ -8,6 +8,13 @@ if user_site not in sys.path:sys.path.append(user_site)
 os.environ.update(OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',OTEL_SDK_DISABLED='true',DO_NOT_TRACK='1',
                   POWERSHELL_TELEMETRY_OPTOUT='1',DOTNET_CLI_TELEMETRY_OPTOUT='1')
 os.environ.setdefault('DECLIC_OMR_ROOT',str(ROOT/'runtime/producers/omr-original'))
+def _version():
+    """Commit actually running, so that a stale copy is visible in the start-up line."""
+    try:
+        head=subprocess.run(['git','-C',str(ROOT),'log','-1','--format=%h %cs'],capture_output=True,text=True,timeout=5)
+        if head.returncode==0 and head.stdout.strip():return head.stdout.strip()
+    except OSError:pass
+    return 'inconnue'
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--port',type=int,default=8000)
     parser.add_argument('--check',action='store_true');parser.add_argument('--open',action='store_true');args=parser.parse_args()
@@ -21,7 +28,7 @@ def main():
     import torch,uvicorn
     torch.set_num_threads(2)
     server=uvicorn.Server(uvicorn.Config('axis7.server:app',host='127.0.0.1',port=port,log_level='warning'))
-    url=f'http://127.0.0.1:{port}';result={'status':'starting','url':url,'product_reference':'913cde8'}
+    url=f'http://127.0.0.1:{port}';result={'status':'starting','url':url,'version':_version()}
     def ready():
         deadline=time.monotonic()+90
         while time.monotonic()<deadline:
@@ -30,7 +37,9 @@ def main():
                     with urllib.request.urlopen(url+'/api/science/overview',timeout=30) as r:science=json.load(r)
                     with urllib.request.urlopen(url+'/api/readiness',timeout=30) as r:readiness=json.load(r)
                     with urllib.request.urlopen(url+'/api/learn/learners',timeout=10) as r:learners=json.load(r)
-                    result.update(status='ready',coordination=science['coordination']['status'],historical_o08_ready=readiness['ready'],profiles=len(learners['learners']))
+                    from axis7 import dl_shadow
+                    result.update(status='ready',coordination=science['coordination']['status'],historical_o08_ready=readiness['ready'],profiles=len(learners['learners']),
+                                  neural_shadow=dl_shadow.load()['status'])
                     print(json.dumps(result,ensure_ascii=False),flush=True)
                     if args.open and not args.check:webbrowser.open(url+'/web/aujourdhui.html')
                     if args.check:server.should_exit=True

@@ -17,6 +17,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -28,6 +29,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from . import dl_shadow
 from . import learning_catalog as cat
 from . import learning_model as lm
 from .data import ROOT
@@ -85,6 +87,10 @@ def connect(write=False):
         correct INTEGER, score REAL, result TEXT, response_ms INTEGER, replays INTEGER, invalid_attempts INTEGER NOT NULL DEFAULT 0,
         UNIQUE(session, seq));
       CREATE INDEX IF NOT EXISTS items_learner ON items(learner, answered_at);
+      CREATE TABLE IF NOT EXISTS dl_predictions(item_id TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+        learner TEXT NOT NULL, computed_at TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, reason TEXT,
+        item_key TEXT, p REAL, p_min REAL, p_max REAL, members TEXT, history_n INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS dl_predictions_learner ON dl_predictions(learner);
     ''')
     try:
         if write:
@@ -425,6 +431,7 @@ def delete_learner(learner_id: str):
 
 @router.post('/learners/{learner_id}/sessions')
 def start_session(learner_id: str, body: NewSession):
+    dl_shadow.warm()  # background load: the first question never waits for PyTorch
     with connect(write=True) as conn:
         _learner(conn, learner_id)
         active = conn.execute("SELECT * FROM sessions WHERE learner=? AND status='active' ORDER BY created_at DESC", (learner_id,)).fetchall()
@@ -489,7 +496,27 @@ def next_item(session_id: str):
                      (iid, session_id, s['learner'], seq, index, exercise, level, ex['skill'], created,
                       json.dumps(served, ensure_ascii=False), json.dumps(answer), json.dumps(prediction)))
         row = conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone()
-        return {'status': 'item', 'item': _item_public(row), 'progress': _progress_of(conn, s)}
+        response = {'status': 'item', 'item': _item_public(row), 'progress': _progress_of(conn, s)}
+    # Experimental neural estimate, outside the transaction: it can never block or change the question.
+    _record_neural(iid, s['learner'], history, exercise, level, ex['skill'], cents, created)
+    return response
+
+
+def _record_neural(item_id, learner_id, history, exercise, level, skill, cents, created):
+    try:
+        e = dl_shadow.estimate(history, exercise, level, skill, cents, created)
+        with connect(write=True) as conn:
+            conn.execute('INSERT OR IGNORE INTO dl_predictions(item_id,learner,computed_at,model,status,reason,item_key,'
+                         'p,p_min,p_max,members,history_n) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                         (item_id, learner_id, _iso(_now()), e['model'], e['status'], e['reason'], e['item_key'],
+                          e['p'], e['p_min'], e['p_max'], json.dumps(e['members']) if e['members'] else None,
+                          e['history_n']))
+    except Exception:
+        logging.getLogger(__name__).warning('Estimation neuronale non enregistrée', exc_info=True)
+
+
+def _neural_of(conn, item_id):
+    return dl_shadow.public(conn.execute('SELECT * FROM dl_predictions WHERE item_id=?', (item_id,)).fetchone())
 
 
 @router.post('/items/{item_id}/answer')
@@ -502,7 +529,8 @@ def answer_item(item_id: str, body: Answer):
         stored_response = json.dumps(body.response, sort_keys=True)
         if row['answered_at']:
             if row['response'] == stored_response:
-                return {'idempotent': True, 'item': _item_public(row, include_result=True), 'result': json.loads(row['result']), 'progress': _progress_of(conn, s)}
+                return {'idempotent': True, 'item': _item_public(row, include_result=True), 'result': json.loads(row['result']), 'progress': _progress_of(conn, s),
+                        'neural': _neural_of(conn, item_id)}
             raise HTTPException(409, 'Cette question a déjà reçu une réponse ; elle ne peut pas être modifiée.')
         if s['status'] != 'active':
             raise HTTPException(409, 'Cette séance est terminée ou a été interrompue.')
@@ -528,7 +556,8 @@ def answer_item(item_id: str, body: Answer):
         if progress['answered'] >= progress['total']:
             conn.execute("UPDATE sessions SET status='terminee', finished_at=? WHERE id=?", (_iso(answered), s['id']))
             progress['complete'] = True
-        return {'idempotent': False, 'item': _item_public(row, include_result=True), 'result': result, 'progress': progress}
+        return {'idempotent': False, 'item': _item_public(row, include_result=True), 'result': result, 'progress': progress,
+                'neural': _neural_of(conn, item_id)}
 
 
 @router.post('/sessions/{session_id}/finish')
@@ -739,11 +768,51 @@ def neural_compatibility():
     return out
 
 
+@router.get('/learners/{learner_id}/neural')
+def neural_view(learner_id: str):
+    """The experimental network on this learner: what it announced before each answer, and what happened."""
+    dl_shadow.warm()
+    with connect() as conn:
+        _learner(conn, learner_id)
+        rows = conn.execute('''SELECT d.*, i.exercise, i.level, i.skill, i.correct, i.answered_at, i.prediction
+                                 FROM dl_predictions d JOIN items i ON i.id = d.item_id
+                                WHERE d.learner=? ORDER BY d.computed_at''', (learner_id,)).fetchall()
+    abstentions, paired, recent = {}, [], []
+    for r in rows:
+        if r['status'] != 'ok':
+            abstentions[r['reason']] = abstentions.get(r['reason'], 0) + 1
+            continue
+        reference = json.loads(r['prediction'])
+        elo = reference.get('p') if reference.get('status') == 'ok' else None
+        # Only forecasts written strictly before the answer count.
+        answered = r['answered_at'] is not None and r['computed_at'] < r['answered_at']
+        entry = {'exercise': r['exercise'], 'level': r['level'], 'skill': r['skill'], 'neural': r['p'], 'reference': elo,
+                 'correct': bool(r['correct']) if answered else None, 'at': r['computed_at']}
+        recent.append(entry)
+        if answered and elo is not None:
+            paired.append((int(r['correct']), r['p'], elo))
+    comparison = None
+    if paired:
+        eps = 1e-6
+        def log_loss(index):
+            return -sum(math.log(max(row[index], eps)) if row[0] else math.log(max(1 - row[index], eps)) for row in paired) / len(paired)
+        def brier(index):
+            return sum((row[index] - row[0]) ** 2 for row in paired) / len(paired)
+        comparison = {'n': len(paired), 'observed_success': sum(r[0] for r in paired) / len(paired),
+                      'neural': {'log_loss': log_loss(1), 'brier': brier(1)}, 'reference': {'log_loss': log_loss(2), 'brier': brier(2)},
+                      'note': 'Un seul apprenant : ces chiffres décrivent son historique, ils ne valident aucun modèle.'}
+    return {'model': dl_shadow.model_card(), 'forecasts': sum(r['status'] == 'ok' for r in rows),
+            'abstentions': [{'reason': k, 'label': dl_shadow.REASONS.get(k, k), 'count': v} for k, v in sorted(abstentions.items())],
+            'comparison': comparison, 'recent': recent[-12:][::-1]}
+
+
 @router.get('/learners/{learner_id}/export')
 def export(learner_id: str):
     with connect() as conn:
         learner = _learner(conn, learner_id)
         history = _history(conn, learner_id)
+        neural = {r['item_id']: dl_shadow.public(r) | {'item_key': r['item_key'], 'computed_at': r['computed_at']}
+                  for r in conn.execute('SELECT * FROM dl_predictions WHERE learner=?', (learner_id,))}
     vocab = [s['id'] for s in cat.SKILLS]
     items = sorted({f"{h['exercise']}@{h['level']}" for h in history})
     rows = [{'learner': learner_id, 'time': h['answered_at'], 'exercise': f"{h['exercise']}@{h['level']}",
@@ -751,9 +820,9 @@ def export(learner_id: str):
     check = encode_check(rows, vocab, items)
     return {'schema': 'declic-learner-export-v1', 'learner': {'id': learner_id, 'name': learner['name']},
             'skill_vocabulary': vocab, 'item_vocabulary': items,
-            'attempts': [{k: h[k] for k in ('exercise', 'level', 'skill', 'correct', 'score', 'answered_at', 'created_at', 'response_ms')} | {'prediction': h['prediction']} for h in history],
-            'o08_prepared_rows': rows, 'encode_check': check,
-            'limitations': ["Format compatible avec l’encodeur O08 (cloud_training.encode) ; aucun réseau n’est entraîné sur ces compétences.",
+            'attempts': [{k: h[k] for k in ('exercise', 'level', 'skill', 'correct', 'score', 'answered_at', 'created_at', 'response_ms')} | {'prediction': h['prediction'], 'neural_shadow': neural.get(h['id'])} for h in history],
+            'o08_prepared_rows': rows, 'encode_check': check, 'neural_model': dl_shadow.model_card(),
+            'limitations': ["Format compatible avec l’encodeur O08 (cloud_training.encode). Le réseau expérimental n’a appris que sur des apprenants simulés ; il n’influence ni les séances ni les conseils.",
                             'Un seul apprenant ne suffit pas à entraîner ni à valider un réseau : il faut de nombreux apprenants et une partition par apprenant.']}
 
 
