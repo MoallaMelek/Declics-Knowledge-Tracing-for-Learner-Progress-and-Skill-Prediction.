@@ -118,6 +118,13 @@ def score(fragment:str):
     return FileResponse(root/'scores'/d['references'][fragment]['file'],media_type='application/pdf')
 
 
+def _hanon_coordination():
+    # Hanon is a piano reference: the coordination network (strings, woodwinds, brass) never applies to it, even when
+    # its verified weights are installed. Say which of the two reasons holds instead of a stale "missing".
+    from ..scientific_integration import coordination_status
+    return 'outside_domain_piano' if coordination_status().get('executable') else 'checkpoint_missing'
+
+
 @router.get('/hanon')
 def hanon():
     from .omr_adapter import import_reference,score_features
@@ -128,7 +135,7 @@ def hanon():
     except (Unavailable,FileNotFoundError) as exc:
         return {'status':'unavailable','reason':str(exc)}
     return {'status':'symbolic_reference','reference':r.model_dump(mode='json'),'features':score_features(r),
-            'coordination_status':'checkpoint_missing','alignment_status':'audio_to_note_alignment_not_confirmed',
+            'coordination_status':_hanon_coordination(),'alignment_status':'audio_to_note_alignment_not_confirmed',
             'native_optical_success':False}
 
 

@@ -15,6 +15,19 @@ def _version():
         if head.returncode==0 and head.stdout.strip():return head.stdout.strip()
     except OSError:pass
     return 'inconnue'
+REQUIRED=('fastapi','uvicorn','pydantic','numpy','torch')
+OPTIONAL={'soundfile':'analyse de coordination (lecture WAV/FLAC)','scipy':'analyse de coordination','mido':'partitions MIDI (coordination)',
+          'multipart':'formulaires du laboratoire'}
+def preflight():
+    """Name what is missing in this Python before anything starts, instead of a traceback halfway through."""
+    import importlib.util
+    missing=[m for m in REQUIRED if importlib.util.find_spec(m) is None]
+    degraded={m:why for m,why in OPTIONAL.items() if importlib.util.find_spec(m) is None}
+    if missing:
+        print(f"DÉCLIC ne peut pas démarrer avec ce Python ({sys.executable}) : modules absents {', '.join(missing)}. "
+              "Indique le bon Python dans le fichier .declic-python (une ligne : chemin de python.exe) à côté du lanceur.",flush=True)
+        raise SystemExit(1)
+    return degraded
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--port',type=int,default=8000)
     parser.add_argument('--check',action='store_true');parser.add_argument('--open',action='store_true');args=parser.parse_args()
@@ -25,10 +38,11 @@ def main():
             try:s.bind(('127.0.0.1',candidate));port=candidate;break
             except OSError:pass
     if port is None:raise RuntimeError('No free local port; no process stopped')
+    degraded=preflight()
     import torch,uvicorn
     torch.set_num_threads(2)
     server=uvicorn.Server(uvicorn.Config('axis7.server:app',host='127.0.0.1',port=port,log_level='warning'))
-    url=f'http://127.0.0.1:{port}';result={'status':'starting','url':url,'version':_version()}
+    url=f'http://127.0.0.1:{port}';result={'status':'starting','url':url,'version':_version(),'python':sys.executable,'reduced_features':degraded}
     def ready():
         deadline=time.monotonic()+90
         while time.monotonic()<deadline:

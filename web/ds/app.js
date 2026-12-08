@@ -189,7 +189,8 @@
     clear() { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } },
   };
   // Profils de test/démonstration reconnus à leur nom (heuristique affichée comme telle) : séparés, jamais supprimés.
-  const isTest = l => /(^|[\s_\-\[(])(test|tests|demo|démo|démonstration|e2e|essai|simul\w*|tmp|jetable|jury)([\s_\-\])\d]|$)/i.test(l.name || '');
+  const activity = l => l.last_activity ? `${plural(l.answers, 'réponse', 'réponses')} · dernière activité ${ago(l.last_activity)}` : 'Pas encore d’activité';
+  const isTest = l => /(^|[\s_\-\[(])(test|tests|e2e|simul\w*|tmp|jetable)([\s_\-\])\d]|$)/i.test(l.name || '');
   async function resolveProfile() {
     const list = (await api.learners()).learners;
     const real = list.filter(l => !isTest(l));
@@ -290,7 +291,7 @@
     const cur = state.list.find(l => l.id === state.id);
     const real = state.list.filter(l => !isTest(l)), tests = state.list.filter(isTest);
     const item = l => h('button', {type: 'button', class: 'menu-item', 'aria-current': String(l.id === state.id), onclick: () => { closeMenu(false); switchProfile(l.id); }},
-      h('span', {class: 'avatar', text: l.name.trim().charAt(0).toUpperCase()}), h('span', {}, l.name, h('small', {text: `${plural(l.answers, 'réponse', 'réponses')} · dernière activité ${ago(l.last_activity)}`})));
+      h('span', {class: 'avatar', text: l.name.trim().charAt(0).toUpperCase()}), h('span', {}, l.name, h('small', {text: activity(l)})));
     const pop = h('div', {class: 'popover', role: 'dialog', 'aria-label': 'Profil et paramètres'},
       cur ? h('div', {}, h('h3', {text: 'Profil actif'}), item(cur)) : h('p', {class: 'hint', style: 'padding:12px'}, 'Aucun profil actif pour l’instant.'),
       real.filter(l => l.id !== state.id).length ? h('div', {}, h('h3', {text: 'Changer de profil'}), real.filter(l => l.id !== state.id).map(item)) : null,
@@ -353,13 +354,13 @@
 
   function noProfileView(list) {
     const real = list.filter(l => !isTest(l)), tests = list.filter(isTest);
-    return h('section', {class: 'stack'},
+    return h('div', {class: 'page page-narrow'}, h('section', {class: 'stack'},
       h('h1', {text: list.length ? 'Choisis ton profil' : 'Crée ton profil'}),
       h('p', {text: 'Ton profil garde tes réponses, tes niveaux et tes séances pour suivre ta progression d’un jour à l’autre.'}),
-      real.length ? h('div', {class: 'panel divide'}, real.map(l => h('div', {class: 'row'}, h('div', {class: 'row-main'}, h('h3', {text: l.name}), h('p', {text: `${plural(l.answers, 'réponse', 'réponses')} · dernière activité ${ago(l.last_activity)}`})),
+      real.length ? h('div', {class: 'panel divide'}, real.map(l => h('div', {class: 'row'}, h('div', {class: 'row-main'}, h('h3', {text: l.name}), h('p', {text: activity(l)})),
         h('button', {type: 'button', class: 'btn btn-primary', text: 'Ouvrir', onclick: () => activate(l.id, false)})))) : null,
       h('div', {}, h('button', {type: 'button', class: 'btn btn-secondary', onclick: newProfileDialog}, icon('plus'), 'Créer un profil')),
-      tests.length ? h('details', {class: 'more'}, h('summary', {text: `Profils de test (${tests.length})`}), h('div', {class: 'more-body'}, tests.map(l => h('button', {type: 'button', class: 'btn btn-quiet', text: l.name, onclick: () => activate(l.id, false)})))) : null);
+      tests.length ? h('details', {class: 'more'}, h('summary', {text: `Profils de test (${tests.length})`}), h('div', {class: 'more-body'}, tests.map(l => h('button', {type: 'button', class: 'btn btn-quiet', text: l.name, onclick: () => activate(l.id, false)})))) : null));
   }
 
   // ---------------------------------------------------------------- Cycle de page

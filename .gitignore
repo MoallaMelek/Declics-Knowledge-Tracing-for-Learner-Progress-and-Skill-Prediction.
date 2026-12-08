@@ -44,3 +44,4 @@ artifacts/science-history/**/*.json.gz
 artifacts/science-history/**/*.wav
 artifacts/science-history/**/*.mid
 artifacts/science-history/**/*.mp4
+.declic-python

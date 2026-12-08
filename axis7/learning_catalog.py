@@ -695,7 +695,7 @@ def evaluate(exercise_id, level, served, answer, response):
         elif len(notes) != len(target):
             feedback = f'{len(notes)} notes jouées pour {len(target)} attendues. La mélodie était : {names(target)}.'
         else:
-            feedback = f'{right} note(s) juste(s) sur {len(target)}. La mélodie était : {names(target)}.'
+            feedback = f'{right} note{"s" if right > 1 else ""} juste{"s" if right > 1 else ""} sur {len(target)}. La mélodie était : {names(target)}.'
         first_wrong = next((i for i, (a, b) in enumerate(zip(notes, target)) if a != b), None)
         return {'correct': correct, 'score': score,
                 'details': {'given': notes, 'expected': target, 'right': right, 'octave_errors': octave, 'length_given': len(notes)},
@@ -724,7 +724,7 @@ def _score_pulse(answer, taps):
     if len(cont) < max(3, n_cont // 2):
         details.update(reason='arrêt prématuré')
         return {'correct': False, 'score': 0.0, 'details': details,
-                'feedback': f'Vous avez continué {len(cont)} frappe(s) sur {n_cont} après l’arrêt du métronome. Essayez de tenir jusqu’au signal de fin.',
+                'feedback': f'Vous avez continué {len(cont)} frappe{"s" if len(cont) > 1 else ""} sur {n_cont} après l’arrêt du métronome. Essayez de tenir jusqu’au signal de fin.',
                 'error_key': 'arrêt prématuré'}
     if len(kept) < 2 or len(kept) < 0.75 * len(itis):
         details.update(reason='frappes irrégulières')
@@ -774,7 +774,7 @@ def _score_rhythm(answer, taps):
                    tempo_ratio=round(span_t / (span_p * 60 / 90), 3))
     worst = max(range(n), key=lambda i: errors[i])
     return {'correct': correct, 'score': within / n, 'details': details,
-            'feedback': 'Rythme juste.' if correct else f'{within} frappe(s) bien placée(s) sur {n} ; la plus éloignée est la n° {worst + 1}.',
+            'feedback': 'Rythme juste.' if correct else f'{within} frappe{"s" if within > 1 else ""} bien placée{"s" if within > 1 else ""} sur {n} ; la plus éloignée est la n° {worst + 1}.',
             'error_key': None if correct else 'frappes mal placées'}
 
 

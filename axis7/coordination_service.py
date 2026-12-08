@@ -193,9 +193,9 @@ def windows(notes, frames, sr):
         first = min(first, frames - size)
         start = first / sr
         j = i
-        while j < len(notes) and notes[j][0] - start <= WINDOW_S - 0.25:
+        while j < len(notes) and notes[j][0] - start < WINDOW_S:  # as in the colleague's 4 s training clips
             j += 1
-        if j == i:  # the note sits in the last quarter second of the recording
+        if j == i:  # cannot happen once the window starts half a second before the note; kept as a guard
             j = i + 1
         yield start, notes[i:j]
         i = j

@@ -55,6 +55,12 @@
     const first = !learner.initial_assessment_done;
     const forceNew = params.get('new') === '1';
     let title, lead, label, body;
+    // Un lien abîmé ou ancien ne doit pas proposer « Commencer » puis échouer : on le dit tout de suite.
+    if ((exercise && !Object.prototype.hasOwnProperty.call(DS.TITLES, exercise)) || (params.has('level') && !(Number.isInteger(level) && level >= 1))) {
+      return h('div', {class: 'page-narrow'}, h('div', {class: 'empty'}, h('h1', {text: 'Exercice introuvable'}),
+        h('p', {text: 'Ce lien ne correspond à aucun exercice ou niveau de DÉCLIC. Tes résultats ne sont pas touchés.'}),
+        h('a', {class: 'btn btn-primary', href: '/web/pratiquer.html', text: 'Voir tous les exercices'})));
+    }
     if (exercise && level) {
       title = `${titleOf(exercise)}, niveau ${level}`;
       lead = 'Un exercice choisi pour toi. Il compte dans ta progression comme les autres séances.';
@@ -274,6 +280,12 @@
   }
 
   // ------------------------------------------------------------------ correction
+  // Le bouton suivant reçoit le focus : une frappe clavier lancée pendant l'exercice (espace de la pulsation, Entrée)
+  // ne doit pas l'activer et sauter la correction. Les clics souris restent immédiats.
+  function guarded(go) {
+    const shown = performance.now();
+    return e => { if (e && e.detail === 0 && performance.now() - shown < 900) return; go(); };
+  }
   function feedbackScreen(item, r, response) {
     const res = r.result, ok = res.correct;
     if (item.exercise === 'hauteur-seuil') return measureScreen(item, r);
@@ -286,7 +298,7 @@
       extra.push(h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => L.audio.note(res.details.reveal_midi, 0.7)}, icon('replay'), 'Réentendre la note'));
     } else if (item.served.audio.length) extra.push(hear('Réentendre l’exercice', item.served.audio));
     const done = r.progress.answered >= r.progress.total;
-    const next = h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: () => done ? summaryScreen(session.id) : nextItem()},
+    const next = h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: guarded(() => done ? summaryScreen(session.id) : nextItem())},
       done ? 'Voir le bilan' : 'Question suivante', icon('next'));
     const metrics = [];
     if (res.details.cents != null) metrics.push(`écart joué : ${fmt.num(res.details.cents)} cents`);
@@ -323,14 +335,14 @@
       review, illustrated,
       extra.length ? h('div', {class: 'listen-row', style: 'margin-top:20px'}, extra) : null,
       h('div', {class: 'next'}, next), detail ? h('div', {style: 'margin-top:24px'}, detail) : null)], true);
-    const onKey = e => { if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON' && document.activeElement?.tagName !== 'SUMMARY') next.click(); };
+    const onKey = e => { if (e.key === 'Enter' && !e.repeat && document.activeElement?.tagName !== 'BUTTON' && document.activeElement?.tagName !== 'SUMMARY') next.click(); };
     document.addEventListener('keydown', onKey); cleanup.push(() => document.removeEventListener('keydown', onKey));
   }
 
   // Une mesure ne donne aucune correction pendant son déroulement (le résultat est dans le bilan).
   function measureScreen(item, r) {
     const done = r.progress.answered >= r.progress.total;
-    const next = h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: () => done ? summaryScreen(session.id) : nextItem()}, done ? 'Voir le bilan' : 'Question suivante', icon('next'));
+    const next = h('button', {type: 'button', class: 'btn btn-primary btn-big', 'data-autofocus': true, onclick: guarded(() => done ? summaryScreen(session.id) : nextItem())}, done ? 'Voir le bilan' : 'Question suivante', icon('next'));
     show([bar(r.progress, true, item), h('article', {class: 'stage enter', 'data-family': DS.family(item.exercise)},
       h('span', {class: 'measure-mark', 'aria-hidden': 'true'}, icon('check')), h('h1', {role: 'status', class: 'prompt', text: 'Réponse enregistrée'}),
       h('p', {class: 'feedback-text', style: 'margin-top:16px', text: 'C’est une mesure : pas de correction pendant qu’elle se déroule, pour ne pas l’influencer. L’écart s’adapte à tes réponses et ton seuil apparaît dans le bilan.'}), h('div', {class: 'next'}, next))], true);
@@ -361,8 +373,12 @@
     const t = s.pitch_threshold;
     const plan = s.next_plan || [];
     const blocks = s.blocks.filter(b => b.answered);
-    const headline = !s.answered ? 'Aucune réponse dans cette séance' : `${s.correct} réponse${s.correct > 1 ? 's' : ''} juste${s.correct > 1 ? 's' : ''} sur ${s.answered}`;
-    const sub = !s.answered ? 'Rien n’a été enregistré : aucune question n’a reçu de réponse.' : s.unanswered_served ? `${fmt.plural(s.unanswered_served, 'question affichée est restée', 'questions affichées sont restées')} sans réponse : elle${s.unanswered_served > 1 ? 's' : ''} ne compte${s.unanswered_served > 1 ? 'nt' : ''} pas comme des erreurs.` :
+    // Le titre compte les mêmes réponses que les pastilles : les réponses de la mesure de seuil n'ont ni juste ni faux.
+    const scoredBlocks = blocks.filter(b => b.exercise !== 'hauteur-seuil');
+    const nCorrect = scoredBlocks.reduce((a, b) => a + b.correct, 0), nScored = scoredBlocks.reduce((a, b) => a + b.answered, 0);
+    const headline = !s.answered ? 'Aucune réponse dans cette séance' : !nScored ? `${fmt.plural(s.answered, 'réponse', 'réponses')} de mesure`
+      : `${nCorrect} réponse${nCorrect > 1 ? 's' : ''} juste${nCorrect > 1 ? 's' : ''} sur ${nScored}`;
+    const sub = !s.answered ? 'Rien n’a été enregistré : aucune question n’a reçu de réponse.' : s.unanswered_served ? `${fmt.plural(s.unanswered_served, 'question affichée est restée', 'questions affichées sont restées')} sans réponse, sans compter comme ${s.unanswered_served > 1 ? 'des erreurs' : 'une erreur'}.` :
       ended ? 'Toutes tes réponses sont enregistrées dans ta progression.' : 'Cette séance n’est pas terminée.';
     const kindLine = `${fmt.KIND[s.session.kind]} ${fmt.STATUS[s.session.status] || ''} · ${fmt.dateTime(s.session.created_at)}`;
     show([h('div', {class: 'page-narrow summary'},
