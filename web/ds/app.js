@@ -253,7 +253,7 @@
 
   // ---------------------------------------------------------------- Coque : barre, navigation, profil
   const NAV = [['today', 'Aujourd’hui', '/web/aujourdhui.html', 'today'], ['practice', 'Pratiquer', '/web/pratiquer.html', 'practice'], ['skills', 'Compétences', '/web/competences.html', 'skills'],
-    ['progress', 'Progression', '/web/progression.html', 'progress'], ['history', 'Historique', '/web/historique.html', 'history']];
+    ['progress', 'Progression', '/web/progression.html', 'progress'], ['score', 'Partition', '/web/coordination.html', 'staff'], ['history', 'Historique', '/web/historique.html', 'history']];
   let main = null, cfg = null, menuOpen = null;
 
   function buildBar(page, immersive) {

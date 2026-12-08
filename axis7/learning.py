@@ -30,6 +30,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import dl_shadow
+from . import coaching
 from . import learning_catalog as cat
 from . import learning_model as lm
 from .data import ROOT
@@ -99,6 +100,10 @@ def connect(write=False):
       CREATE TABLE IF NOT EXISTS fusion_reports(analysis_id TEXT PRIMARY KEY REFERENCES coordination_analyses(id) ON DELETE CASCADE,
         learner TEXT NOT NULL, computed_at TEXT NOT NULL, cutoff TEXT NOT NULL, version TEXT NOT NULL, report TEXT NOT NULL);
     ''')
+    # Whether the neural estimate was on screen before the answer (exposed vs unexposed observations).
+    if 'shown_before' not in {r[1] for r in conn.execute('PRAGMA table_info(dl_predictions)')}:
+        conn.execute('ALTER TABLE dl_predictions ADD COLUMN shown_before INTEGER')
+        conn.commit()
     try:
         if write:
             conn.execute('BEGIN IMMEDIATE')
@@ -141,6 +146,7 @@ class Answer(Strict):
     response: dict
     response_ms: int | None = Field(default=None, ge=0, le=3_600_000)
     replays: int = Field(default=0, ge=0, le=50)
+    estimate_shown: bool | None = None
 
 
 # ---------------------------------------------------------------- helpers
@@ -370,6 +376,18 @@ def _item_public(row, include_result=False):
     return out
 
 
+def _neural_before(conn, item_id):
+    """The stored pre-answer estimate of one item and the sentence shown above the question."""
+    row = conn.execute('SELECT * FROM dl_predictions WHERE item_id=?', (item_id,)).fetchone()
+    if row is None:
+        return {'status': 'missing', 'before': coaching.before_text(None, 0, dl_shadow.MIN_HISTORY)}
+    out = dl_shadow.public(row)
+    out['history_n'] = row['history_n']
+    out['computed_at'] = row['computed_at']
+    out['before'] = coaching.before_text(out, row['history_n'], dl_shadow.MIN_HISTORY)
+    return out
+
+
 def _progress_of(conn, session):
     total = sum(b['count'] for b in session['plan'])
     answered = conn.execute('SELECT COUNT(*) FROM items WHERE session=? AND answered_at IS NOT NULL', (session['id'],)).fetchone()[0]
@@ -382,7 +400,7 @@ def _session_public(conn, s):
     blocks = [dict(b, title=cat.EXERCISE_BY_ID[b['exercise']]['title'], skill=cat.EXERCISE_BY_ID[b['exercise']]['skill']) for b in s['plan']]
     return {'id': s['id'], 'learner': s['learner'], 'kind': s['kind'], 'status': s['status'], 'created_at': s['created_at'],
             'finished_at': s['finished_at'], 'plan': blocks, 'progress': _progress_of(conn, s),
-            'current_item': _item_public(current) if current else None}
+            'current_item': (_item_public(current) | {'neural': _neural_before(conn, current['id'])}) if current else None}
 
 
 # ---------------------------------------------------------------- endpoints
@@ -465,6 +483,10 @@ def get_session(session_id: str):
         return _session_public(conn, _session(conn, session_id))
 
 
+class _Raced(Exception):
+    pass
+
+
 @router.post('/sessions/{session_id}/next')
 def next_item(session_id: str):
     with connect(write=True) as conn:
@@ -475,43 +497,66 @@ def next_item(session_id: str):
             raise HTTPException(409, 'Cette séance a été interrompue ; commencez-en une nouvelle.')
         open_item = conn.execute('SELECT * FROM items WHERE session=? AND answered_at IS NULL ORDER BY seq LIMIT 1', (session_id,)).fetchone()
         if open_item:
-            return {'status': 'item', 'item': _item_public(open_item), 'progress': _progress_of(conn, s)}
-        seq = conn.execute('SELECT COUNT(*) FROM items WHERE session=?', (session_id,)).fetchone()[0]
-        index, block, _ = _block_of(s['plan'], seq)
-        if block is None:
-            return {'status': 'complete', 'progress': _progress_of(conn, s)}
-        exercise, level = block['exercise'], block['level']
-        ex = cat.EXERCISE_BY_ID[exercise]
-        cents = None
-        if exercise == 'hauteur-seuil':
-            prior = conn.execute('SELECT served, correct FROM items WHERE session=? AND exercise=? AND answered_at IS NOT NULL ORDER BY seq',
-                                 (session_id, exercise)).fetchall()
-            trials = [(json.loads(r['served'])['detail']['cents'], bool(r['correct'])) for r in prior]
-            cents = cat.staircase_threshold(trials)['next_cents'] if trials else 200.0
-        seed = random.SystemRandom().randrange(2 ** 31)
-        served, answer = cat.generate(exercise, level, random.Random(seed), cents=cents)
-        created = _iso(_now())
-        history = _history(conn, s['learner'])
-        try:
-            prediction = lm.predict(history, ex['skill'], exercise, level, cents)
-        except Exception as exc:  # the item stays usable; the failure is recorded, never replaced by a value
-            prediction = {'status': 'error', 'reason': 'reference_model_error', 'detail': type(exc).__name__, 'model': lm.MODEL_ID}
-        prediction['created_at'] = created
-        served = {**served, 'block': index, 'block_reason': block['reason']}
-        iid = 'item-' + uuid.uuid4().hex[:16]
-        conn.execute('INSERT INTO items(id,session,learner,seq,block,exercise,level,skill,created_at,served,answer,prediction) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
-                     (iid, session_id, s['learner'], seq, index, exercise, level, ex['skill'], created,
-                      json.dumps(served, ensure_ascii=False), json.dumps(answer), json.dumps(prediction)))
-        row = conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone()
-        response = {'status': 'item', 'item': _item_public(row), 'progress': _progress_of(conn, s)}
+            pending = None
+            if not conn.execute('SELECT 1 FROM dl_predictions WHERE item_id=?', (open_item['id'],)).fetchone():
+                # Estimate never stored (crash between the two steps): compute it now from the same strictly earlier answers.
+                cents_open = (json.loads(open_item['served']).get('detail') or {}).get('cents')
+                pending = (open_item['id'], s['learner'], _history(conn, s['learner'], before=open_item['created_at']), open_item['exercise'],
+                           open_item['level'], open_item['skill'], cents_open, open_item['created_at'])
+            response = {'status': 'item', 'item': _item_public(open_item), 'progress': _progress_of(conn, s)}
+            iid = open_item['id']
+    if open_item:
+        if pending:
+            _record_neural(*pending)
+        with connect() as conn:
+            response['item']['neural'] = _neural_before(conn, iid)
+        return response
+    try:
+        with connect(write=True) as conn:
+            s = _session(conn, session_id)
+            if s['status'] != 'active' or conn.execute('SELECT 1 FROM items WHERE session=? AND answered_at IS NULL', (session_id,)).fetchone():
+                raise _Raced  # another request changed the session between the two transactions
+            seq = conn.execute('SELECT COUNT(*) FROM items WHERE session=?', (session_id,)).fetchone()[0]
+            index, block, _ = _block_of(s['plan'], seq)
+            if block is None:
+                return {'status': 'complete', 'progress': _progress_of(conn, s)}
+            exercise, level = block['exercise'], block['level']
+            ex = cat.EXERCISE_BY_ID[exercise]
+            cents = None
+            if exercise == 'hauteur-seuil':
+                prior = conn.execute('SELECT served, correct FROM items WHERE session=? AND exercise=? AND answered_at IS NOT NULL ORDER BY seq',
+                                     (session_id, exercise)).fetchall()
+                trials = [(json.loads(r['served'])['detail']['cents'], bool(r['correct'])) for r in prior]
+                cents = cat.staircase_threshold(trials)['next_cents'] if trials else 200.0
+            seed = random.SystemRandom().randrange(2 ** 31)
+            served, answer = cat.generate(exercise, level, random.Random(seed), cents=cents)
+            created = _iso(_now())
+            history = _history(conn, s['learner'])
+            try:
+                prediction = lm.predict(history, ex['skill'], exercise, level, cents)
+            except Exception as exc:  # the item stays usable; the failure is recorded, never replaced by a value
+                prediction = {'status': 'error', 'reason': 'reference_model_error', 'detail': type(exc).__name__, 'model': lm.MODEL_ID}
+            prediction['created_at'] = created
+            served = {**served, 'block': index, 'block_reason': block['reason']}
+            iid = 'item-' + uuid.uuid4().hex[:16]
+            conn.execute('INSERT INTO items(id,session,learner,seq,block,exercise,level,skill,created_at,served,answer,prediction) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                         (iid, session_id, s['learner'], seq, index, exercise, level, ex['skill'], created,
+                          json.dumps(served, ensure_ascii=False), json.dumps(answer), json.dumps(prediction)))
+            row = conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone()
+            response = {'status': 'item', 'item': _item_public(row), 'progress': _progress_of(conn, s)}
+    except _Raced:
+        return next_item(session_id)
     # Experimental neural estimate, outside the transaction: it can never block or change the question.
+    # It is stored once (INSERT OR IGNORE on the item id) and then only read: a reload shows the same figure.
     _record_neural(iid, s['learner'], history, exercise, level, ex['skill'], cents, created)
+    with connect() as conn:
+        response['item']['neural'] = _neural_before(conn, iid)
     return response
 
 
 def _record_neural(item_id, learner_id, history, exercise, level, skill, cents, created):
     try:
-        e = dl_shadow.estimate(history, exercise, level, skill, cents, created)
+        e = dl_shadow.estimate(history, exercise, level, skill, cents, created, wait=True)
         with connect(write=True) as conn:
             conn.execute('INSERT OR IGNORE INTO dl_predictions(item_id,learner,computed_at,model,status,reason,item_key,'
                          'p,p_min,p_max,members,history_n) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -552,6 +597,12 @@ def answer_item(item_id: str, body: Answer):
         created = datetime.fromisoformat(row['created_at'])
         if answered <= created:  # a prediction must strictly precede its outcome
             answered = created + timedelta(microseconds=1)
+        neural_row = conn.execute('SELECT * FROM dl_predictions WHERE item_id=?', (item_id,)).fetchone()
+        shown = bool(body.estimate_shown) and neural_row is not None and neural_row['status'] == 'ok'
+        if neural_row is not None and neural_row['shown_before'] is None:
+            conn.execute('UPDATE dl_predictions SET shown_before=? WHERE item_id=?', (int(shown), item_id))
+        same = [h['correct'] for h in _history(conn, row['learner']) if h['exercise'] == row['exercise']]
+        result['coach'] = coaching.message(item_id, result['correct'], dl_shadow.public(neural_row), shown, same)
         prediction = json.loads(row['prediction'])
         result['prediction'] = {'status': prediction['status'], 'p': prediction.get('p'), 'baseline': prediction.get('baseline'),
                                 'n_skill': prediction.get('n_skill'), 'needed': prediction.get('needed')}

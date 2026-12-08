@@ -19,7 +19,7 @@
     r.readAsDataURL(file);
   });
 
-  DS.boot({page: 'practice', title: 'Jouer avec la partition', needsProfile: true, load});
+  DS.boot({page: 'score', title: 'Jouer avec la partition', needsProfile: true, load});
 
   async function load(ctx) {
     const [st, past] = await Promise.all([api.coordinationStatus(), api.takes(ctx.id)]);

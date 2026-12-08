@@ -149,6 +149,32 @@
     h('div', {class: 'cluster'}, h('button', {type: 'button', class: 'btn btn-quiet', onclick: finishNow, text: 'Terminer la séance maintenant'}))));
   const reasonFromServed = (item, s) => reasonFr({exercise: item.exercise, level: item.level, reason: s.block_reason || ''});
 
+  // ------------------------------------------------------------------ estimation avant la réponse (EnhancedGRU)
+  /* La chance affichée est celle que le réseau a calculée et enregistrée côté serveur à la création de la question,
+     à partir des seules réponses antérieures ; elle est relue telle quelle (même chiffre après un rechargement).
+     Jamais pendant le premier bilan ni pendant une mesure : aucun ajout qui puisse influencer ces mesures.
+     Le serveur enregistre si elle était visible au moment de répondre (observations exposées / non exposées). */
+  const EST_KEY = 'declic.estimates';
+  const estimatesOn = () => { try { return localStorage.getItem(EST_KEY) !== 'off'; } catch (e) { return true; } };
+  const setEstimates = on => { try { localStorage.setItem(EST_KEY, on ? 'on' : 'off'); } catch (e) { /* préférence non conservée */ } };
+  function estimateBox(neural) {
+    const b = neural && neural.before;
+    if (!b) return {node: null, shown: () => false};
+    let on = estimatesOn();
+    const box = h('div', {class: 'estimate', 'data-state': b.state, 'aria-live': 'polite'});
+    const draw = () => {
+      const toggle = h('button', {type: 'button', class: 'estimate-toggle', text: on ? 'Masquer' : 'Afficher l’estimation',
+        onclick: () => { on = !on; setEstimates(on); draw(); }});
+      box.replaceChildren(...(on ? [
+        h('span', {class: 'estimate-main'}, b.state === 'ok' ? h('strong', {text: b.text}) : h('span', {text: b.text}),
+          b.detail ? h('span', {class: 'estimate-detail', text: ` ${b.detail}`}) : null),
+        h('span', {class: 'estimate-tag', title: 'Cinq réseaux EnhancedGRU entraînés sur des apprenants simulés. Ils n’influencent ni tes séances ni les conseils.', text: 'Réseau expérimental'}),
+        toggle] : [h('span', {class: 'estimate-main fine', text: 'Estimation masquée.'}), toggle]));
+    };
+    draw();
+    return {node: box, shown: () => on && b.state === 'ok'};
+  }
+
   // ------------------------------------------------------------------ une question
   /* Le déroulé de chaque tâche d'écoute : ce que l'on va entendre, dans l'ordre. Il est fixe pour un exercice donné
      (identique d'une question à l'autre), ne bouge pas pendant l'audio et ne montre ni nombre de notes ni contenu. */
@@ -162,10 +188,11 @@
     const message = h('p', {class: 'form-error', role: 'alert'});
     const body = h('div', {class: 'stage-body'});
     const prompt = h('h1', {class: 'prompt', id: 'q', text: DS.tu(s.prompt)});
-    const stage = h('article', {class: `stage${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
-      prompt, body, message, helpBlock(item, s));
     // Évaluation initiale et mesure de seuil : aucun ajout pédagogique (ni schéma de la tâche, ni zone de frappe agrandie).
     const assessment = ex === 'hauteur-seuil' || Boolean(session && session.kind === 'evaluation');
+    const est = assessment ? {node: null, shown: () => false} : estimateBox(item.neural);
+    const stage = h('article', {class: `stage${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
+      est.node, prompt, body, message, helpBlock(item, s));
     if (assessment) stage.setAttribute('data-assessment', '');
     show([bar(progress, false, item), stage], true);
 
@@ -207,7 +234,7 @@
       if (busy) return; busy = true; message.textContent = '';
       const response_ms = Math.round(performance.now() - (stimulusEnd || started));
       try {
-        const r = await api.answer(item.id, {response, response_ms, replays});
+        const r = await api.answer(item.id, {response, response_ms, replays, estimate_shown: est.shown()});
         feedbackScreen(item, r, response);
       } catch (e) {
         busy = false;
@@ -303,17 +330,12 @@
     const metrics = [];
     if (res.details.cents != null) metrics.push(`écart joué : ${fmt.num(res.details.cents)} cents`);
     if (res.details.max_error_beats != null) metrics.push(`écart maximal ${res.details.max_error_beats} temps (tolérance ${res.details.tolerance_beats})`);
-    const p = res.prediction, net = r.neural;
-    // Montré après la réponse seulement : l'estimation du réseau ne doit pas pouvoir influencer l'élève.
-    const netLine = !net ? null : net.status === 'ok'
-      ? `Réseau de neurones expérimental (appris sur des élèves simulés) : ${fmt.pct(net.p)} avant ta réponse ; ses cinq versions allaient de ${fmt.pct(net.p_min)} à ${fmt.pct(net.p_max)}. Il ne change ni tes séances ni les conseils.`
-      : `Réseau de neurones expérimental : pas d’estimation pour cette question. ${net.explanation || ''}`;
-    const detail = (p && p.status === 'ok') || net ? h('details', {class: 'more'}, h('summary', {text: 'Détail technique'}), h('div', {class: 'more-body'},
-      p && p.status === 'ok'
-        ? h('p', {class: 'fine', text: `Avant ta réponse, le modèle de référence O08 (une formule transparente, pas un réseau de neurones) avait estimé ${fmt.pct(p.p)} de chances de réussite, contre ${fmt.pct(p.baseline)} pour ton taux de réussite simple. Résultat : ${ok ? 'réussi' : 'non réussi'}. C’est une estimation enregistrée pour la recherche, pas un jugement sur toi.`})
-        : h('p', {class: 'fine', text: 'La formule de référence s’abstient : cette compétence a encore trop peu de réponses.'}),
-      netLine ? h('p', {class: 'fine', text: netLine}) : null,
-      h('a', {class: 'fine', href: '/web/progression.html#estimations', text: 'Comparer les deux estimations dans Progression'}))) : null;
+    // Message personnel (moteur local axis7/coaching.py) : il rappelle l'estimation réellement faite avant la réponse,
+    // seulement si elle était affichée. Les chiffres et comparaisons scientifiques restent dans Progression.
+    const coach = res.coach;
+    const coachBlock = coach ? h('div', {class: 'coach'}, h('p', {class: 'coach-text', text: coach.text}),
+      coach.context ? h('p', {class: 'coach-context', text: coach.context}) : null) : null;
+    const detail = h('p', {class: 'fine'}, h('a', {href: '/web/progression.html#estimations', text: 'Comment ces estimations sont faites et vérifiées'}));
     // Après la réponse seulement : la comparaison note à note (même règle positionnelle que la correction du serveur)
     // ou la portée revue avec son nom. Les illustrations (ds/review.js) sont réservées à l'entraînement : l'évaluation
     // initiale garde le même retour qu'auparavant.
@@ -330,6 +352,7 @@
     }
     show([bar(r.progress, true, item), h('article', {class: `stage feedback enter ${ok ? 'is-ok' : 'is-ko'}${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'data-family': DS.family(item.exercise)},
       h('div', {class: 'verdict'}, h('span', {class: 'verdict-mark'}, icon(ok ? 'check' : 'close')), h('h1', {role: 'status', text: ok ? 'Juste !' : 'Pas encore'})),
+      coachBlock,
       h('p', {class: 'feedback-text', text: DS.tu(res.feedback)}),
       metrics.length ? h('p', {class: 'fine', style: 'margin-top:8px', text: metrics.join(' · ')}) : null,
       review, illustrated,

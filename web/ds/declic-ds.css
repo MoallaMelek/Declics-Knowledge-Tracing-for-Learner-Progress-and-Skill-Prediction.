@@ -138,7 +138,7 @@ section > header { display: flex; align-items: center; justify-content: space-be
 @media (max-width: 900px) {
   .main-nav, .lab-link { display: none; }
   .app-bar-in { min-height: 58px; }
-  .bottom-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); padding: 6px 4px calc(6px + var(--safe-b)); }
+  .bottom-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); padding: 6px 2px calc(6px + var(--safe-b)); }
   .bottom-nav a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: 11.5px; line-height: 1.1; border-radius: var(--r-m); white-space: nowrap; }
   .bottom-nav .ico { width: 22px; height: 22px; }
   .bottom-nav a[aria-current='page'] { color: var(--text); background: var(--surface-2); }
@@ -147,7 +147,7 @@ section > header { display: flex; align-items: center; justify-content: space-be
   h1 { font-size: var(--t-2xl); }
 }
 @media (max-width: 480px) { .pname, .profile-btn .ico { display: none; } .profile-btn { padding: 0 6px; } .app-bar-in { gap: var(--s3); } }
-@media (max-width: 380px) { .bottom-nav a { font-size: 10.5px; } }
+@media (max-width: 440px) { .bottom-nav a { font-size: 10px; letter-spacing: -.02em; } }
 @media (max-width: 340px) { .bottom-nav a { font-size: 9.5px; letter-spacing: -.01em; } .bottom-nav .ico { width: 20px; height: 20px; } .logo { height: 23px; } }
 
 /* ---------------------------------------------------------------- boutons et champs */
@@ -846,3 +846,14 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .fusion h3 { margin: 0; }
 .fusion-focus { font-size: var(--t-md, 1.06rem); }
 .fusion-reco a { font-weight: 750; }
+
+/* Estimation du réseau avant la réponse, et message personnel après. */
+.estimate { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0 auto var(--s4); padding: var(--s2) var(--s4); border-radius: var(--r-m); background: var(--surface-2); color: var(--text); font-size: var(--t-sm); max-width: 100%; }
+.estimate[data-state="ok"] { background: var(--info-bg); }
+.estimate-main strong { font-size: var(--t-md); }
+.estimate-detail { color: var(--muted); }
+.estimate-tag { font-size: var(--t-xs); font-weight: 750; padding: 2px 8px; border-radius: var(--r-s); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.estimate-toggle { margin-left: auto; background: none; border: 0; padding: 4px 2px; color: var(--link); font: inherit; font-size: var(--t-xs); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.coach { margin: var(--s4) 0 var(--s3); max-width: 60ch; }
+.coach-text { font-size: var(--t-lg); font-weight: 650; }
+.coach-context { margin-top: 6px; color: var(--muted); }
