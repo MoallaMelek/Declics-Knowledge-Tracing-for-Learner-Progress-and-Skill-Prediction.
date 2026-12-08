@@ -209,6 +209,7 @@
         h('li', {}, h('strong', {text: `${fmt.num(s.dispersion_ms, 0)} ms`}), 'dispersion (régularité)')),
       h('p', {text: `${fmt.plural(s.notes, 'note analysée', 'notes analysées')} : ${fmt.plural(s.early, 'en avance', 'en avance')}, ${fmt.plural(s.late, 'en retard', 'en retard')} de plus de ${s.tolerance_ms} ms.${a.reference.ignored_after_end ? ` ${fmt.plural(a.reference.ignored_after_end, 'note attendue tombait', 'notes attendues tombaient')} après la fin de l’enregistrement : non analysées.` : ''}`}),
       plot(a.notes, s.tolerance_ms),
+      fusionView(a.fusion),
       h('details', {class: 'more'}, h('summary', {text: 'Note par note'}),
         h('div', {class: 'more-body table-wrap'}, h('table', {class: 'est-table'},
           h('caption', {class: 'sr-only', text: 'Écart mesuré pour chaque note attendue'}),
@@ -217,6 +218,42 @@
             h('td', {text: signed(n.offset_ms)}), h('td', {text: Math.abs(n.offset_ms) <= s.tolerance_ms ? 'dans la tolérance' : n.offset_ms < 0 ? 'en avance' : 'en retard'}))))))),
       h('p', {class: 'fine', text: `Provenance : réseau de coordination ${a.model_sha256.slice(0, 12)}, enregistrement de ${fmt.num(a.audio.seconds, 1)} s à ${fmt.num(a.audio.sample_rate / 1000, 1)} kHz (empreinte ${a.audio.sha256.slice(0, 12)}, le son n’est pas conservé), format ${a.schema}.`}),
     ];
+  }
+
+  // Bilan croisé : partition, coordination, essais précédents et historique Pupitre réunis par des règles explicites.
+  const MODALITY = {partition: 'Référence musicale',coordination: 'Coordination (réseau du collègue)', essais_precedents: 'Tes essais précédents sur cette partition',
+    historique_pupitre: 'Ton historique Pupitre', partition_optique: 'Image de partition (OMR optique)'};
+  function estimate(e, label) {
+    if (!e) return null;
+    if (e.status === 'ok' && e.p != null) return `${label} : ${fmt.pct(e.p)}${e.p_min != null ? ` (ses cinq versions : ${fmt.pct(e.p_min)} à ${fmt.pct(e.p_max)})` : ''}`;
+    return `${label} : pas d’estimation${e.explanation ? ` (${e.explanation.replace(/\.$/, '')})` : ''}`;
+  }
+  function fusionView(f) {
+    if (!f) return h('section', {class: 'stack fusion', 'aria-labelledby': 'bilan'}, h('h3', {id: 'bilan', text: 'Bilan croisé'}),
+      h('p', {class: 'fine', text: 'Bilan croisé indisponible pour cette analyse : les mesures ci-dessus restent valables.'}));
+    const r = f.recommendation, t = f.trend;
+    const trend = t ? `Par rapport à ton essai ${t.previous_attempt} : ${t.verdict} (écart moyen ${signed(t.delta_mean_abs_ms)}). ${t.verdict === 'stable' ? 'La variation reste dans la marge d’erreur du réseau.' : ''}`
+      : 'Premier essai sur cette partition : pas encore de tendance.';
+    const flagged = (f.cross || []).filter(c => c.mean_abs_ms != null);
+    return h('section', {class: 'stack fusion', 'aria-labelledby': 'bilan'},
+      h('h3', {id: 'bilan', text: 'Bilan croisé'}),
+      h('p', {class: 'fusion-focus'}, h('strong', {text: f.focus.label}), f.focus.explanation ? ` · ${f.focus.explanation}` : ''),
+      f.focus.code === 'abstention' ? null : h('p', {text: trend}),
+      r ? h('div', {class: 'stack fusion-reco'},
+        h('p', {}, 'À travailler dans Pupitre : ', h('a', {href: r.href, text: `${r.title}, niveau ${r.level}`}), '.'),
+        h('ul', {class: 'fine', style: 'margin:0'},
+          h('li', {text: estimate(r.formula, 'Chances de réussir une question, selon la formule qui décide')}),
+          h('li', {text: estimate(r.neural, 'Selon le réseau de neurones expérimental (sans effet)')}),
+          h('li', {text: r.why}))) : null,
+      h('details', {class: 'more'}, h('summary', {text: 'Ce qui a servi à ce bilan'}), h('div', {class: 'more-body stack'},
+        h('ul', {}, Object.entries(f.modalities).map(([k, m]) => h('li', {}, h('strong', {text: `${MODALITY[k] || k} : `}), `${m.status}${m.source ? ` · ${m.source}` : ''}`))),
+        f.score ? h('p', {text: `Lecture de la référence : ${fmt.plural(f.score.notes, 'note', 'notes')}${f.score.notes_per_second ? `, ${fmt.num(f.score.notes_per_second, 1)} notes par seconde` : ''}, étendue ${f.score.range_semitones} demi-tons ; passages exigeants repérés : ${fmt.plural(f.score.demanding.rapides, 'note rapide', 'notes rapides')}, ${fmt.plural(f.score.demanding.sauts, 'saut', 'sauts')}, ${fmt.plural(f.score.demanding.reprises, 'reprise', 'reprises')}.`}) : null,
+        flagged.length ? h('div', {class: 'table-wrap'}, h('table', {class: 'est-table'},
+          h('caption', {text: 'Partition croisée avec la coordination : écart moyen par type de passage'}),
+          h('thead', {}, h('tr', {}, ['Passage', 'Notes', 'Écart moyen', 'Ailleurs', 'Lecture'].map(x => h('th', {scope: 'col', text: x})))),
+          h('tbody', {}, flagged.map(c => h('tr', {}, h('th', {scope: 'row', text: c.label}), h('td', {text: String(c.notes)}),
+            h('td', {text: `${fmt.num(c.mean_abs_ms, 0)} ms`}), h('td', {text: `${fmt.num(c.others_mean_abs_ms, 0)} ms`}), h('td', {text: c.reason})))))) : null,
+        h('p', {class: 'fine', text: `${f.version} · ${f.kind}. ${f.validation} ${f.effect}`}))));
   }
 
   // Écart (ms, négatif = en avance) en fonction de l'instant attendu ; la bande marque la tolérance.

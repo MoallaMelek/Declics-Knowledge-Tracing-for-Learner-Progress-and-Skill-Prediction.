@@ -840,3 +840,9 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .coord-key .is-late { background: var(--ko); }
 .coord-form [hidden] { display: none !important; }
 #resultat:focus { outline: none; }
+
+/* Bilan croisé (declic-fusion-v1) */
+.fusion { margin-top: var(--s4); padding: var(--s4); border-radius: var(--r-l); background: var(--surface); border-left: 4px solid var(--link); }
+.fusion h3 { margin: 0; }
+.fusion-focus { font-size: var(--t-md, 1.06rem); }
+.fusion-reco a { font-weight: 750; }

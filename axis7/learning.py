@@ -96,6 +96,8 @@ def connect(write=False):
         piece TEXT NOT NULL, attempt INTEGER NOT NULL, reference_sha256 TEXT NOT NULL, reference TEXT NOT NULL,
         audio TEXT NOT NULL, notes TEXT NOT NULL, summary TEXT NOT NULL, model_sha256 TEXT NOT NULL, schema TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS coordination_learner ON coordination_analyses(learner, created_at);
+      CREATE TABLE IF NOT EXISTS fusion_reports(analysis_id TEXT PRIMARY KEY REFERENCES coordination_analyses(id) ON DELETE CASCADE,
+        learner TEXT NOT NULL, computed_at TEXT NOT NULL, cutoff TEXT NOT NULL, version TEXT NOT NULL, report TEXT NOT NULL);
     ''')
     try:
         if write:
@@ -823,6 +825,8 @@ def export(learner_id: str):
                   'reference_sha256': r['reference_sha256'], 'audio_sha256': json.loads(r['audio'])['sha256'],
                   'features': json.loads(r['summary']), 'model_sha256': r['model_sha256'], 'provenance': r['schema']}
                  for r in conn.execute('SELECT * FROM coordination_analyses WHERE learner=? ORDER BY created_at', (learner_id,))]
+        fusion = [json.loads(r['report']) for r in
+                  conn.execute('SELECT report FROM fusion_reports WHERE learner=? ORDER BY cutoff', (learner_id,))]
     vocab = [s['id'] for s in cat.SKILLS]
     items = sorted({f"{h['exercise']}@{h['level']}" for h in history})
     rows = [{'learner': learner_id, 'time': h['answered_at'], 'exercise': f"{h['exercise']}@{h['level']}",
@@ -834,6 +838,8 @@ def export(learner_id: str):
             'o08_prepared_rows': rows, 'encode_check': check, 'neural_model': dl_shadow.model_card(),
             'coordination_features': {'status': 'enregistrées, non utilisées par un modèle de progression : aucune validation longitudinale',
                                       'takes': takes},
+            'fusion_reports': {'status': 'bilans croisés par règles explicites (declic-fusion-v1), sans effet sur la maîtrise ni les séances',
+                               'reports': fusion},
             'limitations': ["Format compatible avec l’encodeur O08 (cloud_training.encode). Le réseau expérimental n’a appris que sur des apprenants simulés ; il n’influence ni les séances ni les conseils.",
                             'Un seul apprenant ne suffit pas à entraîner ni à valider un réseau : il faut de nombreux apprenants et une partition par apprenant.']}
 

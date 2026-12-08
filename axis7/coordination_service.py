@@ -27,6 +27,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from .data import ROOT
+from . import fusion
 from . import learning
 from . import scientific_integration as science
 
@@ -254,11 +255,13 @@ class Body(BaseModel):
 @router.get('/status')
 def status():
     st = science.coordination_status()
+    fusion.dl_shadow.warm()  # the joint report needs the network: load it while the learner fills the form
     return {'available': bool(st.get('executable')), 'instruments': sorted(INSTRUMENTS), 'tolerance_ms': TOLERANCE_MS,
             'window_s': WINDOW_S, 'max_seconds': MAX_SECONDS, 'original_validation': ORIGINAL_VALIDATION,
             'domain': 'Entraîné sur des enregistrements d’ensemble URMP (cordes, bois, cuivres), une note à la fois. '
                       'Sur ton propre enregistrement, le résultat est indicatif et non validé.',
-            'learning_effect': 'Ces mesures ne changent ni ta maîtrise, ni tes séances, ni les conseils.'}
+            'learning_effect': 'Ces mesures ne changent ni ta maîtrise, ni tes séances, ni les conseils.',
+            'fusion': {'version': fusion.VERSION, 'kind': 'règles explicites (non entraînées)', 'validation': fusion.VALIDATION}}
 
 
 def _public(row, detail=False):
@@ -314,7 +317,10 @@ def create(body: Body):
                       json.dumps(reference, ensure_ascii=False), json.dumps(result['audio']), json.dumps(result['notes']),
                       json.dumps(result['summary']), result['model_sha256'], SCHEMA))
         row = conn.execute('SELECT * FROM coordination_analyses WHERE id=?', (analysis_id,)).fetchone()
-        return _public(row, detail=True)
+        out = _public(row, detail=True)
+    # Cross-modal report, outside the transaction: it can never block or change the analysis.
+    out['fusion'] = fusion.record(analysis_id)
+    return out
 
 
 class ReferenceBody(BaseModel):
@@ -353,9 +359,11 @@ def history(learner_id: str):
 def detail(learner_id: str, analysis_id: str):
     with learning.connect() as conn:
         row = conn.execute('SELECT * FROM coordination_analyses WHERE id=? AND learner=?', (analysis_id, learner_id)).fetchone()
+        report = fusion.stored(conn, analysis_id) if row else None
     if not row:
         raise HTTPException(404, 'Analyse inconnue pour ce profil.')
-    return _public(row, detail=True)
+    # Analyses made before the fusion existed get their report now, with the same cut-off (their own date).
+    return _public(row, detail=True) | {'fusion': report or fusion.record(analysis_id)}
 
 
 @router.delete('/learners/{learner_id}/analyses/{analysis_id}')
