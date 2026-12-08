@@ -798,7 +798,8 @@ def neural_view(learner_id: str):
             return -sum(math.log(max(row[index], eps)) if row[0] else math.log(max(1 - row[index], eps)) for row in paired) / len(paired)
         def brier(index):
             return sum((row[index] - row[0]) ** 2 for row in paired) / len(paired)
-        comparison = {'n': len(paired), 'observed_success': sum(r[0] for r in paired) / len(paired),
+        # A loss on a handful of questions is noise: the interface shows it from 30 on.
+        comparison = {'n': len(paired), 'minimum': 30, 'observed_success': sum(r[0] for r in paired) / len(paired),
                       'neural': {'log_loss': log_loss(1), 'brier': brier(1)}, 'reference': {'log_loss': log_loss(2), 'brier': brier(2)},
                       'note': 'Un seul apprenant : ces chiffres décrivent son historique, ils ne valident aucun modèle.'}
     return {'model': dl_shadow.model_card(), 'forecasts': sum(r['status'] == 'ok' for r in rows),

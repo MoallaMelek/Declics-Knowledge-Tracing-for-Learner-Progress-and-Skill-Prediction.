@@ -18,6 +18,7 @@
     const {viz} = DS;
     const span = viz.dayGap(viz.dayKey(t.attempts[0].at), viz.todayKey());
     const body = h('div', {class: 'prog-body'});
+    const estimates = estimatesSection(ctx.id);
     const periods = [['all', 'Depuis le début', null], ['30', '30 derniers jours', 30], ['7', '7 derniers jours', 7]];
     let buttons = [];
     const pick = (id, n) => {
@@ -27,7 +28,47 @@
     buttons = periods.map(([id, label, n]) => h('button', {type: 'button', class: 'chip', 'aria-pressed': 'false', disabled: n != null && span < n,
       title: n != null && span < n ? 'Ta pratique ne remonte pas assez loin' : null, onclick: () => pick(id, n)}, label));
     pick('all', null);
-    return h('div', {class: 'page'}, head, h('div', {class: 'chips', role: 'group', 'aria-label': 'Période affichée'}, buttons), body);
+    return h('div', {class: 'page'}, head, h('div', {class: 'chips', role: 'group', 'aria-label': 'Période affichée'}, buttons), body, estimates);
+  }
+
+  // ------------------------------------------------------------ estimations enregistrées avant les réponses
+  // Chargées à la demande. La formule de référence guide les conseils ; le réseau est observé à côté, sans effet.
+  function estimatesSection(id) {
+    const content = h('div', {class: 'more-body stack'}, h('p', {class: 'fine', text: 'Chargement…'}));
+    const box = h('details', {class: 'more', id: 'estimations'}, h('summary', {text: 'Les deux estimations faites avant tes réponses'}), content);
+    let loaded = false;
+    box.addEventListener('toggle', async () => {
+      if (!box.open || loaded) return;
+      loaded = true;
+      try { content.replaceChildren(...estimatesContent(await api.neural(id), id)); }
+      catch (e) { loaded = false; content.replaceChildren(h('p', {class: 'fine', role: 'alert', text: `Impossible de lire les estimations : ${e.message}`})); }
+    });
+    if (location.hash === '#estimations') box.open = true;
+    return h('section', {class: 'prog-sec', 'aria-label': 'Estimations'}, box);
+  }
+
+  const loss = v => fmt.num(v, 3);
+
+  function estimatesContent(d, id) {
+    const m = d.model, sim = m.simulation;
+    const out = [
+      h('p', {text: 'Avant chaque question, DÉCLIC peut noter tes chances de la réussir de deux façons. La formule de référence (transparente, sans réseau de neurones) sert aux conseils. Un réseau de neurones expérimental fait sa propre estimation à côté : il ne change ni les séances ni les conseils.'}),
+      h('p', {class: 'fine', text: `Réseau : ${m.architecture}. Il lit tes réponses précédentes (exercice, niveau, juste ou faux, ordre) et n’a appris que sur des élèves simulés.${sim ? ` Sur ${fmt.num(sim.learners, 0)} élèves simulés, son erreur de probabilité était un peu plus faible que celle de la formule (${loss(sim.log_loss.gru)} contre ${loss(sim.log_loss.elo)}, plus bas = mieux). Cela ne dit pas qu’il convient à de vrais élèves.` : ''}`}),
+    ];
+    if (d.comparison && d.comparison.n >= d.comparison.minimum) out.push(h('p', {text: `Sur tes ${fmt.num(d.comparison.n, 0)} questions où les deux ont répondu (perte logarithmique, plus bas = mieux) : réseau ${loss(d.comparison.neural.log_loss)}, formule ${loss(d.comparison.reference.log_loss)}.`}),
+      h('p', {class: 'fine', text: d.comparison.note}));
+    else if (d.comparison) out.push(h('p', {class: 'fine', text: `${fmt.plural(d.comparison.n, 'question commune', 'questions communes')} aux deux estimations pour l’instant : la comparaison s’affichera à partir de ${d.comparison.minimum}, avant ce n’est que du bruit.`}));
+    if (d.recent.length) out.push(h('div', {class: 'table-wrap'}, h('table', {class: 'est-table'},
+      h('caption', {class: 'sr-only', text: 'Dernières estimations'}),
+      h('thead', {}, h('tr', {}, ['Question', 'Formule', 'Réseau', 'Résultat'].map(t => h('th', {scope: 'col', text: t})))),
+      h('tbody', {}, d.recent.slice(0, 8).map(r => h('tr', {}, h('th', {scope: 'row', text: `${titleOf(r.exercise)} · ${r.level}`}),
+        h('td', {text: r.reference == null ? 'abstention' : fmt.pct(r.reference)}), h('td', {text: fmt.pct(r.neural)}),
+        h('td', {text: r.correct == null ? 'sans réponse' : r.correct ? 'réussie' : 'manquée'})))))));
+    else out.push(h('p', {class: 'fine', text: 'Le réseau n’a pas encore enregistré d’estimation pour ce profil : il lui faut au moins 5 réponses, puis tes prochaines questions.'}));
+    if (d.abstentions.length) out.push(h('ul', {class: 'fine'}, d.abstentions.map(a => h('li', {text: `${fmt.plural(a.count, 'abstention', 'abstentions')} : ${a.label}`}))));
+    out.push(h('p', {class: 'fine'}, 'Détail complet : ', h('a', {href: api.exportUrl(id), text: 'export de tes données', download: 'declic-donnees.json'}),
+      m.version ? ` · version du réseau : ${m.version}` : m.status === 'unavailable' ? ` · réseau indisponible : ${m.reason}` : ''));
+    return out;
   }
 
   function render(p, t, from) {

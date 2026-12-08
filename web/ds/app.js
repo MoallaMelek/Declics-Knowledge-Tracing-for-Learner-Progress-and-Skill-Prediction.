@@ -111,6 +111,7 @@
     summary: sid => call(`/api/learn/sessions/${enc(sid)}/summary`),
     progress: id => call(`/api/learn/learners/${enc(id)}/progress`),
     timeline: id => call(`/api/learn/learners/${enc(id)}/timeline`),
+    neural: id => call(`/api/learn/learners/${enc(id)}/neural`),
     exportUrl: id => `/api/learn/learners/${enc(id)}/export`,
   };
 

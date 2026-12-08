@@ -291,9 +291,17 @@
     const metrics = [];
     if (res.details.cents != null) metrics.push(`écart joué : ${fmt.num(res.details.cents)} cents`);
     if (res.details.max_error_beats != null) metrics.push(`écart maximal ${res.details.max_error_beats} temps (tolérance ${res.details.tolerance_beats})`);
-    const p = res.prediction;
-    const detail = p && p.status === 'ok' ? h('details', {class: 'more'}, h('summary', {text: 'Détail technique'}), h('div', {class: 'more-body'},
-      h('p', {class: 'fine', text: `Avant ta réponse, le modèle de référence O08 (une formule transparente, pas un réseau de neurones) avait estimé ${fmt.pct(p.p)} de chances de réussite, contre ${fmt.pct(p.baseline)} pour ton taux de réussite simple. Résultat : ${ok ? 'réussi' : 'non réussi'}. C’est une estimation enregistrée pour la recherche, pas un jugement sur toi.`}))) : null;
+    const p = res.prediction, net = r.neural;
+    // Montré après la réponse seulement : l'estimation du réseau ne doit pas pouvoir influencer l'élève.
+    const netLine = !net ? null : net.status === 'ok'
+      ? `Réseau de neurones expérimental (appris sur des élèves simulés) : ${fmt.pct(net.p)} avant ta réponse ; ses cinq versions allaient de ${fmt.pct(net.p_min)} à ${fmt.pct(net.p_max)}. Il ne change ni tes séances ni les conseils.`
+      : `Réseau de neurones expérimental : pas d’estimation pour cette question. ${net.explanation || ''}`;
+    const detail = (p && p.status === 'ok') || net ? h('details', {class: 'more'}, h('summary', {text: 'Détail technique'}), h('div', {class: 'more-body'},
+      p && p.status === 'ok'
+        ? h('p', {class: 'fine', text: `Avant ta réponse, le modèle de référence O08 (une formule transparente, pas un réseau de neurones) avait estimé ${fmt.pct(p.p)} de chances de réussite, contre ${fmt.pct(p.baseline)} pour ton taux de réussite simple. Résultat : ${ok ? 'réussi' : 'non réussi'}. C’est une estimation enregistrée pour la recherche, pas un jugement sur toi.`})
+        : h('p', {class: 'fine', text: 'La formule de référence s’abstient : cette compétence a encore trop peu de réponses.'}),
+      netLine ? h('p', {class: 'fine', text: netLine}) : null,
+      h('a', {class: 'fine', href: '/web/progression.html#estimations', text: 'Comparer les deux estimations dans Progression'}))) : null;
     // Après la réponse seulement : la comparaison note à note (même règle positionnelle que la correction du serveur)
     // ou la portée revue avec son nom. Les illustrations (ds/review.js) sont réservées à l'entraînement : l'évaluation
     // initiale garde le même retour qu'auparavant.
@@ -396,6 +404,8 @@
           ? `${fmt.plural(scored.length, 'estimation enregistrée', 'estimations enregistrées')} avant tes réponses par le modèle de référence O08 (une formule transparente, pas un réseau de neurones) : ${fmt.pct(scored.reduce((a, p) => a + p.p, 0) / scored.length)} de réussite estimée en moyenne, ${fmt.pct(scored.filter(p => p.outcome).length / scored.length)} observée.`
           : 'Aucune estimation pour cette séance.'}),
         abstained ? h('p', {class: 'fine', text: `${fmt.plural(abstained, 'question sans estimation', 'questions sans estimation')} : le modèle s’abstient tant qu’une compétence a moins de 5 réponses, plutôt que d’inventer un chiffre.`}) : null,
+        h('p', {class: 'fine'}, 'En parallèle, un réseau de neurones expérimental peut enregistrer sa propre estimation, sans influencer la séance : ',
+          h('a', {href: '/web/progression.html#estimations', text: 'voir les deux dans Progression'}), '.'),
         h('a', {href: '/web/parcours.html#o08', text: 'Voir le détail dans le laboratoire (calibration, comparaison avec un taux simple)'}))) : null)], false);
   }
 })(window.DS);
