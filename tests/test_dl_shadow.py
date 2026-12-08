@@ -59,6 +59,16 @@ def test_neither_the_outcome_of_the_target_nor_later_rows_reach_the_forecast(fre
         assert sim_models.predict_gru(model, cfg, rows[:position + 1])[position] == pytest.approx(reference[position], abs=1e-6)
 
 
+def test_fast_path_matches_the_study_code_for_every_member_and_length(fresh_state):
+    members = dl_shadow.load()['members']
+    keys = ['intervalles@1', 'rythme-echo@1', 'hauteur-seuil@1@c6', 'melodies@5', 'lecture@2']
+    skills = ['intervalles', 'rythme', 'hauteur', 'memoire', 'lecture']
+    rows = [{'key': keys[i % 5], 'answered_at': str(i), 'skill': skills[i % 5], 'y': int(i % 7 != 0)} for i in range(200)]
+    for length in (2, 6, 63, 64, 65, 126, 127, 128, 200):
+        expected = [sim_models.predict_gru(model, cfg, rows[:length])[-1] for model, cfg in members]
+        assert sim_models.predict_next(members, rows[:length]) == pytest.approx(expected, abs=1e-6), length
+
+
 def test_abstains_on_short_history_and_unknown_question(fresh_state):
     short = ask(history(4))
     assert (short['status'], short['reason'], short['p']) == ('abstained', 'historique_court', None)

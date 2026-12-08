@@ -115,7 +115,7 @@ def estimate(history, exercise, level, skill, cents, at, *, wait=False):
     # The outcome of the target row is unknown; encode() only reads outcomes of earlier rows.
     rows.append({'key': key, 'answered_at': at, 'skill': skill, 'y': 0})
     try:
-        probabilities = [sim_models.predict_gru(model, cfg, rows)[-1] for model, cfg in state['members']]
+        probabilities = sim_models.predict_next(state['members'], rows)
     except Exception:
         return {**out, 'status': 'error', 'reason': 'erreur'}
     return {**out, 'status': 'ok', 'p': sum(probabilities) / len(probabilities), 'p_min': min(probabilities),

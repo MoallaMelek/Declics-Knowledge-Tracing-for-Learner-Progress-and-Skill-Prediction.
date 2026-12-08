@@ -170,6 +170,31 @@ def predict_gru(model, cfg, history):
     return out
 
 
+def predict_next(members, history):
+    """[predict_gru(model, cfg, history)[-1] for each member], fast enough to run before a question.
+
+    The history features are encoded once (only the item indices depend on a member's vocabulary)
+    and only the window that holds the last row is computed."""
+    T = len(history)
+    if T < 2:
+        return [None for _ in members]
+    base = ct.encode(o08_rows(history), members[0][1]['K'], members[0][1]['items'])
+    skill = SKILLS.index(history[-1]['skill'])
+    out = []
+    for model, cfg in members:
+        context = cfg['context']
+        start = (T - 1) // (context - 1) * (context - 1)
+        left = max(start - 1, 0)
+        current = np.array([cfg['items'].get(h['key'], 0) for h in history], np.int64)
+        previous = np.concatenate(([0], current[:-1])).astype(np.int64)
+        encoded = (base[0], previous, current, base[3], base[4], base[5])
+        with torch.no_grad():
+            values = ct.batch([tuple(a[left:T].copy() for a in encoded)], torch.device('cpu'))
+            prob = torch.sigmoid(ct.forward(model, 'enhanced_gru', values))[0].numpy()
+        out.append(float(prob[T - 1 - left, skill]))
+    return out
+
+
 # ------------------------------------------------------------------ hidden truth (analysis only)
 def hidden_truth(campaign_dir):
     """item id -> hidden record; learner id -> sim id / family. Analysis side only."""
