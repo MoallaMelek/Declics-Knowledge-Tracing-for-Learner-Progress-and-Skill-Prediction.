@@ -126,6 +126,9 @@ h2 { letter-spacing: -.018em; }
   transition: border-color var(--d-ui) ease, box-shadow var(--d-ui) ease; }
 .input:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 22%, transparent); }
 select.input { appearance: auto; }
+fieldset { border: 1px solid var(--hair-strong); border-radius: var(--r-l); padding: var(--s4) var(--s5) var(--s5); margin: var(--s4) 0 0; min-width: 0; }
+legend { padding: 0 var(--s2); font-weight: 750; }
+input[type='file']::file-selector-button { margin-right: var(--s3); min-height: 34px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 700 var(--t-sm)/1 var(--font); box-shadow: inset 0 0 0 1px var(--hair-strong); cursor: pointer; }
 :focus-visible { outline-offset: 3px; border-radius: 6px; }
 
 /* puces / sélecteurs segmentés : un seul rail de verre, la sélection en lentille */
