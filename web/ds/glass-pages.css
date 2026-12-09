@@ -170,3 +170,68 @@
 @media (hover: hover) and (pointer: fine) { .mode-card { transition: transform var(--d-ui) var(--ease-spring), box-shadow var(--d-ui) ease; } .mode-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-float), 0 0 0 1px color-mix(in srgb, var(--fam) 45%, transparent); } }
 
 @media (prefers-reduced-motion: reduce) { .reco-slim a, .fam-tiles a, .mode-card { transition: none; } }
+
+.filterbar .chips + .chips { position: relative; margin-left: 6px; padding-left: 10px; }
+.filterbar .chips + .chips::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--hair-strong); }
+
+/* ================================================================ Laboratoire : tableau de bord de recherche (modeles.js) */
+/* Deux natures de preuve, deux teintes : synthétique = bleu « écoute », historique réel = vert « jeu ». */
+:root { --ev-syn: var(--data-ecoute); --ev-real: var(--data-jeu); --ev-repro: var(--muted); --ev-lim: var(--ko); }
+.lab-hero { padding: var(--s5) 0 var(--s4); }
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s2); }
+.eyebrow .ico { width: 16px; height: 16px; }
+.lab-hero h1 { font-size: clamp(2.2rem, 4vw, 3rem); }
+.lab-toc { display: inline-flex; flex-wrap: wrap; gap: 2px; margin-top: var(--s4); padding: 4px; border-radius: var(--r-pill); background: var(--glass-thin); box-shadow: inset 0 0 0 1px var(--hair); }
+.lab-toc a { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: var(--r-pill); color: var(--text); font-weight: 700; font-size: var(--t-sm); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .lab-toc a:hover { background: var(--lens); } }
+.lab-page section[id] { scroll-margin-top: 96px; }
+.decide { margin-top: var(--s4); padding: clamp(20px, 2.6vw, 32px); border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--shadow-card), 0 0 0 1px var(--hair); display: flex; flex-direction: column; gap: var(--s4); }
+.decide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.decide-col { padding: var(--s4); border-radius: var(--r-l); background: var(--surface-2); display: flex; flex-direction: column; gap: var(--s2); }
+.decide-col.is-rules { box-shadow: inset 4px 0 0 var(--action); }
+.decide-col.is-model { box-shadow: inset 4px 0 0 var(--ev-syn); }
+.decide-k { font-size: var(--t-xs); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.decide .notice { max-width: none; border-radius: var(--r-m); }
+.lab-sec { margin-top: var(--s6); padding: clamp(20px, 2.6vw, 34px); border-radius: var(--r-xl); background: var(--surface); display: flex; flex-direction: column; gap: var(--s4);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--hair), inset 0 4px 0 var(--ev, var(--hair-strong)); }
+.lab-sec.is-synthetic { --ev: var(--ev-syn); }
+.lab-sec.is-real { --ev: var(--ev-real); background: color-mix(in srgb, var(--ev-real) 6%, var(--surface)); }
+.lab-sec.is-integration { --ev: var(--ev-repro); }
+.lab-sec.is-limits { --ev: var(--ev-lim); }
+.lab-sec-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); margin: 0; }
+.lab-sec-head h2 { font-size: var(--t-2xl); letter-spacing: -.024em; }
+.lab-sec-head p { max-width: 80ch; }
+.evidence { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; padding: 2px 11px 2px 9px; border-radius: var(--r-pill); font-size: var(--t-xs); font-weight: 800;
+  color: var(--ev); background: color-mix(in srgb, var(--ev) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev) 35%, transparent); }
+.evidence i { width: 8px; height: 8px; border-radius: 50%; background: var(--ev); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s3); }
+.kpi { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: var(--r-l); background: var(--surface-2); }
+.lab-sec.is-real .kpi { background: var(--surface); box-shadow: 0 0 0 1px var(--hair); }
+.kpi-l { font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+.kpi strong { font-size: var(--t-2xl); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi small { font-size: var(--t-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.lab-table { border-radius: var(--r-m); overflow: hidden; }
+.lab-table thead th { font-size: var(--t-xs); color: var(--muted); font-weight: 750; border-bottom: 1px solid var(--hair-strong); white-space: nowrap; }
+.lab-table tbody tr:nth-child(odd) { background: transparent; }
+.lab-table tbody tr + tr { border-top: 1px solid var(--hair); }
+.lab-table tbody tr.is-focus { background: color-mix(in srgb, var(--ev, var(--data-ecoute)) 10%, transparent); }
+.lab-table tbody tr.is-focus th { font-weight: 800; box-shadow: inset 3px 0 0 var(--ev, var(--data-ecoute)); }
+.lab-table td, .lab-table th { padding: 9px 12px; }
+/* figures exportées : grille, ouverture en grand dans un dialogue */
+.fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.fig-card { margin: 0; display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.fig-card.is-big { grid-column: span 1; }
+.fig-open { display: block; padding: 10px; border: 0; border-radius: var(--r-l); background: #fff; box-shadow: 0 0 0 1px var(--hair); cursor: zoom-in; transition: transform var(--d-ui) var(--ease-spring), box-shadow var(--d-ui) ease; }
+.fig-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+.fig-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); margin-top: var(--s3); }
+.fig-thumbs .fig-open { padding: 6px; }
+.fig-all > summary { font-size: var(--t-md); }
+@media (hover: hover) and (pointer: fine) { .fig-open:hover { transform: translateY(-2px); box-shadow: var(--shadow-float), 0 0 0 1px var(--hair-strong); } }
+dialog.fig-viewer { width: min(1200px, 100vw - 24px); max-height: calc(100dvh - 24px); padding: 14px; background: var(--glass-strong); }
+dialog.fig-viewer img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 120px); object-fit: contain; border-radius: var(--r-m); background: #fff; }
+.fig-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-top: var(--s3); }
+.limits { display: flex; flex-direction: column; gap: var(--s2); }
+.limits li { position: relative; padding: 12px 16px 12px 40px; border-radius: var(--r-m); background: var(--surface-2); }
+.limits li::before { content: ''; position: absolute; left: 16px; top: 18px; width: 10px; height: 10px; border-radius: 3px; border: 2px solid var(--ev-lim); }
+@media (max-width: 760px) { .decide-grid, .fig-grid { grid-template-columns: minmax(0, 1fr); } .lab-toc { border-radius: 22px; } }
+@media (prefers-reduced-motion: reduce) { .fig-open { transition: none; } }
