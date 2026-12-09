@@ -176,8 +176,7 @@
         h('span', {class: 'estimate-main'}, b.state === 'ok' ? h('strong', {text: b.text}) : h('span', {text: b.text}),
           detail ? h('span', {class: 'estimate-detail', text: ` ${detail}`}) : null),
         primary.source === 'multimodal' ? DS.modalityChips(primary.modalities) : null,
-        toggle,
-        primary.source === 'multimodal' ? h('span', {class: 'estimate-note', text: 'Estimation expérimentale — les séances restent décidées par les règles pédagogiques.'}) : null]
+        toggle]
         : [h('span', {class: 'estimate-main fine', text: 'Estimation masquée.'}), toggle]));
     };
     draw();
