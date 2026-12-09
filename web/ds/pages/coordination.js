@@ -95,7 +95,7 @@
     const part = h('select', {class: 'input', id: 'c-part'});
     const partField = field('c-part', 'Partie que tu as jouée', part);
     partField.hidden = true;
-    const tempo = h('input', {class: 'input', type: 'number', id: 'c-tempo', min: '21', max: '300', step: '1', inputmode: 'decimal', 'aria-describedby': 'c-tempo-aide'});
+    const tempo = h('input', {class: 'input', type: 'number', id: 'c-tempo', min: '21', max: '300', step: '0.1', inputmode: 'decimal', 'aria-describedby': 'c-tempo-aide'});
     const tempoHint = h('p', {class: 'hint', id: 'c-tempo-aide', text: 'Laisse vide pour suivre le tempo écrit dans la partition.'});
     const start = h('input', {class: 'input', type: 'number', id: 'c-start', min: '0', max: '60', step: '0.01', value: '0', inputmode: 'decimal', 'aria-describedby': 'c-start-aide'});
     const scoreBox = h('div', {class: 'stack'},
