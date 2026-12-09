@@ -83,3 +83,26 @@ body::before {
 :root[data-theme='dark'] .g-dust { background: #4A5363; }
 :root[data-theme='dark'] .fp-rim line { stroke: #4A5363; }
 :root[data-theme='dark'] .dock .icon.play { background: #9CC2E8; color: #101318; border-color: #9CC2E8; }
+
+/* Pages qui ne chargent pas theme.js (living.html : son banc de test exige ses seuls scripts) : thème de l'appareil. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+  color-scheme: dark;
+  --paper: #101318; --paper-2: #181C23; --sheet: #1B2028; --cover: #2A3B50; --cover-2: #34485F; --cover-deep: #9CC2E8;
+  --ink: #EEF1F5; --ink-2: #B9C2D0; --ink-3: #9AA5B7; --line: #2E3540; --line-strong: #5A6577;
+  --forecast: #E0B54A; --forecast-text: #F0C860; --forecast-wash: #332A12;
+  --revealed: #4FC08A; --revealed-text: #74D6A4; --revealed-wash: #15301F;
+  --st-strong: #4FC08A; --st-improving: #4EC4CC; --st-flat: #9AA5B7; --st-variable: #A895F0; --st-declining: #F0A060; --st-weak: #F08AA2; --st-thin: #9AA5B7; --st-unseen: #8A95A7;
+  --danger: #F08AA2; --danger-wash: #3A1A22; --focus: #9CC2E8;
+  --lg-glass: rgba(30, 35, 44, .62); --lg-solid: #1B2028; --lg-rim: rgba(0, 0, 0, .5);
+  --lg-spec: inset 0 1px 0 rgba(255, 255, 255, .1);
+  --lg-float: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 36px -10px rgba(0, 0, 0, .7);
+}
+  :root:not([data-theme]) body::before { background: radial-gradient(60vmax 40vmax at 10% -10%, rgba(255, 121, 85, .07), transparent 62%), radial-gradient(55vmax 42vmax at 95% 0%, rgba(152, 166, 255, .09), transparent 60%); }
+  :root:not([data-theme]) .site-nav a[aria-current='page'] { background: rgba(255, 255, 255, .12); }
+  :root:not([data-theme]) .btn-primary:hover:not(:disabled) { background: #FFFFFF; }
+  :root:not([data-theme]) .dock { --ink: #252B36; --sheet: #EEF1F5; }
+  :root:not([data-theme]) .dock .icon.play { background: #9CC2E8; color: #101318; border-color: #9CC2E8; }
+  :root:not([data-theme]) .fc-notes { background: var(--paper-2); }
+  :root:not([data-theme]) .dust-dot, :root:not([data-theme]) .day.future { fill: #4A5363; }
+}
