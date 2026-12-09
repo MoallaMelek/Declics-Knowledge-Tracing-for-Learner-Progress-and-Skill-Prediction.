@@ -211,11 +211,11 @@ def conclusion(metrics, relative, labels):
     return {'code': code, 'text': ' '.join(lines)}
 
 
-def member_bilan(member, history, has_profile, relative, cutoff):
+def member_bilan(member, history, has_profile, relative, cutoff, analyses=None):
     """Collective cross report for one member: the individual rules of fusion.build on this member's notes, plus the
     collective observation. Personal estimates only for an associated profile."""
     rep = fusion.build({'id': member['key'], 'learner': member.get('learner') or '-', 'created_at': cutoff, 'notes': member['notes'],
-                        'summary': member['summary'], 'reference': {'kind': 'partition'}}, [], history)
+                        'summary': member['summary'], 'reference': {'kind': 'partition'}}, [], history, analyses)
     rel = relative.get(member['key']) or {}
     observed = rep['focus']
     if rel.get('significant') and (not rep['recommendation']):
@@ -223,13 +223,13 @@ def member_bilan(member, history, has_profile, relative, cutoff):
         observed = {'code': 'decalage_ensemble', 'label': 'Décalé par rapport aux autres musiciens',
                     'explanation': f"médiane {rel['median_ms']:+.0f} ms par rapport aux autres sur {rel['attacks']} attaques communes",
                     'sources': ['coordination', 'ensemble']}
-        rec = fusion.recommendation(code, history, cutoff)
+        rec = fusion.recommendation(code, history, cutoff, analyses, member['key'])
         rec['why'] = 'Hypothèse pédagogique : la pulsation travaille le placement dans le temps. Elle n’est pas validée par une étude.'
     else:
         rec = rep['recommendation']
     if rec and not has_profile:
         rec = {k: rec[k] for k in ('exercise', 'title', 'level', 'href', 'why')} | {
-            'formula': None, 'neural': None, 'general': True,
+            'formula': None, 'neural': None, 'multimodal': None, 'general': True,
             'explanation': 'Sans profil Pupitre associé : observation musicale générale, aucune estimation personnalisée.'}
     history_note = None
     if has_profile:
@@ -345,7 +345,10 @@ def create(body: Body):
     with learning.connect() as conn:
         for m in members:
             history = learning._history(conn, m['learner'], before=created) if m['learner'] else []
-            bilans[m['key']] = member_bilan(m, history, bool(m['learner']), relative, created)
+            # Only this member's own GraphNet results: earlier analyses of their profile + their own track in this take.
+            own = ([a for a in learning.mm_analyses(conn, m['learner']) if a['at'] < created] +
+                   [{'id': m['key'], 'at': created, 'offsets': [n['offset_ms'] for n in m['notes']], 'source': 'collective (ta piste seulement)'}]) if m['learner'] else []
+            bilans[m['key']] = member_bilan(m, history, bool(m['learner']), relative, created, own)
     for m in members:
         m['relative'] = relative.get(m['key'])
     report = {'version': SCHEMA, 'kind': 'règles explicites sur les sorties du réseau (non entraînées)', 'conclusion': concl,

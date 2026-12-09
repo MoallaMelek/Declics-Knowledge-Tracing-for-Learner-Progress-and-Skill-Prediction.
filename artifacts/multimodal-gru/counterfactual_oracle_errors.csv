@@ -1,0 +1,16 @@
+factor,model,oracle_rmse,interpretation
+answers,Elo,0.31523356298412075,"measurement intervention, not conditional ground truth"
+answers,EnhancedGRU,0.22451415683162326,"measurement intervention, not conditional ground truth"
+answers,TimeAwareGRU,0.22605037681285722,"measurement intervention, not conditional ground truth"
+answers,MultimodalGRU,0.1914769361552937,"measurement intervention, not conditional ground truth"
+answers,ML_all,0.20552988978606038,"measurement intervention, not conditional ground truth"
+coordination,Elo,0.30389239202833507,"measurement intervention, not conditional ground truth"
+coordination,EnhancedGRU,0.19793450100473833,"measurement intervention, not conditional ground truth"
+coordination,TimeAwareGRU,0.2003452358066923,"measurement intervention, not conditional ground truth"
+coordination,MultimodalGRU,0.2007081486865455,"measurement intervention, not conditional ground truth"
+coordination,ML_all,0.2228888972209461,"measurement intervention, not conditional ground truth"
+gap,Elo,0.30163425011588824,hidden forgetting intervention
+gap,EnhancedGRU,0.19662329598871942,hidden forgetting intervention
+gap,TimeAwareGRU,0.19995565795460488,hidden forgetting intervention
+gap,MultimodalGRU,0.18334649058085792,hidden forgetting intervention
+gap,ML_all,0.1912832446766766,hidden forgetting intervention

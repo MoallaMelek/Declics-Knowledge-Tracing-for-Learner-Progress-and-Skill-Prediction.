@@ -1,0 +1,59 @@
+{
+  "dataset_seed": 20261209,
+  "split_seed": 42,
+  "initializations": [
+    42,
+    83
+  ],
+  "n": 1000,
+  "attempt_range": [
+    100,
+    200
+  ],
+  "main_models": [
+    "Elo",
+    "EnhancedGRU",
+    "TimeAwareGRU",
+    "MultimodalGRU"
+  ],
+  "control": "HistGradientBoosting all modalities",
+  "selection": "validation_logloss_only",
+  "target": "next_attempt_binary_success",
+  "scenario": "existing perceptual simulator A; fixed random schedule",
+  "simulator_observation_extension": "noisy score and lagged latent motor sensor",
+  "hidden_inputs_forbidden": [
+    "oracle",
+    "family",
+    "beginner",
+    "latent_sigma",
+    "true_ability"
+  ],
+  "time_aware": "time covariates, no explicit hidden decay",
+  "cpu_smoke_only": false,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1"
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "actual_n": 1000,
+  "actual_attempt_range": [
+    100,
+    200
+  ],
+  "actual_seeds": [
+    42,
+    83
+  ],
+  "epochs_max": 18,
+  "budget_minutes": 80.0,
+  "smoke_seconds": 14.720312501000024,
+  "timing_projection": {
+    "EnhancedGRU": 0.012315355999987787,
+    "TimeAwareGRU": 0.008706789000029858,
+    "MultimodalGRU": 0.007288303000052565
+  }
+}

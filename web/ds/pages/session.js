@@ -157,8 +157,8 @@
   const EST_KEY = 'declic.estimates';
   const estimatesOn = () => { try { return localStorage.getItem(EST_KEY) !== 'off'; } catch (e) { return true; } };
   const setEstimates = on => { try { localStorage.setItem(EST_KEY, on ? 'on' : 'off'); } catch (e) { /* préférence non conservée */ } };
-  function estimateBox(neural) {
-    const b = neural && neural.before;
+  function estimateBox(primary) {
+    const b = primary && primary.before;
     if (!b) return {node: null, shown: () => false};
     let on = estimatesOn();
     const box = h('div', {class: 'estimate', 'data-state': b.state, 'aria-live': 'polite'});
@@ -166,10 +166,13 @@
       const toggle = h('button', {type: 'button', class: 'estimate-toggle', text: on ? 'Masquer' : 'Afficher l’estimation',
         onclick: () => { on = !on; setEstimates(on); draw(); }});
       box.replaceChildren(...(on ? [
+        b.title ? h('span', {class: 'estimate-title', text: b.title}) : null,
         h('span', {class: 'estimate-main'}, b.state === 'ok' ? h('strong', {text: b.text}) : h('span', {text: b.text}),
           b.detail ? h('span', {class: 'estimate-detail', text: ` ${b.detail}`}) : null),
-        h('span', {class: 'estimate-tag', title: 'Cinq réseaux EnhancedGRU entraînés sur des apprenants simulés. Ils n’influencent ni tes séances ni les conseils.', text: 'Réseau expérimental'}),
-        toggle] : [h('span', {class: 'estimate-main fine', text: 'Estimation masquée.'}), toggle]));
+        primary.source === 'multimodal' ? DS.modalityChips(primary.modalities) : null,
+        toggle,
+        primary.source === 'multimodal' ? h('span', {class: 'estimate-note', text: 'Estimation expérimentale — modèle entraîné sur des apprenants simulés. Les séances restent décidées par les règles pédagogiques.'}) : null]
+        : [h('span', {class: 'estimate-main fine', text: 'Estimation masquée.'}), toggle]));
     };
     draw();
     return {node: box, shown: () => on && b.state === 'ok'};
@@ -190,7 +193,7 @@
     const prompt = h('h1', {class: 'prompt', id: 'q', text: DS.tu(s.prompt)});
     // Évaluation initiale et mesure de seuil : aucun ajout pédagogique (ni schéma de la tâche, ni zone de frappe agrandie).
     const assessment = ex === 'hauteur-seuil' || Boolean(session && session.kind === 'evaluation');
-    const est = assessment ? {node: null, shown: () => false} : estimateBox(item.neural);
+    const est = assessment ? {node: null, shown: () => false} : estimateBox(item.primary);
     const stage = h('article', {class: `stage${item.response_type === 'keyboard' ? ' is-wide' : ''}`, 'aria-labelledby': 'q', 'data-family': DS.family(ex), 'data-type': item.response_type},
       est.node, prompt, body, message, helpBlock(item, s));
     if (assessment) stage.setAttribute('data-assessment', '');

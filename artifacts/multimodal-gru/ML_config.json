@@ -1,0 +1,27 @@
+{
+  "validation_curve": [
+    {
+      "iterations": 20,
+      "val": 0.5270078672110637
+    },
+    {
+      "iterations": 40,
+      "val": 0.5056385764908368
+    },
+    {
+      "iterations": 60,
+      "val": 0.49686405584217874
+    },
+    {
+      "iterations": 80,
+      "val": 0.4927648823298322
+    },
+    {
+      "iterations": 100,
+      "val": 0.49024393268961247
+    }
+  ],
+  "selected_iterations": 100,
+  "train_seconds": 9.492926453999985,
+  "information": "all modalities and causal summaries"
+}

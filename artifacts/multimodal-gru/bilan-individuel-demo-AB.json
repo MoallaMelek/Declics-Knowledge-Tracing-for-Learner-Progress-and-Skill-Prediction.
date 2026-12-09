@@ -1,0 +1,134 @@
+{
+  "learner": "apprenant-e772383e18d947cb",
+  "A-flute-Dance": {
+    "parts_offered": [
+      {
+        "id": "P1",
+        "name": "Track 2, channel 1",
+        "notes": 254,
+        "lowest": 62,
+        "highest": 93
+      },
+      {
+        "id": "P2",
+        "name": "Track 3, channel 2",
+        "notes": 194,
+        "lowest": 50,
+        "highest": 74
+      }
+    ],
+    "notes": 57,
+    "within_80": 0.9122807017543859,
+    "modalities": {
+      "partition": "utilisée",
+      "coordination": "utilisée",
+      "essais_precedents": "absents",
+      "historique_pupitre": "utilisé",
+      "partition_optique": "absente"
+    },
+    "focus": {
+      "code": "solide",
+      "label": "Rien de net à travailler sur cet essai",
+      "explanation": "Les écarts restent dans la marge d’erreur du réseau. Passe à un passage plus difficile."
+    },
+    "recommendation": null,
+    "fusion_stored_and_readable": true
+  },
+  "B-saxophone-March": {
+    "parts_offered": [
+      {
+        "id": "P1",
+        "name": "Track 2, channel 1",
+        "notes": 302,
+        "lowest": 57,
+        "highest": 75
+      },
+      {
+        "id": "P2",
+        "name": "Track 3, channel 2",
+        "notes": 246,
+        "lowest": 53,
+        "highest": 68
+      }
+    ],
+    "notes": 71,
+    "within_80": 0.6901408450704225,
+    "modalities": {
+      "partition": "utilisée",
+      "coordination": "utilisée",
+      "essais_precedents": "absents",
+      "historique_pupitre": "utilisé",
+      "partition_optique": "absente"
+    },
+    "focus": {
+      "code": "reprises",
+      "label": "Difficulté sur les reprises",
+      "explanation": "100 ms d’écart moyen sur 6 reprises, contre 61 ms ailleurs",
+      "sources": [
+        "partition",
+        "coordination"
+      ]
+    },
+    "recommendation": {
+      "exercise": "pulsation",
+      "title": "Garder la pulsation",
+      "level": 1,
+      "level_status": "non_commence",
+      "multimodal": {
+        "status": "ok",
+        "reason": null,
+        "p": 0.8223950862884521,
+        "members": [
+          0.8501211404800415,
+          0.7946690320968628
+        ],
+        "modalities": {
+          "history": 16,
+          "time": true,
+          "score": {
+            "available": false,
+            "source": "stimulus audio de la question (served)"
+          },
+          "coordination": {
+            "available": true,
+            "analysis_id": "coord-c6644efd2b8d496b",
+            "source": "individuelle",
+            "age_days": 0.0,
+            "values": {
+              "signed_offset_ms": 10.166,
+              "absolute_offset_ms": 64.485,
+              "dispersion_ms": 75.949,
+              "within_tolerance": 0.69,
+              "attack_irregularity": 33.49,
+              "previous_change_ms": 20.002,
+              "age_days": 0.0
+            }
+          }
+        },
+        "model": "declic-multimodal-gru-160c4f442525",
+        "latency_ms": 20.08,
+        "explanation": null,
+        "without_this_analysis": 0.842825710773468
+      },
+      "href": "/web/seance.html?exercise=pulsation&level=1",
+      "formula": {
+        "status": "abstained",
+        "p": null,
+        "model": "declic-elo-v1",
+        "explanation": "pas encore assez de réponses à cet exercice"
+      },
+      "neural": {
+        "status": "ok",
+        "p": 0.5104762852191925,
+        "p_min": 0.4314207136631012,
+        "p_max": 0.6157680153846741,
+        "reason": null,
+        "explanation": null,
+        "model": "declic-gru-a1x5-9f0fb7c265ab"
+      },
+      "history_answers": 16,
+      "why": "Hypothèse pédagogique : cet exercice de Pupitre travaille la même compétence. Elle n’est pas validée par une étude."
+    },
+    "fusion_stored_and_readable": true
+  }
+}

@@ -20,6 +20,7 @@ import logging
 import statistics
 
 from . import dl_shadow
+from . import multimodal_predictor as mmp
 from . import learning
 from . import learning_catalog as cat
 from . import learning_model as lm
@@ -108,7 +109,25 @@ def _target_level(history, exercise):
     return ex, lv, status[(exercise, lv)]
 
 
-def recommendation(code, history, cutoff):
+def multimodal_for(exercise, level, skill, history, cutoff, analyses, current_id):
+    """Neural fusion: MultimodalGRU for the recommended exercise, with the learner's own GraphNet results up to and including
+    this analysis (the exercise would be asked after it), and the same estimate WITHOUT this analysis, to show its effect.
+    The stimulus of a question not yet drawn does not exist: that modality stays unavailable (trained mask)."""
+    from datetime import datetime, timedelta
+    target = {'exercise': exercise, 'level': level, 'skill': skill, 'served': None,
+              'created_at': (datetime.fromisoformat(cutoff) + timedelta(seconds=1)).isoformat()}
+    try:
+        with_c = mmp.estimate(history, target, analyses or [])
+        without = mmp.estimate(history, target, [a for a in (analyses or []) if a['id'] != current_id])
+    except Exception:
+        return {'status': 'error', 'reason': 'erreur'}
+    out = {k: with_c.get(k) for k in ('status', 'reason', 'p', 'members', 'modalities', 'model', 'latency_ms')}
+    out['explanation'] = mmp.REASONS.get(with_c.get('reason'))
+    out['without_this_analysis'] = without.get('p')
+    return out
+
+
+def recommendation(code, history, cutoff, analyses=None, current_id=None):
     exercise = TARGET[code]
     ex, level, state = _target_level(history, exercise)
     try:
@@ -119,7 +138,8 @@ def recommendation(code, history, cutoff):
         neural = dl_shadow.estimate(history, exercise, level, ex['skill'], None, cutoff, wait=True)
     except Exception:
         neural = {'status': 'error', 'reason': 'erreur'}
-    return {'exercise': exercise, 'title': ex['title'], 'level': level, 'level_status': state['status'],
+    multimodal = multimodal_for(exercise, level, ex['skill'], history, cutoff, analyses, current_id)
+    return {'exercise': exercise, 'title': ex['title'], 'level': level, 'level_status': state['status'], 'multimodal': multimodal,
             'href': f'/web/seance.html?exercise={exercise}&level={level}',
             'formula': {'status': formula.get('status'), 'p': formula.get('p'), 'model': lm.MODEL_ID,
                         'explanation': None if formula.get('p') is not None else 'pas encore assez de réponses à cet exercice'},
@@ -129,7 +149,7 @@ def recommendation(code, history, cutoff):
             'history_answers': len(history)}
 
 
-def build(analysis, previous, history):
+def build(analysis, previous, history, analyses=None):
     """analysis: the stored analysis (notes, summary, reference, created_at); previous: earlier analyses of the same
     reference by the same learner (created strictly before); history: Pupitre answers strictly before it."""
     cutoff = analysis['created_at']
@@ -197,7 +217,7 @@ def build(analysis, previous, history):
     else:
         report['focus'] = {'code': chosen['code'], 'label': chosen['label'], 'explanation': chosen['evidence'],
                            'sources': chosen['source']}
-        report['recommendation'] = recommendation(chosen['code'], history, cutoff)
+        report['recommendation'] = recommendation(chosen['code'], history, cutoff, analyses, analysis['id'])
         report['recommendation']['why'] = ('Hypothèse pédagogique : cet exercice de Pupitre travaille la même compétence. '
                                            'Elle n’est pas validée par une étude.')
     return report
@@ -213,7 +233,8 @@ def compute(conn, row):
         'SELECT * FROM coordination_analyses WHERE learner=? AND reference_sha256=? AND created_at<? ORDER BY created_at',
         (row['learner'], row['reference_sha256'], row['created_at']))]
     history = learning._history(conn, row['learner'], before=row['created_at'])
-    return build(_analysis(row), previous, history)
+    analyses = [a for a in learning.mm_analyses(conn, row['learner']) if a['at'] <= row['created_at']]
+    return build(_analysis(row), previous, history, analyses)
 
 
 def record(analysis_id):

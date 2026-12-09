@@ -1,0 +1,31 @@
+{
+  "learners": 150,
+  "per_seed": {
+    "42": {
+      "compared": 22747,
+      "max_abs_diff": 1.166439895616822e-06,
+      "mean_abs_diff": 1.1207582928411274e-07,
+      "logloss_ours": 0.47292004527923037,
+      "logloss_exported": 0.4729200427341225
+    },
+    "83": {
+      "compared": 22747,
+      "max_abs_diff": 1.5900638580257365e-06,
+      "mean_abs_diff": 1.2385943586885248e-07,
+      "logloss_ours": 0.47251250721951854,
+      "logloss_exported": 0.472512509288673
+    }
+  },
+  "ensemble": {
+    "n": 22747,
+    "logloss": 0.4719592666660829,
+    "brier": 0.15762036854244899,
+    "auc": 0.8215109070330707,
+    "accuracy": 0.7518354068668396,
+    "balanced_accuracy": 0.6952818749142876,
+    "f1": 0.8231793265465935,
+    "ece": 0.008048950065417504,
+    "note": "moyenne des probabilit\u00e9s des deux initialisations, \u00e9valu\u00e9e directement (pas la moyenne des m\u00e9triques)"
+  },
+  "cpu_seconds_all_test_sequences": 5.36
+}

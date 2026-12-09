@@ -411,6 +411,18 @@
     run();
   }
 
+  // Modalités réellement transmises à MultimodalGRU pour une estimation (rapport du serveur, jamais déduit ici).
+  function modalityChips(m) {
+    if (!m) return null;
+    const item = (label, ok, title) => h('li', {class: `mm-chip${ok ? ' is-on' : ''}`, title: title || ''}, h('span', {'aria-hidden': 'true', text: ok ? '●' : '○'}), ` ${label}`,
+      h('span', {class: 'sr-only', text: ok ? ' : utilisé' : ' : indisponible'}));
+    const c = m.coordination || {}, s = m.score || {};
+    return h('ul', {class: 'mm-chips', 'aria-label': 'Entrées du réseau'},
+      item('Historique', true, `${m.history} réponses antérieures`), item('Temps', !!m.time, 'Intervalles réels entre les réponses'),
+      item('Stimulus', !!s.available, s.available ? 'Caractéristiques du son de cette question' : 'Indisponible : question pas encore tirée'),
+      item('Coordination', !!c.available, c.available ? `Analyse GraphNet antérieure (${c.source}, il y a ${c.age_days} j)` : (c.reason || 'indisponible')));
+  }
+  DS.modalityChips = modalityChips;
   Object.assign(DS, {h, svg, svgText, icon, api, call, ApiError, fmt: {num, pct, ago, date, dateShort, dateTime, KIND, STATUS, plural}, SKILL, GLYPH, TITLES, titleOf, MASTERY_LABEL,
     reasonFr, tu, minutes, store, isTest, boot, reload: () => run(), activate, toast, confirmDialog, problem, skeleton, newProfileDialog,
     state, noProfileView, resolveProfile, updateProfileButton, themeChoice});

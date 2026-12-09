@@ -903,3 +903,9 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .ens-dl dd { margin: 0; font-weight: 700; }
 .ens-estimate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ens-estimate strong { font-size: var(--t-lg); }
+
+/* MultimodalGRU : titre de l’estimation et entrées réellement utilisées */
+.estimate-title { width: 100%; font-size: var(--t-xs); font-weight: 750; color: var(--muted); text-transform: none; }
+.estimate-note { width: 100%; font-size: var(--t-xs); color: var(--muted); }
+.mm-chips { display: flex; flex-wrap: wrap; gap: 4px 10px; list-style: none; padding: 0; margin: 4px 0 0; font-size: var(--t-xs); color: var(--muted); }
+.mm-chip.is-on { color: var(--text); font-weight: 700; }

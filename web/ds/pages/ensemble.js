@@ -284,16 +284,18 @@
       h('div', {class: 'ens-cards'}, a.members.map((m, i) => {
         const x = b[m.key] || {}, rec = x.recommendation, focus = x.focus || {};
         const mine = m.learner && m.learner === ctx.id;
-        const neural = rec && rec.neural, formula = rec && rec.formula;
+        const neural = rec && rec.multimodal, formula = rec && rec.formula;
         return h('article', {class: 'panel ens-card', style: `--member:${COLORS[i]}`},
           h('h3', {}, h('span', {class: 'ens-dot', 'aria-hidden': 'true'}), m.name),
           h('p', {}, h('strong', {text: 'Difficulté observée : '}), focus.label || '—', focus.explanation ? ` (${focus.explanation})` : ''),
           h('p', {}, h('strong', {text: 'Historique pédagogique : '}), x.profile ? (x.history_note || `${x.history_answers} réponses dans Pupitre.`) : 'aucun profil associé.'),
           rec ? h('p', {}, h('strong', {text: 'Exercice recommandé : '}), `${rec.title}${rec.level ? ` — niveau ${rec.level}` : ''}`) : h('p', {class: 'hint', text: 'Pas de recommandation : rien de net à travailler sur cette prise.'}),
-          rec && x.profile ? h('p', {class: 'ens-estimate'}, h('span', {text: 'Estimation EnhancedGRU : '}),
+          rec && x.profile ? h('p', {class: 'ens-estimate'}, h('span', {text: 'Probabilité de réussite — MultimodalGRU : '}),
             neural && neural.status === 'ok' ? h('strong', {text: pctTxt(neural.p)}) : h('span', {text: `indisponible (${(neural && neural.explanation) || 'abstention'})`}),
             h('span', {class: 'estimate-tag', text: 'expérimental'}),
             h('span', {class: 'fine', text: ` · formule Elo : ${formula && formula.p != null ? pctTxt(formula.p) : 'abstention (' + ((formula && formula.explanation) || 'pas assez de réponses') + ')'}`})) : null,
+          rec && x.profile && neural && neural.status === 'ok' ? h('p', {class: 'fine', text: `Sans sa piste de cette prise : ${pctTxt(neural.without_this_analysis)}. Fusion neuronale : seule la piste de ce musicien entre dans le réseau, avec son propre historique.`}) : null,
+          rec && x.profile && neural && neural.status === 'ok' ? DS.modalityChips(neural.modalities) : null,
           rec && !x.profile ? h('p', {class: 'hint', text: rec.explanation}) : null,
           rec && rec.why ? h('p', {class: 'fine', text: rec.why}) : null,
           rec ? (mine || !m.learner ? h('a', {class: 'btn btn-primary', href: rec.href, text: 'Travailler cette compétence'})

@@ -58,22 +58,20 @@ def test_short_history_and_unknown_questions_get_plain_words_not_figures(env, fr
 
 
 def test_exposure_is_recorded_and_the_message_recalls_only_a_displayed_estimate(env, fresh_state):
+    """The displayed estimate is now the primary one (MultimodalGRU, Elo fallback); EnhancedGRU is recorded as unexposed."""
     client, _, db = env
-    dl_shadow.load()
     learner = new_learner(client)
     sid = targeted(client, learner)
-    for i in range(5):
-        _, r = step(client, db, sid, True, shown=True)       # abstained: a claimed exposure is not recorded as one
-        assert not r['result']['coach']['estimate_used'] and not PCT.search(r['result']['coach']['text'])
     shown_item, shown = step(client, db, sid, True, shown=True)
     hidden_item, hidden = step(client, db, sid, False, shown=False)
-    assert shown['result']['coach']['estimate_used'] and coaching.pct(shown['neural']['p']) in shown['result']['coach']['text']
+    assert shown['primary']['source'] == 'multimodal'
+    assert shown['result']['coach']['estimate_used'] and coaching.pct(shown['primary']['p']) in shown['result']['coach']['text']
     assert not hidden['result']['coach']['estimate_used'] and not PCT.search(hidden['result']['coach']['text'])
     with sqlite3.connect(db) as c:
-        flags = dict(c.execute('SELECT item_id, shown_before FROM dl_predictions').fetchall())
-    assert flags[shown_item['id']] == 1 and flags[hidden_item['id']] == 0
-    assert sorted(v for k, v in flags.items() if k not in (shown_item['id'], hidden_item['id'])) == [0] * 5
-    # The message is stored with the result: a repeated submission returns the same words.
+        mm = dict(c.execute('SELECT item_id, shown_before FROM mm_predictions').fetchall())
+        gru = dict(c.execute('SELECT item_id, shown_before FROM dl_predictions').fetchall())
+    assert mm[shown_item['id']] == 1 and mm[hidden_item['id']] == 0
+    assert set(gru.values()) == {0}
     again = client.post(f"/api/learn/items/{shown_item['id']}/answer",
                         json={'response': response_for(db, shown_item, True), 'response_ms': 1200, 'estimate_shown': True}).json()
     assert again['idempotent'] and again['result']['coach'] == shown['result']['coach']

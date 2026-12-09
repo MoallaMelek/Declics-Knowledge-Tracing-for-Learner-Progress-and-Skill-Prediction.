@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "label_shift": true,
+    "future_suffix": true,
+    "coordination_strictly_prior": true,
+    "elo_exact_replay": true,
+    "tensor_shapes": true,
+    "four_models": true,
+    "ml_control": true,
+    "normalizer_train_only": true
+  },
+  "timings": {
+    "EnhancedGRU": 0.012315355999987787,
+    "TimeAwareGRU": 0.008706789000029858,
+    "MultimodalGRU": 0.007288303000052565
+  },
+  "seconds": 14.720093077000001
+}
