@@ -857,3 +857,49 @@ body.is-session .bottom-nav, body.is-session .app-bar { display: none; }
 .coach { margin: var(--s4) 0 var(--s3); max-width: 60ch; }
 .coach-text { font-size: var(--t-lg); font-weight: 650; }
 .coach-context { margin-top: 6px; color: var(--muted); }
+
+/* Partition : deux modes ; Jouer ensemble : formulaire, rapport, attaques, carte des décalages, cartes musiciens. */
+.mode-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--s5); }
+.mode-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); border-top: 6px solid var(--fam); }
+.mode-card p { color: var(--muted); max-width: 46ch; flex: 1; }
+.mode-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--fam); color: var(--on-fam); }
+.mode-icon .ico { width: 30px; height: 30px; }
+.ens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s4); }
+.ens-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s4); }
+.ens-member { border: 1px solid var(--surface-3); border-left: 6px solid var(--member); display: grid; gap: var(--s3); }
+.ens-member legend { font-weight: 750; display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s2); }
+.ens-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--member, var(--text)); flex: none; }
+.ens-summary h2 { margin-top: 4px; }
+.ens-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--s3); margin: var(--s4) 0; }
+.ens-kpi { background: var(--surface-2); border-radius: var(--r-m); padding: var(--s3) var(--s4); display: grid; gap: 2px; }
+.ens-kpi strong { font-size: var(--t-xl); }
+.ens-kpi span { color: var(--muted); font-size: var(--t-sm); }
+.ens-conclusion { font-size: var(--t-lg); max-width: 70ch; }
+.ens-attack-svg { width: 100%; height: auto; max-width: 760px; display: block; }
+.ens-axis { stroke: var(--surface-3); stroke-width: 1; }
+.ens-axis-zero { stroke: var(--text); stroke-width: 2; stroke-dasharray: 4 4; }
+.ens-tick { fill: var(--muted); font-size: 12px; }
+.ens-row-label { fill: var(--text); font-size: 14px; font-weight: 700; }
+.ens-val { fill: var(--text); font-size: 13px; font-weight: 700; }
+.ens-attack-cap { font-weight: 700; }
+.ens-attack-select { max-width: 260px; }
+.ens-heat-scroll { overflow-x: auto; padding-bottom: var(--s2); }
+.ens-heat { display: grid; gap: 3px; min-width: max-content; }
+.ens-heat-row { display: grid; grid-template-columns: 120px repeat(var(--cols), 14px); gap: 3px; align-items: center; }
+.ens-heat-label { font-weight: 700; font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ens-heat-head { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: visible; }
+.ens-cell { display: inline-block; width: 14px; height: 22px; border-radius: 3px; background: var(--surface-2); }
+.ens-cell.is-na { background: repeating-linear-gradient(45deg, var(--surface-2) 0 3px, var(--surface-3) 3px 6px); }
+.ens-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); list-style: none; padding: 0; font-size: var(--t-sm); }
+.ens-legend li { display: flex; align-items: center; gap: var(--s2); }
+.ens-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s4); }
+.ens-card { display: grid; gap: var(--s2); border-left: 6px solid var(--member); align-content: start; }
+.ens-card h3 { display: flex; align-items: center; gap: var(--s2); }
+.ens-card .btn { justify-self: start; margin-top: var(--s2); }
+.ens-bar { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.ens-bar i { display: block; height: 100%; background: var(--member); }
+.ens-dl { display: grid; grid-template-columns: auto auto; gap: 2px var(--s4); justify-content: start; font-size: var(--t-sm); }
+.ens-dl dt { color: var(--muted); }
+.ens-dl dd { margin: 0; font-weight: 700; }
+.ens-estimate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ens-estimate strong { font-size: var(--t-lg); }

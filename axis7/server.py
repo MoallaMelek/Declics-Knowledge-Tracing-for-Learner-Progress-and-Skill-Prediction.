@@ -278,6 +278,9 @@ app.add_middleware(O08BodyLimit,max_bytes=131072,prefixes=('/api/science',),labe
 from .coordination_service import router as _coordination_router
 app.include_router(_coordination_router)
 app.add_middleware(O08BodyLimit,max_bytes=17_000_000,prefixes=('/api/coordination',),label='Coordination upload')
+from .ensemble_service import router as _ensemble_router
+app.include_router(_ensemble_router)
+app.add_middleware(O08BodyLimit,max_bytes=66_000_000,prefixes=('/api/ensemble',),label='Ensemble upload')
 app.mount('/web',StaticFiles(directory=ROOT/'web'),name='web')
 # Outermost layer: loopback Host only, and no write from another site's page (axis7/local_guard.py).
 from .local_guard import LocalOnly

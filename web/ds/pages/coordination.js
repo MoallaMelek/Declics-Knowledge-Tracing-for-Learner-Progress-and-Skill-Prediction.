@@ -69,7 +69,7 @@
     drawHistory();
     const wanted = new URLSearchParams(location.search).get('analyse');
     if (wanted && state.takes.some(t => t.id === wanted)) open(wanted);
-    return h('div', {class: 'page'}, head,
+    return h('div', {class: 'page'}, h('p', {class: 'fine'}, h('a', {href: '/web/partition.html', text: '← Partition'})), head,
       h('p', {class: 'notice', text: `Expérimental et indicatif. ${st.domain} ${st.learning_effect}`, style: 'margin-bottom:24px'}),
       h('section', {class: 'stack', 'aria-labelledby': 'nouvelle'}, h('h2', {id: 'nouvelle', text: 'Nouvelle analyse'}), form),
       result,

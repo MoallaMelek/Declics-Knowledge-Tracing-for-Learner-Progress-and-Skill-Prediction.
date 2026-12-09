@@ -56,6 +56,8 @@
     sun: ['circle:12,12,4', 'M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7'],
     moon: ['M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z'],
     auto: ['circle:12,12,8.5', 'solid:M12 3.5a8.5 8.5 0 0 1 0 17z'],
+    solo: ['circle:12,7.5,3.5', 'M5.5 21c0-3.9 2.9-6.5 6.5-6.5s6.5 2.6 6.5 6.5'],
+    group: ['circle:8,8,3', 'circle:16.5,9,2.5', 'M2.5 20c0-3.3 2.4-5.6 5.5-5.6s5.5 2.3 5.5 5.6', 'M14 14.6c.8-.4 1.6-.6 2.5-.6 2.8 0 5 2 5 5'],
   };
   function icon(name, label) {
     const s = svg('svg', {viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
@@ -253,7 +255,7 @@
 
   // ---------------------------------------------------------------- Coque : barre, navigation, profil
   const NAV = [['today', 'Aujourd’hui', '/web/aujourdhui.html', 'today'], ['practice', 'Pratiquer', '/web/pratiquer.html', 'practice'], ['skills', 'Compétences', '/web/competences.html', 'skills'],
-    ['progress', 'Progression', '/web/progression.html', 'progress'], ['score', 'Partition', '/web/coordination.html', 'staff'], ['history', 'Historique', '/web/historique.html', 'history']];
+    ['progress', 'Progression', '/web/progression.html', 'progress'], ['score', 'Partition', '/web/partition.html', 'staff'], ['history', 'Historique', '/web/historique.html', 'history']];
   let main = null, cfg = null, menuOpen = null;
 
   function buildBar(page, immersive) {
