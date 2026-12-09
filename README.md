@@ -168,7 +168,7 @@ Détails, mesures de performance et captures avant / après : [`docs/LIQUID_GLAS
 ## Lancer sous Windows
 
 **Prérequis** : Windows 10/11, Python **3.12+** avec `torch`, `fastapi`, `uvicorn`, `numpy`, `pydantic`, `pandas`,
-`scikit-learn`, `scipy`, `matplotlib`, `mido` (voir `pyproject.toml`), un navigateur récent.
+`scikit-learn`, `scipy`, `matplotlib`, `mido`, `soundfile`, `librosa` (voir `pyproject.toml`), un navigateur récent.
 
 ```powershell
 git clone https://github.com/MoallaMelek/Declics-Knowledge-Tracing-for-Learner-Progress-and-Skill-Prediction..git declic
