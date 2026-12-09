@@ -94,11 +94,10 @@
   function howChosen(p) {
     const eligible = p.o08.upcoming.filter(u => u.available && u.status === 'ok');
     return h('details', {class: 'more'}, h('summary', {text: 'Comment c’est choisi'}), h('div', {class: 'more-body'},
-      h('p', {text: 'Des règles fixes lisent tes réponses : d’abord les niveaux en cours (les plus fragiles en premier), puis les exercices nouveaux, puis une révision des niveaux acquis que tu n’as pas revus. Ce n’est pas un réseau de neurones.'}),
-      eligible.length ? h('div', {}, h('p', {text: 'À part, le modèle de référence O08 (une formule transparente, pas un réseau de neurones) estime ta probabilité de réussite à la prochaine question. C’est une estimation, pas un résultat, et elle ne change pas la séance :'}),
+      h('p', {text: 'Des règles fixes lisent tes réponses : d’abord les niveaux en cours (les plus fragiles en premier), puis les exercices nouveaux, puis une révision des niveaux acquis que tu n’as pas revus.'}),
+      eligible.length ? h('div', {}, h('p', {text: 'À part, DÉCLIC estime tes chances de réussir la prochaine question de chaque exercice. C’est une estimation, pas un résultat, et elle ne change pas la séance :'}),
         h('ul', {class: 'bullets', style: 'margin-top:8px'}, eligible.slice(0, 4).map(u => h('li', {text: `${titleOf(u.exercise)}, niveau ${u.level} : environ ${fmt.pct(u.p)}`}))))
-        : h('p', {text: 'Le modèle de référence O08 n’a pas encore assez de réponses pour estimer quoi que ce soit : il s’abstient.'}),
-      h('p', {class: 'fine'}, 'Le détail (calibration, historique des prévisions) est dans le ', h('a', {href: '/web/parcours.html#o08', text: 'laboratoire'}), '.')));
+        : h('p', {text: 'Continue à t’entraîner : DÉCLIC estimera tes chances de réussite dès qu’il aura assez de tes réponses.'})));
   }
 
   function nextUp(p, t, mode, session) {

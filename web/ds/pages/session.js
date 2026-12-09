@@ -161,17 +161,23 @@
     const b = primary && primary.before;
     if (!b) return {node: null, shown: () => false};
     let on = estimatesOn();
+    // Libellés pour l'apprenant : le chiffre et l'état viennent du serveur tels quels ; seuls les noms de modèles et
+    // les explications techniques sont reformulés ici (le détail scientifique reste au Laboratoire).
+    const title = b.title ? 'Probabilité de réussite' : null;
+    const fallback = /repli/i.test(b.title || '');
+    const detail = fallback ? 'Estimation simplifiée : l’estimation habituelle n’est pas disponible pour cette question.'
+      : /Aucun modèle/i.test(b.detail || '') ? 'Encore quelques réponses avant une première estimation.' : b.detail;
     const box = h('div', {class: 'estimate', 'data-state': b.state, 'aria-live': 'polite'});
     const draw = () => {
       const toggle = h('button', {type: 'button', class: 'estimate-toggle', text: on ? 'Masquer' : 'Afficher l’estimation',
         onclick: () => { on = !on; setEstimates(on); draw(); }});
       box.replaceChildren(...(on ? [
-        b.title ? h('span', {class: 'estimate-title', text: b.title}) : null,
+        title ? h('span', {class: 'estimate-title', text: title}) : null,
         h('span', {class: 'estimate-main'}, b.state === 'ok' ? h('strong', {text: b.text}) : h('span', {text: b.text}),
-          b.detail ? h('span', {class: 'estimate-detail', text: ` ${b.detail}`}) : null),
+          detail ? h('span', {class: 'estimate-detail', text: ` ${detail}`}) : null),
         primary.source === 'multimodal' ? DS.modalityChips(primary.modalities) : null,
         toggle,
-        primary.source === 'multimodal' ? h('span', {class: 'estimate-note', text: 'Estimation expérimentale — modèle entraîné sur des apprenants simulés. Les séances restent décidées par les règles pédagogiques.'}) : null]
+        primary.source === 'multimodal' ? h('span', {class: 'estimate-note', text: 'Estimation expérimentale — les séances restent décidées par les règles pédagogiques.'}) : null]
         : [h('span', {class: 'estimate-main fine', text: 'Estimation masquée.'}), toggle]));
     };
     draw();
@@ -440,14 +446,13 @@
       h('div', {class: 'cluster section'}, h('a', {class: 'btn btn-primary btn-big', href: HOME, 'data-autofocus': true}, 'Retour à Aujourd’hui'),
         h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => { params.delete('bilan'); begin({kind: 'seance'}); }}, 'Faire une autre séance'),
         h('a', {class: 'btn btn-quiet', href: '/web/historique.html', text: 'Historique'})),
-      // détails techniques, à la demande
-      scored.length || abstained ? h('details', {class: 'more'}, h('summary', {text: 'Détails techniques de la séance'}), h('div', {class: 'more-body'},
+      // estimations de la séance, à la demande (chiffres du modèle de référence, tels qu'enregistrés par le serveur)
+      scored.length || abstained ? h('details', {class: 'more'}, h('summary', {text: 'Tes chances estimées pendant la séance'}), h('div', {class: 'more-body'},
         h('p', {class: 'fine', text: scored.length
-          ? `${fmt.plural(scored.length, 'estimation enregistrée', 'estimations enregistrées')} avant tes réponses par le modèle de référence O08 (une formule transparente, pas un réseau de neurones) : ${fmt.pct(scored.reduce((a, p) => a + p.p, 0) / scored.length)} de réussite estimée en moyenne, ${fmt.pct(scored.filter(p => p.outcome).length / scored.length)} observée.`
+          ? `${fmt.plural(scored.length, 'estimation enregistrée', 'estimations enregistrées')} avant tes réponses : ${fmt.pct(scored.reduce((a, p) => a + p.p, 0) / scored.length)} de réussite estimée en moyenne, ${fmt.pct(scored.filter(p => p.outcome).length / scored.length)} de réponses justes.`
           : 'Aucune estimation pour cette séance.'}),
-        abstained ? h('p', {class: 'fine', text: `${fmt.plural(abstained, 'question sans estimation', 'questions sans estimation')} : le modèle s’abstient tant qu’une compétence a moins de 5 réponses, plutôt que d’inventer un chiffre.`}) : null,
-        h('p', {class: 'fine'}, 'En parallèle, un réseau de neurones expérimental peut enregistrer sa propre estimation, sans influencer la séance : ',
-          h('a', {href: '/web/progression.html#estimations', text: 'voir les deux dans Progression'}), '.'),
-        h('a', {href: '/web/parcours.html#o08', text: 'Voir le détail dans le laboratoire (calibration, comparaison avec un taux simple)'}))) : null)], false);
+        abstained ? h('p', {class: 'fine', text: `${fmt.plural(abstained, 'question sans estimation', 'questions sans estimation')} : DÉCLIC attend d’avoir au moins 5 de tes réponses sur une compétence avant d’estimer tes chances, plutôt que d’inventer un chiffre.`}) : null,
+        h('p', {class: 'fine'}, 'Ces estimations ne changent rien au déroulement de tes séances. ',
+          h('a', {href: '/web/progression.html#estimations', text: 'Voir leur évolution dans Progression'}), '.'))) : null)], false);
   }
 })(window.DS);

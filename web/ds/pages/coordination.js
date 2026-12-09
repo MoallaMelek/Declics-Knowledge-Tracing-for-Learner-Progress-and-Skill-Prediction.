@@ -65,12 +65,12 @@
 
     const form = st.available ? takeForm(ctx, st, a => { state.takes = [a].concat(state.takes); drawHistory(); show(a); })
       : h('div', {class: 'empty'}, h('h2', {text: 'Analyse indisponible sur cet ordinateur'}),
-        h('p', {text: 'Les poids vérifiés du réseau de coordination ne sont pas installés (ils ne sont pas versionnés avec le code). Aucune mesure ne sera inventée à leur place.'}));
+        h('p', {text: 'L’analyse de coordination n’est pas installée sur cet ordinateur. Aucune mesure ne sera inventée à sa place.'}));
     drawHistory();
     const wanted = new URLSearchParams(location.search).get('analyse');
     if (wanted && state.takes.some(t => t.id === wanted)) open(wanted);
     return h('div', {class: 'page'}, h('p', {class: 'fine'}, h('a', {href: '/web/partition.html', text: '← Partition'})), head,
-      h('p', {class: 'notice', text: `Expérimental et indicatif. ${st.domain} ${st.learning_effect}`, style: 'margin-bottom:24px'}),
+      h('p', {class: 'notice', text: `Expérimental et indicatif. Cordes frottées, bois et cuivres, une note à la fois : sur ton enregistrement, le résultat est une indication, pas une note. ${st.learning_effect}`, style: 'margin-bottom:24px'}),
       h('section', {class: 'stack', 'aria-labelledby': 'nouvelle'}, h('h2', {id: 'nouvelle', text: 'Nouvelle analyse'}), form),
       result,
       h('section', {class: 'stack', style: 'margin-top:32px', 'aria-labelledby': 'passees'}, h('h2', {id: 'passees', text: 'Tes analyses'}), history),
@@ -99,14 +99,14 @@
     const tempoHint = h('p', {class: 'hint', id: 'c-tempo-aide', text: 'Laisse vide pour suivre le tempo écrit dans la partition.'});
     const start = h('input', {class: 'input', type: 'number', id: 'c-start', min: '0', max: '60', step: '0.01', value: '0', inputmode: 'decimal', 'aria-describedby': 'c-start-aide'});
     const scoreBox = h('div', {class: 'stack'},
-      field('c-score', 'Partition (MusicXML ou MIDI)', scoreInput, 'Lue par le lecteur symbolique de la contribution OMR. Une seule note à la fois : pas d’accords.'),
+      field('c-score', 'Partition (MusicXML ou MIDI)', scoreInput, 'Une seule note à la fois : pas d’accords.'),
       partField,
       h('div', {class: 'field'}, h('label', {for: 'c-tempo', text: 'Tempo joué (noires par minute)'}), tempo, tempoHint),
       field('c-start', 'Instant de la première note dans l’enregistrement (secondes)', start,
-        'Le réseau cherche chaque note à une demi-seconde près au plus : si cet instant ou le tempo est faux, toutes les mesures le sont.'));
+        'DÉCLIC cherche chaque note à une demi-seconde près au plus : si cet instant ou le tempo est faux, toutes les mesures le sont.'));
 
     const listInput = h('textarea', {class: 'input', id: 'c-list', rows: '6', spellcheck: 'false', 'aria-describedby': 'c-list-aide', placeholder: '0,50 ; 76\n1,50 ; 77\n2,50 ; 79'});
-    const listBox = field('c-list', 'Notes attendues, une par ligne : instant en secondes ; note MIDI', listInput,
+    const listBox = field('c-list', 'Notes attendues, une par ligne : instant en secondes ; numéro de note', listInput,
       'L’instant est compté depuis le début de l’enregistrement (60 = do central). Exemple : « 0,50 ; 76 » pour un mi4 à une demi-seconde.');
     listBox.hidden = true;
 
@@ -131,7 +131,7 @@
         if (!piece.value) piece.value = score.name.replace(/\.[^.]+$/, '').slice(0, 80);
         status.textContent = `Partition lue : ${parts.map(p => `${p.name} (${fmt.plural(p.notes, 'note', 'notes')})`).join(', ')}.`;
       } catch (e) {
-        score = null; status.textContent = ''; error.textContent = e.message;
+        score = null; status.textContent = ''; error.textContent = DS.plain(e.message);
       }
     }
 
@@ -141,7 +141,7 @@
       return rows.map((line, i) => {
         const [t, m, extra] = line.split(/\s*;\s*|\s+/);
         const time = Number(String(t).replace(',', '.')), midi = Number(m);
-        if (extra !== undefined || !Number.isFinite(time) || !Number.isInteger(midi)) throw new Error(`Ligne ${i + 1} illisible : écris « instant ; note MIDI », par exemple « 0,50 ; 76 ».`);
+        if (extra !== undefined || !Number.isFinite(time) || !Number.isInteger(midi)) throw new Error(`Ligne ${i + 1} illisible : écris « instant ; numéro de note », par exemple « 0,50 ; 76 ».`);
         return [time, midi];
       });
     }
@@ -167,7 +167,7 @@
         else body.notes = parseList();
       } catch (err) { error.textContent = err.message; return; }
       submit.disabled = true; submit.textContent = 'Analyse en cours…';
-      status.textContent = 'Analyse en cours : le réseau lit l’enregistrement par fenêtres de 4 secondes.';
+      status.textContent = 'Analyse en cours : DÉCLIC écoute l’enregistrement par passages de 4 secondes.';
       try {
         body.audio_b64 = await b64(audio);
         const a = await api.analyseTake(body);
@@ -176,7 +176,7 @@
         done(a);
       } catch (err) {
         status.textContent = '';
-        error.textContent = err.code === 'partie' ? `${err.message} Choisis la partie dans la liste.` : err.message;
+        error.textContent = err.code === 'partie' ? `${DS.plain(err.message)} Choisis la partie dans la liste.` : DS.plain(err.message);
         if (err.kind === 'network') error.textContent = err.message;
       } finally { submit.disabled = false; submit.textContent = 'Analyser l’enregistrement'; }
     }
@@ -184,11 +184,11 @@
     return h('form', {class: 'panel coord-form', novalidate: true, onsubmit: send},
       field('c-audio', 'Enregistrement (WAV ou FLAC)', audioInput, `Entre 4 et ${st.max_seconds} secondes, 16 kHz ou plus, une seule ligne mélodique jouée.`),
       h('div', {class: 'field'}, h('label', {for: 'c-instrument', text: 'Instrument'}), instrument,
-        h('p', {class: 'hint', id: 'c-instrument-aide', text: 'Cordes frottées, bois et cuivres : les seules familles que le réseau a entendues. Piano, voix et guitare ne sont pas pris en charge.'})),
+        h('p', {class: 'hint', id: 'c-instrument-aide', text: 'Cordes frottées, bois et cuivres seulement : piano, voix et guitare ne sont pas pris en charge.'})),
       field('c-piece', 'Morceau', piece),
       h('fieldset', {class: 'coord-ref'}, h('legend', {text: 'Ce que tu devais jouer'}), mode('partition'), mode('liste')),
       scoreBox, listBox,
-      h('label', {class: 'check'}, confirm, 'La partition, la partie et le tempo correspondent bien à cet enregistrement. Le réseau ne vérifie pas qu’il s’agit du même morceau.'),
+      h('label', {class: 'check'}, confirm, 'La partition, la partie et le tempo correspondent bien à cet enregistrement. DÉCLIC ne vérifie pas qu’il s’agit du même morceau.'),
       error, h('div', {class: 'actions'}, submit), status);
   }
 
@@ -216,47 +216,40 @@
           h('thead', {}, h('tr', {}, ['Note', 'Instant attendu', 'Écart', 'Lecture'].map(t => h('th', {scope: 'col', text: t})))),
           h('tbody', {}, a.notes.map(n => h('tr', {}, h('th', {scope: 'row', text: noteName(n.midi)}), h('td', {text: `${fmt.num(n.expected_s, 2)} s`}),
             h('td', {text: signed(n.offset_ms)}), h('td', {text: Math.abs(n.offset_ms) <= s.tolerance_ms ? 'dans la tolérance' : n.offset_ms < 0 ? 'en avance' : 'en retard'}))))))),
-      h('p', {class: 'fine', text: `Provenance : réseau de coordination ${a.model_sha256.slice(0, 12)}, enregistrement de ${fmt.num(a.audio.seconds, 1)} s à ${fmt.num(a.audio.sample_rate / 1000, 1)} kHz (empreinte ${a.audio.sha256.slice(0, 12)}, le son n’est pas conservé), format ${a.schema}.`}),
+      h('p', {class: 'fine', text: `Enregistrement de ${fmt.num(a.audio.seconds, 1)} s à ${fmt.num(a.audio.sample_rate / 1000, 1)} kHz (le son n’est pas conservé).`}),
     ];
   }
 
   // Bilan croisé : partition, coordination, essais précédents et historique Pupitre réunis par des règles explicites.
-  const MODALITY = {partition: 'Référence musicale',coordination: 'Coordination (réseau du collègue)', essais_precedents: 'Tes essais précédents sur cette partition',
-    historique_pupitre: 'Ton historique Pupitre', partition_optique: 'Image de partition (OMR optique)'};
-  function estimate(e, label) {
-    if (!e) return null;
-    if (e.status === 'ok' && e.p != null) return `${label} : ${fmt.pct(e.p)}${e.p_min != null ? ` (ses cinq versions : ${fmt.pct(e.p_min)} à ${fmt.pct(e.p_max)})` : ''}`;
-    return `${label} : pas d’estimation${e.explanation ? ` (${e.explanation.replace(/\.$/, '')})` : ''}`;
-  }
+  const MODALITY = {partition: 'Référence musicale',coordination: 'Analyse de ta coordination', essais_precedents: 'Tes essais précédents sur cette partition',
+    historique_pupitre: 'Ton historique Pupitre', partition_optique: 'Photo de partition'};
   function fusionView(f) {
     if (!f) return h('section', {class: 'stack fusion', 'aria-labelledby': 'bilan'}, h('h3', {id: 'bilan', text: 'Bilan croisé'}),
       h('p', {class: 'fine', text: 'Bilan croisé indisponible pour cette analyse : les mesures ci-dessus restent valables.'}));
     const r = f.recommendation, t = f.trend;
-    const trend = t ? `Par rapport à ton essai ${t.previous_attempt} : ${t.verdict} (écart moyen ${signed(t.delta_mean_abs_ms)}). ${t.verdict === 'stable' ? 'La variation reste dans la marge d’erreur du réseau.' : ''}`
+    const trend = t ? `Par rapport à ton essai ${t.previous_attempt} : ${t.verdict} (écart moyen ${signed(t.delta_mean_abs_ms)}). ${t.verdict === 'stable' ? 'La variation reste dans la marge d’erreur de la mesure.' : ''}`
       : 'Premier essai sur cette partition : pas encore de tendance.';
     const flagged = (f.cross || []).filter(c => c.mean_abs_ms != null);
     return h('section', {class: 'stack fusion', 'aria-labelledby': 'bilan'},
       h('h3', {id: 'bilan', text: 'Bilan croisé'}),
-      h('p', {class: 'fusion-focus'}, h('strong', {text: f.focus.label}), f.focus.explanation ? ` · ${f.focus.explanation}` : ''),
+      h('p', {class: 'fusion-focus'}, h('strong', {text: f.focus.label}), f.focus.explanation ? ` · ${DS.plain(f.focus.explanation)}` : ''),
       f.focus.code === 'abstention' ? null : h('p', {text: trend}),
       r ? h('div', {class: 'stack fusion-reco'},
         h('p', {}, 'À travailler dans Pupitre : ', h('a', {href: r.href, text: `${r.title}, niveau ${r.level}`}), '.'),
         h('ul', {class: 'fine', style: 'margin:0'},
-          r.multimodal ? h('li', {}, h('strong', {text: r.multimodal.status === 'ok' ? `Probabilité de réussite — MultimodalGRU : ${fmt.pct(r.multimodal.p)}` : `MultimodalGRU : pas d’estimation (${r.multimodal.explanation || 'abstention'})`}),
-            r.multimodal.status === 'ok' && r.multimodal.without_this_analysis != null ? ` · sans cette analyse : ${fmt.pct(r.multimodal.without_this_analysis)} (fusion neuronale : la coordination de cette analyse entre dans le réseau)` : '',
+          r.multimodal ? h('li', {}, h('strong', {text: r.multimodal.status === 'ok' ? `Probabilité de réussite : ${fmt.pct(r.multimodal.p)}` : 'Probabilité de réussite : pas d’estimation pour l’instant'}),
+            r.multimodal.status === 'ok' && r.multimodal.without_this_analysis != null ? ` · sans cette analyse : ${fmt.pct(r.multimodal.without_this_analysis)} (cet enregistrement est pris en compte dans l’estimation)` : '',
             r.multimodal.status === 'ok' ? DS.modalityChips(r.multimodal.modalities) : null) : null,
-          h('li', {text: estimate(r.formula, 'Formule Elo (référence des décisions)')}),
-          h('li', {text: estimate(r.neural, 'Ancien réseau EnhancedGRU (référence historique)')}),
           h('li', {text: r.why}))) : null,
       h('details', {class: 'more'}, h('summary', {text: 'Ce qui a servi à ce bilan'}), h('div', {class: 'more-body stack'},
-        h('ul', {}, Object.entries(f.modalities).map(([k, m]) => h('li', {}, h('strong', {text: `${MODALITY[k] || k} : `}), `${m.status}${m.source ? ` · ${m.source}` : ''}`))),
+        h('ul', {}, Object.entries(f.modalities).filter(([k]) => k !== 'partition_optique').map(([k, m]) => h('li', {}, h('strong', {text: `${MODALITY[k] || k} : `}), m.status))),
         f.score ? h('p', {text: `Lecture de la référence : ${fmt.plural(f.score.notes, 'note', 'notes')}${f.score.notes_per_second ? `, ${fmt.num(f.score.notes_per_second, 1)} notes par seconde` : ''}, étendue ${f.score.range_semitones} demi-tons ; passages exigeants repérés : ${fmt.plural(f.score.demanding.rapides, 'note rapide', 'notes rapides')}, ${fmt.plural(f.score.demanding.sauts, 'saut', 'sauts')}, ${fmt.plural(f.score.demanding.reprises, 'reprise', 'reprises')}.`}) : null,
         flagged.length ? h('div', {class: 'table-wrap'}, h('table', {class: 'est-table'},
           h('caption', {text: 'Partition croisée avec la coordination : écart moyen par type de passage'}),
           h('thead', {}, h('tr', {}, ['Passage', 'Notes', 'Écart moyen', 'Ailleurs', 'Lecture'].map(x => h('th', {scope: 'col', text: x})))),
           h('tbody', {}, flagged.map(c => h('tr', {}, h('th', {scope: 'row', text: c.label}), h('td', {text: String(c.notes)}),
-            h('td', {text: `${fmt.num(c.mean_abs_ms, 0)} ms`}), h('td', {text: `${fmt.num(c.others_mean_abs_ms, 0)} ms`}), h('td', {text: c.reason})))))) : null,
-        h('p', {class: 'fine', text: `${f.version} · ${f.kind}. ${f.validation} ${f.effect}`}))));
+            h('td', {text: `${fmt.num(c.mean_abs_ms, 0)} ms`}), h('td', {text: `${fmt.num(c.others_mean_abs_ms, 0)} ms`}), h('td', {text: DS.plain(c.reason)})))))) : null,
+        h('p', {class: 'fine', text: f.effect}))));
   }
 
   // Écart (ms, négatif = en avance) en fonction de l'instant attendu ; la bande marque la tolérance.
@@ -282,8 +275,8 @@
   function validity(st) {
     const v = st.original_validation;
     return h('details', {class: 'more'}, h('summary', {text: 'Ce que vaut cette mesure'}), h('div', {class: 'more-body stack'},
-      h('p', {text: `Le réseau a été validé par l’équipe sur ${fmt.num(v.clips, 0)} extraits URMP (${fmt.num(v.notes, 0)} notes) dont on avait décalé les notes artificiellement : écart moyen de ${fmt.num(v.mean_absolute_error_ms, 0)} ms entre décalage réel et décalage estimé, ${fmt.num(v.within_80ms_percent, 1)} % des notes à moins de 80 ms.`}),
-      h('p', {text: 'Il n’a jamais été validé sur des élèves ni sur des prises d’apprentissage : sur ton enregistrement, le chiffre est une estimation, pas une note.'}),
-      h('p', {text: 'Chaque analyse est rangée dans ton profil, avec la partition, la date, l’instrument et la version du réseau. Elle part avec l’export de tes données. Elle ne change ni tes niveaux, ni tes séances, ni les conseils de DÉCLIC.'})));
+      h('p', {text: `Cette analyse a été vérifiée sur ${fmt.num(v.clips, 0)} extraits enregistrés par des musiciens (${fmt.num(v.notes, 0)} notes) dont on avait volontairement décalé les notes : elle retrouve le décalage à ${fmt.num(v.mean_absolute_error_ms, 0)} ms près en moyenne, et à moins de 80 ms pour ${fmt.num(v.within_80ms_percent, 1)} % des notes.`}),
+      h('p', {text: 'Elle n’a pas encore été vérifiée sur des enregistrements d’élèves : sur ton enregistrement, le chiffre est une estimation, pas une note.'}),
+      h('p', {text: 'Chaque analyse est rangée dans ton profil, avec la partition, la date et l’instrument. Elle part avec l’export de tes données. Elle ne change ni tes niveaux, ni tes séances, ni les conseils de DÉCLIC.'})));
   }
 })(window.DS);

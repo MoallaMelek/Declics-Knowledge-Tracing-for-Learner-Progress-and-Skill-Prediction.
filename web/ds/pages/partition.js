@@ -15,7 +15,7 @@
         card('solo', 'Jouer seul', 'Analyse ton interprétation, découvre tes avances et tes retards, et identifie les difficultés à travailler.',
           '/web/coordination.html', 'Analyse individuelle', 'jeu'),
         card('group', 'Jouer ensemble', 'Analyse la synchronisation entre les musiciens d’un même ensemble et découvre les passages à retravailler collectivement.',
-          '/web/ensemble.html', 'Analyse collective', 'harmonie')),
-      h('p', {class: 'notice', style: 'margin-top:24px', text: 'Expérimental. Le réseau de coordination (contribution de l’équipe) a été entraîné sur des pistes séparées de cordes, bois et cuivres (URMP), une note à la fois. La partition est lue par le lecteur symbolique MusicXML/MIDI de la contribution OMR ; la lecture optique d’une image de partition n’est pas disponible.'}));
+          '/web/ensemble.html', 'Analyse collective', 'harmonie')));
+    // Les contraintes d'entrée (instruments, formats, une note à la fois) sont rappelées sur chacune des deux pages d'analyse.
   }
 })(window.DS);

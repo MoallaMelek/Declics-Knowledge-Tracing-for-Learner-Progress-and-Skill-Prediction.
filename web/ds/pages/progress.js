@@ -32,10 +32,10 @@
   }
 
   // ------------------------------------------------------------ estimations enregistrées avant les réponses
-  // Chargées à la demande. La formule de référence guide les conseils ; le réseau est observé à côté, sans effet.
+  // Chargées à la demande. La formule de référence guide les conseils ; l'estimation expérimentale est observée à côté, sans effet.
   function estimatesSection(id) {
     const content = h('div', {class: 'more-body stack'}, h('p', {class: 'fine', text: 'Chargement…'}));
-    const box = h('details', {class: 'more', id: 'estimations'}, h('summary', {text: 'Les deux estimations faites avant tes réponses'}), content);
+    const box = h('details', {class: 'more', id: 'estimations'}, h('summary', {text: 'Tes chances estimées avant chaque réponse'}), content);
     let loaded = false;
     box.addEventListener('toggle', async () => {
       if (!box.open || loaded) return;
@@ -49,28 +49,28 @@
 
   const loss = v => fmt.num(v, 3);
 
+  // Version pour l'apprenant : mêmes chiffres que le serveur, sans noms de modèles ni vocabulaire technique
+  // (architecture, entraînement, perte logarithmique : tout cela reste au Laboratoire).
+  const ABSTAIN = {historique_court: 'pas encore assez de réponses', question_inconnue: 'question que cette estimation ne connaît pas encore'};
   function estimatesContent(d, id) {
-    const m = d.model, sim = m.simulation;
     const out = [
-      h('p', {text: 'Avant chaque question, DÉCLIC peut noter tes chances de la réussir de deux façons. La formule de référence (transparente, sans réseau de neurones) sert aux conseils. Un réseau de neurones expérimental fait sa propre estimation à côté : il ne change ni les séances ni les conseils.'}),
-      h('p', {class: 'fine', text: `Réseau : ${m.architecture}. Il lit tes réponses précédentes (exercice, niveau, juste ou faux, ordre) et n’a appris que sur des élèves simulés.${sim ? ` Sur ${fmt.num(sim.learners, 0)} élèves simulés, son erreur de probabilité était un peu plus faible que celle de la formule (${loss(sim.log_loss.gru)} contre ${loss(sim.log_loss.elo)}, plus bas = mieux). Cela ne dit pas qu’il convient à de vrais élèves.` : ''}`}),
+      h('p', {text: 'Avant chaque question, DÉCLIC estime tes chances de la réussir de deux façons : une estimation de référence, qui sert aux conseils, et une estimation expérimentale, observée à côté. Aucune des deux ne change tes séances.'}),
+      h('p', {class: 'fine', text: 'L’estimation expérimentale est encore à l’essai : rien ne garantit pour l’instant qu’elle soit plus juste que l’estimation de référence.'}),
     ];
-    if (d.comparison && d.comparison.n >= d.comparison.minimum) out.push(h('p', {text: `Sur tes ${fmt.num(d.comparison.n, 0)} questions où les deux ont répondu (perte logarithmique, plus bas = mieux) : réseau ${loss(d.comparison.neural.log_loss)}, formule ${loss(d.comparison.reference.log_loss)}.`}),
-      h('p', {class: 'fine', text: d.comparison.note}));
-    else if (d.comparison) out.push(h('p', {class: 'fine', text: `${fmt.plural(d.comparison.n, 'question commune', 'questions communes')} aux deux estimations pour l’instant : la comparaison s’affichera à partir de ${d.comparison.minimum}, avant ce n’est que du bruit.`}));
+    if (d.comparison && d.comparison.n >= d.comparison.minimum) out.push(h('p', {text: `Sur tes ${fmt.num(d.comparison.n, 0)} questions estimées des deux façons, écart avec tes résultats (plus bas = plus juste) : expérimentale ${loss(d.comparison.neural.log_loss)}, référence ${loss(d.comparison.reference.log_loss)}.`}),
+      h('p', {class: 'fine', text: 'Ces chiffres ne décrivent que tes propres réponses.'}));
+    else if (d.comparison) out.push(h('p', {class: 'fine', text: `${fmt.plural(d.comparison.n, 'question estimée', 'questions estimées')} des deux façons pour l’instant : la comparaison s’affichera à partir de ${d.comparison.minimum}, avant elle ne voudrait rien dire.`}));
     if (d.recent.length) out.push(h('div', {class: 'table-wrap'}, h('table', {class: 'est-table'},
       h('caption', {class: 'sr-only', text: 'Dernières estimations'}),
-      h('thead', {}, h('tr', {}, ['Question', 'Formule', 'Réseau', 'Résultat'].map(t => h('th', {scope: 'col', text: t})))),
+      h('thead', {}, h('tr', {}, ['Question', 'Référence', 'Expérimentale', 'Résultat'].map(t => h('th', {scope: 'col', text: t})))),
       h('tbody', {}, d.recent.slice(0, 8).map(r => h('tr', {}, h('th', {scope: 'row', text: `${titleOf(r.exercise)} · ${r.level}`}),
-        h('td', {text: r.reference == null ? 'abstention' : fmt.pct(r.reference)}), h('td', {text: fmt.pct(r.neural)}),
+        h('td', {text: r.reference == null ? 'pas encore' : fmt.pct(r.reference)}), h('td', {text: fmt.pct(r.neural)}),
         h('td', {text: r.correct == null ? 'sans réponse' : r.correct ? 'réussie' : 'manquée'})))))));
-    else out.push(h('p', {class: 'fine', text: 'Le réseau n’a pas encore enregistré d’estimation pour ce profil : il lui faut au moins 5 réponses, puis tes prochaines questions.'}));
-    if (d.abstentions.length) out.push(h('ul', {class: 'fine'}, d.abstentions.map(a => h('li', {text: `${fmt.plural(a.count, 'abstention', 'abstentions')} : ${a.label}`}))));
-    out.push(h('p', {class: 'fine'}, 'Détail complet : ', h('a', {href: api.exportUrl(id), text: 'export de tes données', download: 'declic-donnees.json'}),
-      m.version ? ` · version du réseau : ${m.version}` : m.status === 'unavailable' ? ` · réseau indisponible : ${m.reason}` : ''));
+    else out.push(h('p', {class: 'fine', text: 'Pas encore d’estimation expérimentale pour ce profil : il faut au moins 5 réponses, puis tes prochaines questions.'}));
+    if (d.abstentions.length) out.push(h('ul', {class: 'fine'}, d.abstentions.map(a => h('li', {text: `${fmt.plural(a.count, 'question sans estimation expérimentale', 'questions sans estimation expérimentale')} : ${ABSTAIN[a.reason] || 'estimation momentanément indisponible'}`}))));
+    out.push(h('p', {class: 'fine'}, 'Toutes tes réponses et estimations : ', h('a', {href: api.exportUrl(id), text: 'export de tes données', download: 'declic-donnees.json'}), '.'));
     return out;
   }
-
   function render(p, t, from) {
     const {viz} = DS;
     const attempts = from ? t.attempts.filter(a => viz.dayKey(a.at) >= from) : t.attempts;
@@ -84,7 +84,7 @@
       h('div', {class: 'panel stack'}, h('p', {class: 'dash-summary', text: summary}), viz.levelsTimeline(t.attempts, p.mastery, {from, minDays: 1})));
     if (!attempts.length) return [overview];
     return [overview, comparison(attempts), byExercise(attempts), recurring(p), levelsGained(gained, from), threshold(p),
-      h('p', {class: 'fine prog-note'}, 'Prévisions et calibration du modèle de référence : voir le ', h('a', {href: '/web/parcours.html#o08', text: 'laboratoire'}), '. Elles ne changent rien à cette page, qui vient uniquement de tes réponses.')].filter(Boolean);
+      h('p', {class: 'fine prog-note', text: 'Cette page vient uniquement de tes réponses.'})].filter(Boolean);
   }
 
   // ------------------------------------------------------------ avant / récemment, au même niveau

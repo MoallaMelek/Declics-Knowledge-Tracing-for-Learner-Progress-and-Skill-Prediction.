@@ -87,15 +87,15 @@
     } catch (e) {
       if (guard.signal.reason === 'stale') { const s = new ApiError('stale', 0, 'stale'); throw s; }
       throw new ApiError(guard.signal.aborted
-        ? 'Le serveur DÉCLIC met trop de temps à répondre. Vérifie qu’il tourne toujours, puis réessaie.'
-        : 'Le serveur DÉCLIC ne répond pas. Relance « Lancer VERSION FINALE » (dans le dossier de DÉCLIC), puis réessaie : tes résultats déjà enregistrés sont conservés.', 0, 'network');
+        ? 'DÉCLIC met trop de temps à répondre. Vérifie qu’il est toujours ouvert, puis réessaie.'
+        : 'DÉCLIC ne répond pas. Relance « Lancer VERSION FINALE » (dans le dossier de DÉCLIC), puis réessaie : tes résultats déjà enregistrés sont conservés.', 0, 'network');
     } finally { clearTimeout(timer); inflight.delete(guard); }
     const data = await response.json().catch(() => null);
     if (!response.ok) {
       let detail = data && data.detail, code = null;
       if (Array.isArray(detail)) detail = 'Requête refusée : ' + detail.map(d => d.msg).join(' ; ');
       else if (detail && typeof detail === 'object') { code = detail.code || null; detail = detail.detail || 'Requête refusée.'; }
-      const error = new ApiError(detail || `Erreur ${response.status} du serveur.`, response.status, response.status >= 500 ? 'server' : 'request');
+      const error = new ApiError(detail || `DÉCLIC a rencontré un problème (erreur ${response.status}). Réessaie dans un instant.`, response.status, response.status >= 500 ? 'server' : 'request');
       error.code = code;
       throw error;
     }
@@ -180,6 +180,13 @@
     [/vous percevez/g, 'tu perçois'], [/votre réponse/g, 'ta réponse'], [/Votre réponse/g, 'Ta réponse'], [/vos réponses/g, 'tes réponses'], [/vos frappes/g, 'tes frappes'], [/Vos frappes/g, 'Tes frappes'],
     [/votre seuil/g, 'ton seuil'], [/Votre seuil/g, 'Ton seuil'], [/votre niveau/g, 'ton niveau'], [/vous/g, 'tu'], [/Vous/g, 'Tu'], [/votre/g, 'ton'], [/vos/g, 'tes'], [/Votre/g, 'Ton']];
   const tu = str => TU.reduce((a, [re, to]) => a.replace(re, to), str == null ? '' : String(str));
+  // Explications produites par le serveur pour les analyses de coordination, reformulées pour l'apprenant
+  // (affichage seul : le serveur, ses rapports stockés et le Laboratoire gardent leurs termes techniques).
+  const PLAIN = [[/Le réseau n’a jamais entendu cet instrument/g, 'Cet instrument n’est pas pris en charge'],
+    [/l’erreur du réseau/g, 'la marge d’erreur de la mesure'], [/marge d’erreur du réseau/g, 'marge d’erreur de la mesure'],
+    [/(analyses?|réseau) GraphNet( du collègue)?/g, 'analyse de coordination'], [/du réseau/g, 'de l’analyse'], [/Le réseau/g, 'L’analyse'], [/le réseau/g, 'l’analyse'],
+    [/ de la contribution OMR/g, ''], [/\s*\((MusicXML\/MIDI)\)/g, '']];
+  const plain = str => PLAIN.reduce((a, [re, to]) => a.replace(re, to), tu(str));
   const minutes = plan => Math.max(3, Math.round(plan.reduce((a, b) => a + (b.count || 0), 0) * 0.7 / 5) * 5 || 5);
 
   // ---------------------------------------------------------------- Profil actif
@@ -417,13 +424,17 @@
     const item = (label, ok, title) => h('li', {class: `mm-chip${ok ? ' is-on' : ''}`, title: title || ''}, h('span', {'aria-hidden': 'true', text: ok ? '●' : '○'}), ` ${label}`,
       h('span', {class: 'sr-only', text: ok ? ' : utilisé' : ' : indisponible'}));
     const c = m.coordination || {}, s = m.score || {};
-    return h('ul', {class: 'mm-chips', 'aria-label': 'Entrées du réseau'},
-      item('Historique', true, `${m.history} réponses antérieures`), item('Temps', !!m.time, 'Intervalles réels entre les réponses'),
-      item('Stimulus', !!s.available, s.available ? 'Caractéristiques du son de cette question' : 'Indisponible : question pas encore tirée'),
-      item('Coordination', !!c.available, c.available ? `Analyse GraphNet antérieure (${c.source}, il y a ${c.age_days} j)` : (c.reason || 'indisponible')));
+    // Infobulles en langage courant : les raisons techniques du serveur sont reformulées, pas inventées.
+    const coordWhy = r => /aucune analyse/i.test(r || '') ? 'Pas encore d’analyse de ta coordination'
+      : /plage/i.test(r || '') ? 'Ta dernière analyse de coordination sort du cadre habituel : elle n’est pas prise en compte' : 'Indisponible';
+    const days = Math.round(Number(c.age_days) || 0);
+    return h('ul', {class: 'mm-chips', 'aria-label': 'Ce que l’estimation prend en compte'},
+      item('Historique', true, `Tes ${m.history} réponses précédentes`), item('Temps', !!m.time, 'Le temps écoulé entre tes réponses'),
+      item('Stimulus', !!s.available, s.available ? 'Le son de cette question' : 'Indisponible : question pas encore tirée'),
+      item('Coordination', !!c.available, c.available ? `Ta dernière analyse de coordination (${days < 1 ? 'aujourd’hui' : `il y a ${days} j`})` : coordWhy(c.reason)));
   }
   DS.modalityChips = modalityChips;
-  Object.assign(DS, {h, svg, svgText, icon, api, call, ApiError, fmt: {num, pct, ago, date, dateShort, dateTime, KIND, STATUS, plural}, SKILL, GLYPH, TITLES, titleOf, MASTERY_LABEL,
+  Object.assign(DS, {plain, h, svg, svgText, icon, api, call, ApiError, fmt: {num, pct, ago, date, dateShort, dateTime, KIND, STATUS, plural}, SKILL, GLYPH, TITLES, titleOf, MASTERY_LABEL,
     reasonFr, tu, minutes, store, isTest, boot, reload: () => run(), activate, toast, confirmDialog, problem, skeleton, newProfileDialog,
     state, noProfileView, resolveProfile, updateProfileButton, themeChoice});
 })(window);

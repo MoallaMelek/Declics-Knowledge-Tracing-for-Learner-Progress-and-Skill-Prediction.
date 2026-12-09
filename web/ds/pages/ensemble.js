@@ -65,7 +65,7 @@
         'Les pistes doivent venir d’une même prise (même départ, même durée) : DÉCLIC les place toutes sur une seule horloge, sans réaligner chaque piste, pour voir à la fois le retard commun sur la partition et les écarts entre musiciens. Cordes frottées, bois et cuivres, une note à la fois.'),
       available ? h('section', {class: 'stack', 'aria-labelledby': 'nouvelle'}, h('h2', {id: 'nouvelle', text: 'Nouvelle analyse'}),
         form(ctx, st, profiles, a => { state.items = [a].concat(state.items); drawList(); show(a); }))
-        : h('div', {class: 'empty'}, h('h2', {text: 'Analyse indisponible sur cet ordinateur'}), h('p', {text: 'Les poids vérifiés du réseau de coordination ne sont pas installés. Aucune mesure ne sera inventée.'})),
+        : h('div', {class: 'empty'}, h('h2', {text: 'Analyse indisponible sur cet ordinateur'}), h('p', {text: 'L’analyse de coordination n’est pas installée sur cet ordinateur. Aucune mesure ne sera inventée.'})),
       result,
       h('section', {class: 'stack', style: 'margin-top:32px', 'aria-labelledby': 'passees'}, h('h2', {id: 'passees', text: 'Tes analyses collectives'}), list),
       method(st));
@@ -98,7 +98,7 @@
         s.score = {name, b64: data}; s.parts = r.parts;
         status.textContent = `Partition lue : ${r.parts.map(p => `${p.id} « ${p.name} » (${fmt.plural(p.notes, 'note', 'notes')})`).join(', ')}.`;
         drawCards();
-      } catch (e) { s.score = null; s.parts = []; status.textContent = ''; error.textContent = e.message; drawCards(); }
+      } catch (e) { s.score = null; s.parts = []; status.textContent = ''; error.textContent = DS.plain(e.message); drawCards(); }
     }
     function resize(n) {
       while (s.members.length < n) s.members.push({name: '', instrument: '', part: '', audio: null, learner: ''});
@@ -132,8 +132,8 @@
         s.members = d.members.map(m => ({name: m.name, instrument: m.instrument, part: m.part, audio: {name: m.audio_name, b64: m.audio_b64}, learner: ''}));
         await loadScore(d.reference_name, d.reference_b64);
         s.demo = d; provenance.hidden = false;
-        provenance.replaceChildren(h('strong', {text: 'Exemple chargé : '}), d.provenance, ' L’analyse sera recalculée maintenant par le réseau ; vérifie les champs puis lance-la.');
-      } catch (e) { status.textContent = ''; error.textContent = e.status === 404 ? 'Aucun exemple installé sur cet ordinateur.' : e.message; }
+        provenance.replaceChildren(h('strong', {text: 'Exemple chargé : '}), 'un trio enregistré par de vrais musiciens (pistes séparées, partition originale).', ' L’analyse sera refaite maintenant ; vérifie les champs puis lance-la.');
+      } catch (e) { status.textContent = ''; error.textContent = e.status === 404 ? 'Aucun exemple installé sur cet ordinateur.' : DS.plain(e.message); }
     }
     async function send(e) {
       e.preventDefault(); error.textContent = '';
@@ -144,22 +144,22 @@
           if (!m.name.trim() || !m.instrument || !m.part || !m.audio) throw new Error(`Musicien ${i + 1} : nom, instrument, partie et piste audio sont nécessaires.`);
         });
         if (!confirm.checked) throw new Error('Confirme que les pistes correspondent au même morceau et à une référence temporelle commune.');
-        submit.disabled = true; status.textContent = `Analyse de ${s.members.length} pistes par le réseau de coordination… (environ 10 secondes par piste)`;
+        submit.disabled = true; status.textContent = `Analyse de ${s.members.length} pistes en cours… (environ 10 secondes par piste)`;
         const a = await API.analyse({owner: ctx.id, piece: piece.value.trim(), reference_name: s.score.name, reference_b64: s.score.b64,
           tempo_bpm: tempo.value ? Number(tempo.value) : null, start_s: Number(start.value || 0), confirmed: true,
           members: s.members.map(m => ({name: m.name.trim(), instrument: m.instrument, part: m.part, audio_b64: m.audio.b64, learner: m.learner || null}))});
         status.textContent = 'Analyse terminée.'; done(a);
-      } catch (err) { status.textContent = ''; error.textContent = err.message; }
+      } catch (err) { status.textContent = ''; error.textContent = DS.plain(err.message); }
       finally { submit.disabled = false; }
     }
     resize(2);
     return h('form', {class: 'panel stack ens-form', novalidate: true, onsubmit: send},
       st.demo_available ? h('div', {class: 'cluster'}, h('button', {type: 'button', class: 'btn btn-secondary', onclick: tryExample}, icon('play'), 'Essayer avec un exemple'),
-        h('span', {class: 'hint', text: 'Un vrai trio URMP (pistes séparées, partition originale).'})) : null,
+        h('span', {class: 'hint', text: 'Un vrai trio enregistré piste par piste, avec sa partition.'})) : null,
       provenance,
       h('fieldset', {class: 'stack'}, h('legend', {text: 'Informations générales'}),
         h('div', {class: 'ens-grid'}, field('e-piece', 'Nom du morceau', piece), field('e-size', 'Nombre de musiciens', size)),
-        field('e-score', 'Partition de référence (MusicXML ou MIDI, une partie par musicien)', scoreInput, 'Lue par le lecteur symbolique de la contribution OMR.'),
+        field('e-score', 'Partition de référence (MusicXML ou MIDI, une partie par musicien)', scoreInput),
         h('div', {class: 'ens-grid'}, field('e-tempo', 'Tempo commun (noires par minute)', tempo, 'Vide : tempo écrit dans la partition.'),
           field('e-start', 'Instant de la première note du morceau (s)', start, 'Référence temporelle commune : la même pour toutes les pistes.'))),
       h('fieldset', {class: 'stack'}, h('legend', {text: 'Membres de l’ensemble'}), cards),
@@ -182,8 +182,8 @@
         kpi(m.coverage != null ? pctTxt(m.coverage) : `${m.common_attacks}`, m.coverage != null ? `des ${m.common_attacks_expected} attaques communes analysées` : 'attaques communes'),
         kpi(`${fmt.num(m.spread_median_ms, 0)} ms`, 'écart typique entre musiciens (étendue médiane)'),
         kpi(signed(m.group_offset_ms), 'décalage commun sur la partition')),
-      h('p', {class: 'ens-conclusion', text: a.conclusion.text}),
-      refused.length ? h('p', {class: 'form-error', text: 'Pistes écartées : ' + refused.map(r => `${r.name} (${r.detail})`).join(' ; ')}) : null);
+      h('p', {class: 'ens-conclusion', text: DS.plain(a.conclusion.text)}),
+      refused.length ? h('p', {class: 'form-error', text: 'Pistes écartées : ' + refused.map(r => `${r.name} (${DS.plain(r.detail)})`).join(' ; ')}) : null);
     if (m.abstention) return [head];
     return [head, attackViewer(a, label), heatmap(a, label), memberCards(a), collectiveBilan(a, ctx), details(a)];
   }
@@ -224,7 +224,7 @@
     const next = h('button', {type: 'button', class: 'btn btn-secondary', text: 'Suivante →', onclick: () => { i = Math.min(ev.length - 1, i + 1); draw(); }});
     draw();
     return h('section', {class: 'panel stack', 'aria-labelledby': 'attaques'}, h('h2', {id: 'attaques', text: 'Attaques communes, une par une'}),
-      h('p', {class: 'hint', text: 'Les notes que la partition fait jouer au même instant par plusieurs musiciens. À gauche : en avance ; à droite : en retard. L’attaque affichée au départ est une attaque typique (étendue proche de la médiane). Une très grande étendue isolée peut venir d’une erreur du réseau sur une seule piste.'}),
+      h('p', {class: 'hint', text: 'Les notes que la partition fait jouer au même instant par plusieurs musiciens. À gauche : en avance ; à droite : en retard. L’attaque affichée au départ est une attaque typique (étendue proche de la médiane). Une très grande étendue isolée peut venir d’une erreur de mesure sur une seule piste.'}),
       caption, box, h('div', {class: 'cluster'}, prev, sel, next, h('button', {type: 'button', class: 'btn btn-quiet', text: 'Aller à la plus éloignée', onclick: () => { i = widest; draw(); }})));
   }
 
@@ -284,19 +284,18 @@
       h('div', {class: 'ens-cards'}, a.members.map((m, i) => {
         const x = b[m.key] || {}, rec = x.recommendation, focus = x.focus || {};
         const mine = m.learner && m.learner === ctx.id;
-        const neural = rec && rec.multimodal, formula = rec && rec.formula;
+        const neural = rec && rec.multimodal;
         return h('article', {class: 'panel ens-card', style: `--member:${COLORS[i]}`},
           h('h3', {}, h('span', {class: 'ens-dot', 'aria-hidden': 'true'}), m.name),
-          h('p', {}, h('strong', {text: 'Difficulté observée : '}), focus.label || '—', focus.explanation ? ` (${focus.explanation})` : ''),
+          h('p', {}, h('strong', {text: 'Difficulté observée : '}), focus.label || '—', focus.explanation ? ` (${DS.plain(focus.explanation)})` : ''),
           h('p', {}, h('strong', {text: 'Historique pédagogique : '}), x.profile ? (x.history_note || `${x.history_answers} réponses dans Pupitre.`) : 'aucun profil associé.'),
           rec ? h('p', {}, h('strong', {text: 'Exercice recommandé : '}), `${rec.title}${rec.level ? ` — niveau ${rec.level}` : ''}`) : h('p', {class: 'hint', text: 'Pas de recommandation : rien de net à travailler sur cette prise.'}),
-          rec && x.profile ? h('p', {class: 'ens-estimate'}, h('span', {text: 'Probabilité de réussite — MultimodalGRU : '}),
-            neural && neural.status === 'ok' ? h('strong', {text: pctTxt(neural.p)}) : h('span', {text: `indisponible (${(neural && neural.explanation) || 'abstention'})`}),
-            h('span', {class: 'estimate-tag', text: 'expérimental'}),
-            h('span', {class: 'fine', text: ` · formule Elo : ${formula && formula.p != null ? pctTxt(formula.p) : 'abstention (' + ((formula && formula.explanation) || 'pas assez de réponses') + ')'}`})) : null,
-          rec && x.profile && neural && neural.status === 'ok' ? h('p', {class: 'fine', text: `Sans sa piste de cette prise : ${pctTxt(neural.without_this_analysis)}. Fusion neuronale : seule la piste de ce musicien entre dans le réseau, avec son propre historique.`}) : null,
+          rec && x.profile ? h('p', {class: 'ens-estimate'}, h('span', {text: 'Probabilité de réussite : '}),
+            neural && neural.status === 'ok' ? h('strong', {text: pctTxt(neural.p)}) : h('span', {text: 'pas d’estimation pour l’instant'}),
+            h('span', {class: 'estimate-tag', text: 'expérimental'})) : null,
+          rec && x.profile && neural && neural.status === 'ok' ? h('p', {class: 'fine', text: `Sans sa piste de cette prise : ${pctTxt(neural.without_this_analysis)}. Seule la piste de ce musicien est prise en compte, avec son propre historique.`}) : null,
           rec && x.profile && neural && neural.status === 'ok' ? DS.modalityChips(neural.modalities) : null,
-          rec && !x.profile ? h('p', {class: 'hint', text: rec.explanation}) : null,
+          rec && !x.profile ? h('p', {class: 'hint', text: DS.plain(rec.explanation)}) : null,
           rec && rec.why ? h('p', {class: 'fine', text: rec.why}) : null,
           rec ? (mine || !m.learner ? h('a', {class: 'btn btn-primary', href: rec.href, text: 'Travailler cette compétence'})
             : h('p', {class: 'hint', text: `À ouvrir depuis le profil « ${(PROFILES.find(p => p.id === m.learner) || {}).name || m.name} » : l’exercice compterait sinon pour le profil actif.`})) : null);
@@ -304,19 +303,20 @@
   }
 
   function details(a) {
-    const f = a.report.formulas || {};
     return h('details', {class: 'more'}, h('summary', {text: 'Comment c’est calculé, et ce que cela ne prouve pas'}), h('div', {class: 'more-body stack'},
-      h('p', {class: 'fine', text: a.reference.clock + `. Tempo ${a.reference.tempo_bpm ?? 'écrit'}, première note à ${a.reference.start_s} s, partition ${a.reference.name}.`}),
-      h('ul', {class: 'fine'}, Object.entries(f).map(([k, v]) => h('li', {}, h('strong', {text: `${k} : `}), v))),
-      h('p', {class: 'fine', text: a.report.validation}),
-      h('p', {class: 'fine', text: 'Les passages « instables » sont la sortie la moins fiable : une erreur du réseau sur une seule piste suffit à creuser l’écart d’une attaque. Le critère « équipe synchronisée » du notebook original est recalculé ici sur une seule session : ' +
+      h('p', {class: 'fine', text: `Tous les musiciens sont placés sur la même horloge : la première note du morceau à ${a.reference.start_s} s, au même tempo (${a.reference.tempo_bpm ?? 'celui de la partition'}) ; partition ${a.reference.name}.`}),
+      h('ul', {class: 'fine'}, h('li', {text: 'Attaque commune : des notes que la partition fait jouer au même instant par plusieurs musiciens.'}),
+        h('li', {text: 'Étendue : l’écart entre le musicien le plus en avance et le plus en retard sur une attaque.'}),
+        h('li', {text: 'Écart entre deux musiciens : la différence de leurs décalages sur une même attaque.'})),
+      h('p', {class: 'fine', text: 'Expérimental : sur des enregistrements de musiciens, l’analyse retrouve chaque note à environ 25 ms près en moyenne. Le bilan collectif est un calcul direct sur ces mesures ; il n’a pas encore été vérifié sur des ensembles d’élèves.'}),
+      h('p', {class: 'fine', text: 'Les passages « instables » sont les moins fiables : une erreur de mesure sur une seule piste suffit à creuser l’écart d’une attaque. Musiciens synchronisés deux à deux sur cette prise : ' +
         (a.metrics.team_criterion_pairs || []).map(p => `${p.pair.split('|').map(k => (a.members.find(m => m.key === k) || {}).name || k).join(' / ')} : ${p.synchronised ? 'oui' : 'non'} (écart des médianes ${fmt.num(p.median_gap_ms, 0)} ms)`).join(' ; ') + '.'}),
-      h('p', {class: 'fine', text: `Réseau de coordination ${(a.model_sha256 || '').slice(0, 12)} · format ${a.schema} · ${a.report.effect}`})));
+      h('p', {class: 'fine', text: a.report.effect})));
   }
 
   function method(st) {
     return h('details', {class: 'more', style: 'margin-top:32px'}, h('summary', {text: 'Ce que vaut cette analyse'}), h('div', {class: 'more-body'},
-      h('p', {class: 'fine', text: st.validation}),
-      h('p', {class: 'fine', text: 'Pas de chant, de piano ou de guitare polyphoniques, pas d’orchestre sur une seule piste, pas de séparation automatique des sources, pas de vidéo : le réseau n’a entendu que des pistes séparées de cordes, bois et cuivres.'})));
+      h('p', {class: 'fine', text: 'Expérimental : sur des enregistrements de musiciens, l’analyse retrouve chaque note à environ 25 ms près en moyenne. Le bilan collectif est un calcul direct sur ces mesures ; il n’a pas encore été vérifié sur des ensembles d’élèves.'}),
+      h('p', {class: 'fine', text: 'Pas de chant, de piano ou de guitare polyphoniques, pas d’orchestre sur une seule piste, pas de séparation automatique des sources, pas de vidéo : l’analyse ne connaît que des pistes séparées de cordes, bois et cuivres.'})));
   }
 })(window.DS);

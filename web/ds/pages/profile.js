@@ -15,7 +15,7 @@
     const real = others.filter(x => !DS.isTest(x)), tests = others.filter(DS.isTest);
     const remove = async () => {
       const ok = await DS.confirmDialog({title: `Supprimer le profil « ${l.name} » ?`, danger: true, typed: l.name, confirm: 'Supprimer définitivement',
-        body: [`Toutes les réponses (${fmt.plural(p.totals.answers, 'réponse', 'réponses')}) et les séances de ce profil seront effacées du serveur. Aucune sauvegarde n’est conservée.`, 'Si tu veux garder une trace, exporte tes données avant.']});
+        body: [`Toutes les réponses (${fmt.plural(p.totals.answers, 'réponse', 'réponses')}) et les séances de ce profil seront effacées de cet ordinateur. Aucune sauvegarde n’est conservée.`, 'Si tu veux garder une trace, exporte tes données avant.']});
       if (!ok) return;
       try { await api.deleteLearner(l.id); DS.store.clear(); DS.toast('Profil supprimé.'); await DS.reload(); } catch (e) { DS.toast(`Suppression impossible : ${DS.tu(e.message)}`); }
     };
@@ -27,13 +27,13 @@
         h('p', {class: 'muted', style: 'margin:8px 0 12px', text: '« Système » suit le réglage de ton appareil. Ton choix est gardé dans ce navigateur, pour tous les profils.'}),
         h('div', {style: 'max-width:420px'}, DS.themeChoice())),
       h('section', {class: 'section'}, h('h2', {text: 'Ce qu’est un profil'}),
-        h('p', {text: 'Un profil sépare ta progression de celle des autres personnes qui utilisent cet appareil. Ce n’est pas un compte : il n’y a pas de mot de passe, et n’importe qui ouvrant DÉCLIC ici peut choisir ton profil. Tes données restent sur le serveur de ce poste.'})),
+        h('p', {text: 'Un profil sépare ta progression de celle des autres personnes qui utilisent cet appareil. Ce n’est pas un compte : il n’y a pas de mot de passe, et n’importe qui ouvrant DÉCLIC ici peut choisir ton profil. Tes données restent sur cet ordinateur.'})),
       h('section', {class: 'section'}, h('h2', {text: 'Changer de profil'}),
         real.length ? profileRows(real) : others.length ? null : h('p', {class: 'muted', text: 'Aucun autre profil sur cet appareil.'}),
         tests.length ? h('details', {class: 'more', style: 'margin-top:12px'}, h('summary', {text: `Profils de test (${tests.length})`}), h('div', {class: 'more-body'}, profileRows(tests))) : null,
         h('div', {class: 'actions', style: 'margin-top:12px'}, h('button', {type: 'button', class: 'btn btn-secondary', onclick: () => DS.newProfileDialog()}, icon('plus'), 'Créer un profil'))),
       h('section', {class: 'section'}, h('h2', {text: 'Exporter tes données'}),
-        h('p', {text: 'Un fichier JSON avec tes réponses, tes séances et tes niveaux, lisible hors de DÉCLIC.'}),
+        h('p', {text: 'Un fichier avec tes réponses, tes séances et tes niveaux, lisible hors de DÉCLIC (format JSON).'}),
         h('div', {class: 'actions', style: 'margin-top:12px'}, h('a', {class: 'btn btn-secondary', href: api.exportUrl(l.id), download: `declic-${l.name.replace(/[^\w-]+/g, '_')}.json`}, icon('download'), 'Télécharger l’export'))),
       h('section', {class: 'section'}, h('h2', {text: 'Supprimer ce profil'}),
         h('p', {text: 'Efface définitivement toutes les données de ce profil. Pense à exporter avant.'}),
