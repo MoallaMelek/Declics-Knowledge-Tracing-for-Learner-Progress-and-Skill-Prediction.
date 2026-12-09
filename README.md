@@ -216,7 +216,7 @@ npm ci; npx playwright install chromium; npm run test:browser         # scénari
 État de la version officielle : **760 tests Python réussis, 1 ignoré**. Empreintes SHA-256 des poids et résultats scientifiques inchangées par la
 refonte ; parcours complet vérifié dans un navigateur sur une base de test isolée (séance avec estimation avant réponse,
 correction, bilan, analyses individuelle et collective, Laboratoire et visionneuse de figures, thèmes clair et sombre).
-La CI GitHub relance la suite Python et les scénarios Chromium à chaque envoi.
+La CI GitHub relance la suite Python (verte) et les scénarios Chromium à chaque envoi ; ces scénarios navigateur attendent encore l’ancienne navigation d’avant Pupitre et sont signalés en échec tant qu’ils ne sont pas mis à jour (voir les limites).
 
 ## Limites connues et pistes
 
@@ -225,6 +225,7 @@ La CI GitHub relance la suite Python et les scénarios Chromium à chaque envoi.
 - Le réseau de coordination n’a été validé que sur des enregistrements de musiciens (URMP), pas sur des prises d’élèves ;
   pas de piano, de voix ni de polyphonie ; la lecture optique d’une image de partition n’est pas disponible.
 - Le bilan collectif est un calcul explicite sur les mesures, pas un modèle entraîné sur des ensembles d’élèves.
+- Les scénarios navigateur Playwright (`tests/browser/`) n’ont pas été mis à jour depuis la refonte de la navigation (décembre 2026) : ils vérifient encore l’ancienne barre « Accueil · Séance · Parcours · Exercices · Laboratoire ». L’application a été vérifiée dans un navigateur par d’autres moyens ; ces scénarios restent à réécrire.
 - Pistes : collecte multi-apprenants avec consentement, réentraînement et calibration sur données réelles, évaluation
   prospective des prédictions affichées, extension des instruments couverts par la coordination.
 
