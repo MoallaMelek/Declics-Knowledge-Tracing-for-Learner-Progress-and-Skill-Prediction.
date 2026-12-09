@@ -9,6 +9,8 @@ from axis7 import scientific_integration as science,selected_dl as selected
 from axis7.server import app
 
 def test_original_control_runs_without_touching_learner_profiles():
+    if not science.coordination_status().get('executable',False):
+        pytest.skip('colleague coordination assets absent (outside git)')
     assert science.coordination_status()['strict_checkpoints']==6
     before=science.sha(science.ROOT/'runtime/learning.sqlite')
     result=science.control_inference()
