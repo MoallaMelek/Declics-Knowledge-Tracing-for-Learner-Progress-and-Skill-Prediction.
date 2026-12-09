@@ -261,3 +261,12 @@ dialog.fig-viewer img { display: block; width: 100%; height: auto; max-height: c
 /* formulaires d'analyse : chaque musicien est une « piste » de console */
 .ens-member { border-radius: var(--r-l); background: var(--surface); }
 .coord-form .field, .ens-grid .field { margin-top: var(--s3); }
+/* correctifs mobiles */
+.mode-card { padding-top: 116px; justify-content: flex-start; min-height: 0; }
+.mode-icon { left: clamp(24px, 3vw, 36px); right: auto; top: 26px; }
+.mode-card::before { left: 120px; }
+@media (max-width: 520px) {
+  .next-up .btn-big, .next-up-body .btn-primary { font-size: var(--t-md); padding-inline: 18px; min-height: 54px; }
+  .mode-card { padding-top: 104px; }
+  .mode-icon { width: 60px; height: 60px; border-radius: 18px; }
+}
