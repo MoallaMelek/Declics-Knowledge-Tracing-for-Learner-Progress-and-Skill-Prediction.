@@ -1,0 +1,165 @@
+{
+  "status": "complete",
+  "provenance": "comparison of saved artifacts; no training",
+  "source": "Yousician",
+  "time_field": "days_since_signup; relative days, not invented session-index intervals",
+  "active_day_intervals": {
+    "count": 11597,
+    "min": 1,
+    "max": 25,
+    "median": 1.0
+  },
+  "runs": [
+    {
+      "condition": "gru",
+      "seed": 42,
+      "validation_MAE": 0.09612823908548038,
+      "test_MAE": 0.09086131702187931,
+      "test_RMSE": 0.13377871522674806,
+      "trainable_parameters": 12781,
+      "epochs": 8,
+      "historical_validation_MAE": 0.09612823859720358,
+      "historical_test_MAE": 0.09086131657655726,
+      "abs_difference_test": 4.453220570077576e-10,
+      "abs_difference_validation": 4.88276793997322e-10
+    },
+    {
+      "condition": "past_gaps",
+      "seed": 42,
+      "validation_MAE": 0.09610177741335316,
+      "test_MAE": 0.09064288521613711,
+      "test_RMSE": 0.1334596007590175,
+      "trainable_parameters": 12781,
+      "epochs": 8,
+      "historical_validation_MAE": 0.09610177811089142,
+      "historical_test_MAE": 0.0906428852846482,
+      "abs_difference_test": 6.851108569350117e-11,
+      "abs_difference_validation": 6.975382632612437e-10
+    },
+    {
+      "condition": "gru",
+      "seed": 17,
+      "validation_MAE": 0.09769152159048383,
+      "test_MAE": 0.08744913112031112,
+      "test_RMSE": 0.1275455886947931,
+      "trainable_parameters": 12781,
+      "epochs": 8,
+      "historical_validation_MAE": 0.09769152152220818,
+      "historical_test_MAE": 0.08744913105035262,
+      "abs_difference_test": 6.99584973284928e-11,
+      "abs_difference_validation": 6.82756490233416e-11
+    },
+    {
+      "condition": "past_gaps",
+      "seed": 17,
+      "validation_MAE": 0.09765418771257516,
+      "test_MAE": 0.08730353495246018,
+      "test_RMSE": 0.12788390249370088,
+      "trainable_parameters": 12781,
+      "epochs": 8,
+      "historical_validation_MAE": 0.09765418774671297,
+      "historical_test_MAE": 0.08730353456768841,
+      "abs_difference_test": 3.847717700011799e-10,
+      "abs_difference_validation": 3.4137817572776896e-11
+    },
+    {
+      "condition": "gru",
+      "seed": 83,
+      "validation_MAE": 0.09429378998061838,
+      "test_MAE": 0.09472265071140007,
+      "test_RMSE": 0.14229500564623554,
+      "trainable_parameters": 12781,
+      "epochs": 8,
+      "historical_validation_MAE": 0.09429379021876479,
+      "historical_test_MAE": 0.09472264980247293,
+      "abs_difference_test": 9.08927141884952e-10,
+      "abs_difference_validation": 2.381464053735627e-10
+    },
+    {
+      "condition": "past_gaps",
+      "seed": 83,
+      "validation_MAE": 0.09438951490404399,
+      "test_MAE": 0.09497183319017334,
+      "test_RMSE": 0.14227034472858718,
+      "trainable_parameters": 12781,
+      "epochs": 8,
+      "historical_validation_MAE": 0.09438951466589758,
+      "historical_test_MAE": 0.09497183322513209,
+      "abs_difference_test": 3.495874423276035e-11,
+      "abs_difference_validation": 2.381464053735627e-10
+    }
+  ],
+  "test_MAE_by_condition": {
+    "gru": {
+      "mean": 0.09101103295119684,
+      "sd": 0.003639070342148835,
+      "min": 0.08744913112031112,
+      "max": 0.09472265071140007
+    },
+    "past_gaps": {
+      "mean": 0.0909727511195902,
+      "sd": 0.0038447767297106316,
+      "min": 0.08730353495246018,
+      "max": 0.09497183319017334
+    }
+  },
+  "paired_by_seed": [
+    {
+      "seed": 17,
+      "past_gaps_minus_gru_test_MAE": -0.00014559616785093932
+    },
+    {
+      "seed": 42,
+      "past_gaps_minus_gru_test_MAE": -0.00021843180574220022
+    },
+    {
+      "seed": 83,
+      "past_gaps_minus_gru_test_MAE": 0.0002491824787732716
+    }
+  ],
+  "mean_paired_difference": -3.828183160662265e-05,
+  "max_abs_difference_with_historical_phase7": 9.08927141884952e-10,
+  "historical_best_non_neural_controls": [
+    {
+      "seed": 42,
+      "best_control": "boosted_trees",
+      "control_test_MAE": 0.09057768399482294
+    },
+    {
+      "seed": 17,
+      "best_control": "historical_frequency",
+      "control_test_MAE": 0.08535028839044753
+    },
+    {
+      "seed": 83,
+      "best_control": "boosted_trees",
+      "control_test_MAE": 0.09496022521752892
+    }
+  ],
+  "historical_means": {
+    "neural": 0.09088968988493651,
+    "neural_sd": 0.0037157101743536896,
+    "control": 0.09029606586759979
+  },
+  "causality_checks": [
+    {
+      "seed": 42,
+      "future_timestamp_and_label_mutation_test": "passed"
+    },
+    {
+      "seed": 17,
+      "future_timestamp_and_label_mutation_test": "passed"
+    },
+    {
+      "seed": 83,
+      "future_timestamp_and_label_mutation_test": "passed"
+    }
+  ],
+  "Violin_AR_calendar_gaps_available": false,
+  "reading": [
+    "past_gaps adds log1p(days since the previous active day) to an existing input channel: same number of trainable parameters",
+    "The new runs reproduce the historical Phase 7 values up to floating-point noise",
+    "The gap feature changes test MAE by at most 0.00025 across seeds, with changing sign: no demonstrated benefit",
+    "No calendar interval exists for Violin AR, so no time-aware claim is made there"
+  ]
+}

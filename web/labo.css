@@ -80,6 +80,13 @@ details.deep .fine { margin-top: var(--s3); }
 .label { flex: none; padding: var(--s1) var(--s3); border-radius: var(--radius); background: var(--paper); font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
 .label-warn { background: var(--forecast-wash); color: var(--forecast-text); }
 
+/* Scope these constraints to the new scientific contribution controls. */
+#integration { min-width: 0; }
+#integration .archive-list { grid-template-columns: minmax(0, 1fr); }
+#integration .archive-list > li, #integration .archive-list > li > div { min-width: 0; max-width: 100%; }
+#integration .btn, #integration .label { max-width: 100%; white-space: normal; }
+#coordination-control audio { max-width: 100%; }
+
 @media (max-width: 900px) {
   .lab-head, .limits-grid { grid-template-columns: 1fr; }
   .route { grid-template-columns: 1fr 1fr; }
@@ -89,4 +96,7 @@ details.deep .fine { margin-top: var(--s3); }
   .route { grid-template-columns: 1fr; }
   .archive-list li { flex-direction: column; }
 }
+
+/* Mobile : un libellé de bouton long passe à la ligne au lieu de faire défiler toute la page (présentation seule). */
+@media (max-width: 560px) { .wrap a.btn { max-width: 100%; white-space: normal; height: auto; } }
 .reliability-box { max-width: 340px; }

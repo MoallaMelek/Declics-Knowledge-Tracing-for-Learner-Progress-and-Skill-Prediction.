@@ -1,0 +1,39 @@
+{
+  "source": "real SingPAD",
+  "archive_sha256": "9e87e3ccb4bbc6e90a571a28a989168f0c7e49a332c633de328e5c5660773b64",
+  "cache_sha256": "8bcaefc9c645c497a2c1ce79a412fa3a9dd4f193713c1b4d23e754b3a4ef302d",
+  "learners": 1042,
+  "existing_chronology_audit": {
+    "recordings": 19892,
+    "exact_duplicates_excluded": 0,
+    "note_labels": 1081876,
+    "unit": "entire recording; equal timestamps hidden together",
+    "timezone": "source local time, unspecified; never converted to UTC",
+    "single_group_learners_excluded": 32,
+    "chronology": {
+      "learners": 1042,
+      "time_groups": 18328,
+      "chronological_inversions": 0,
+      "duplicate_time_groups": 0
+    }
+  },
+  "seeds": [
+    42,
+    17,
+    83
+  ],
+  "representation": "Historical Phase7 9 causal numeric features, unchanged; ordinal concept remains an explicit limitation",
+  "target": "Next atomic recording-time concept success probability; exact weighted successes/failures, no fraction binarization",
+  "epochs_max": 8,
+  "batch_size": 1024,
+  "threads": 2,
+  "max_tabm_fits": 4,
+  "max_ml_fits": 18,
+  "wall_limit_seconds": 3600,
+  "selection": "Compare two official configs on seed42 validation only; frozen chosen config used for seeds17 and83; minimum validation log loss per fit",
+  "comparison": "ML same9 features/splits/targets. Historical GRU also uses cross-concept sequence/item inputs: task/split matched but input representation differs; no equal-information architecture claim",
+  "independent_real_test": "Unavailable. All learner outcomes belong to a historically consulted benchmark; no external validation claim",
+  "no_future_features": true,
+  "no_latent_competency_labels": true,
+  "module_sha256": "09339cf759bd87f9ec77be50ee93f62c1b2682b7d5a940733304915fd33d0095"
+}

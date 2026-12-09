@@ -1,0 +1,19 @@
+{
+  "source": "yousician",
+  "source_time": "verified days_since_signup, aggregated by active signup day",
+  "conditions": [
+    "gru",
+    "past_gaps"
+  ],
+  "seeds": [
+    42,
+    17,
+    83
+  ],
+  "epochs": 8,
+  "implementation": "unchanged axis7.phase7_research.train_representation",
+  "purpose": "New reproduction of historical no-gap versus past-gap experiment; no promotion or overwrite",
+  "target": "next active day observed fraction of successful evaluated events",
+  "archive_sha256": "9e4b6fe3d11381de02d197fe6dbd84676d6e48e25d9d0d364bb43d0a400dc52e",
+  "selection": "minimum validation loss, test not used"
+}

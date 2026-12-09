@@ -1,0 +1,52 @@
+[
+  [
+    "PASS",
+    "1 nouvel utilisateur: aucun profil -> invite a creer, creation, etat nouveau",
+    "creation OK, CTA evaluation initiale"
+  ],
+  [
+    "PASS",
+    "2 apprenant existant: reprise proposee, donnees reelles",
+    "Reprendre (5 / 6), 373 reponses"
+  ],
+  [
+    "PASS",
+    "3 bibliotheque: recherche, filtre, fiche, lancement cible",
+    "/web/seance.html?exercise=echo&level=1"
+  ],
+  [
+    "PASS",
+    "4 reprise: une seance active reprend a la bonne question",
+    "6 / 6 atteint"
+  ],
+  [
+    "PASS",
+    "5 changement de profil: aucune donnee de l ancien profil, requete obsolete ignoree, onglet synchronise",
+    "OK + sync entre onglets"
+  ],
+  [
+    "PASS",
+    "6 predictions: retour pedagogique d abord, O08 en detail optionnel, jamais appele reseau",
+    "feedback pedagogique observe, aucune mention NN affirmative"
+  ],
+  [
+    "PASS",
+    "7 donnees insuffisantes: abstention honnete",
+    "etats vides OK"
+  ],
+  [
+    "PASS",
+    "8 laboratoire: vue technique, retour a l espace apprenant, routes anciennes",
+    "retour OK, / -> /"
+  ],
+  [
+    "PASS",
+    "9 mobile 390: navigation basse, pas de debordement, cibles tactiles",
+    "OK"
+  ],
+  [
+    "PASS",
+    "10 robustesse: erreur serveur, profil inexistant, hors-ligne, doubles clics",
+    "500 -> reessayer OK; profil fantome -> choix; hors-ligne sans crash"
+  ]
+]

@@ -1,0 +1,27 @@
+// Real browser, real prepared files, real trained checkpoints. No illustrative model values.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),out=path.resolve(root,'../evidence/browser');fs.mkdirSync(out,{recursive:true});
+const base=process.env.DECLIC_MM_BASE||'http://127.0.0.1:8793';
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.DECLIC_CHROME||undefined});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[],checks=[];
+page.on('pageerror',e=>errors.push(e.message));
+const check=(name)=>{checks.push({name,passed:true});console.log('PASS',name);};
+await page.goto(base+'/web/multimodal.html');await page.locator('#forecast .mm-value').filter({hasText:/0\./}).waitFor({timeout:30000});
+assert.equal(await page.locator('#learner option').count(),11);check('11 real participant choices');
+assert.match(await page.locator('#overview').innerText(),/88/);assert.match(await page.locator('#overview').innerText(),/66/);check('all decoded audio and genuine transitions shown');
+assert.equal(await page.locator('#history-table tbody tr').count(),3);assert.match(await page.locator('#gru-trace').innerText(),/12 dimensions/);check('three past trials and actual trained GRU trace');
+assert.equal(await page.locator('#revealed').innerText(),'');await page.locator('#reveal').click();await page.locator('#revealed strong').waitFor();assert.match(await page.locator('#revealed').innerText(),/T4 réel/);check('outcome revealed separately after real forecast');
+await page.locator('#cutoff').fill('1');await page.locator('#cutoff').dispatchEvent('change');await page.waitForFunction(()=>document.querySelectorAll('#history-table tbody tr').length===1);await page.waitForFunction(()=>!document.querySelector('#reveal').disabled);assert.equal(await page.locator('#revealed').innerText(),'');check('history cutoff discards future observations and reveal state');
+await page.selectOption('#information','HC');await page.waitForFunction(()=>document.querySelector('#forecast').innerText.includes('Abstention'));assert.match(await page.locator('#gru-trace').innerText(),/Aucune activation/);check('missing coordination cannot display a fake prediction or GRU activation');
+await page.selectOption('#information','HS');await page.waitForFunction(()=>document.querySelector('#forecast').innerText.includes('GRU-HS-s42'));check('real HS checkpoint available with explicit reference metadata scope');
+await page.selectOption('#learner','P007');await page.selectOption('#condition','2D');await page.waitForFunction(()=>document.querySelector('#selection-status').textContent.includes('P007 · 2D')&&!document.querySelector('#reveal').disabled);assert.match(await page.locator('#audio-title').innerText(),/P007_T1_2D/);check('participant/condition/audio associations update together');
+const audio=await page.locator('#audio').getAttribute('src'),score=await page.locator('#score-link').getAttribute('href');assert.equal((await page.request.get(base+audio)).status(),200);assert.equal((await page.request.get(base+score)).status(),200);check('matching real WAV and original PDF served');
+assert.equal(await page.locator('#results tbody tr').count(),12);assert.match(await page.locator('#results').innerText(),/last-observed/);check('all baselines and DL seeds retained, including stronger persistence control');
+await page.screenshot({path:path.join(out,'multimodal-desktop.png'),fullPage:true});
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(out,'multimodal-mobile.png'),fullPage:true});
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));check('mobile page fits viewport with internal table/activation scrolling');
+await page.goto(base+'/web/labo.html');assert.equal(await page.locator('a[href="/web/multimodal.html"]').count(),1);assert((await page.locator('a[href*="living.html"]').count())>0);check('existing laboratory preserved with new entry');
+await page.goto(base+'/web/living.html');assert.equal((await page.request.get(base+'/web/seance.html')).status(),200);check('historical replay and learner session remain accessible');
+assert.deepEqual(errors,[]);check('no browser JavaScript errors');fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({base,checks,errors},null,2));await browser.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});

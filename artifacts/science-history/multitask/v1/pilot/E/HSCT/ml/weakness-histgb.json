@@ -1,0 +1,253 @@
+{
+  "metrics": {
+    "weakness": {
+      "precision_micro": 0.5192307692307693,
+      "recall_micro": 0.5625,
+      "f1_micro": 0.54,
+      "f1_macro_labels": 0.5442453205894067,
+      "pr_auc_macro": 0.5647280002429805,
+      "n_defined_pr_auc": 3,
+      "per_skill": [
+        {
+          "log_loss": 0.10237125503603331,
+          "brier": 0.026471024563392648,
+          "roc_auc": 0.9850543478260869,
+          "pr_auc_average_precision": 0.8507326007326007,
+          "balanced_accuracy": 0.8695652173913043,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1": 0.8,
+          "accuracy": 0.97,
+          "ece": 0.02288686476908606,
+          "reliability": [
+            {
+              "low": 0.0,
+              "n": 83,
+              "success_rate": 0.0,
+              "probability": 0.002907815039863447
+            },
+            {
+              "low": 0.1,
+              "n": 1,
+              "success_rate": 0.0,
+              "probability": 0.11666119805173383
+            },
+            {
+              "low": 0.2,
+              "n": 4,
+              "success_rate": 0.25,
+              "probability": 0.23322777933971778
+            },
+            {
+              "low": 0.3,
+              "n": 3,
+              "success_rate": 0.3333333333333333,
+              "probability": 0.33400178318096857
+            },
+            {
+              "low": 0.4,
+              "n": 2,
+              "success_rate": 0.0,
+              "probability": 0.4225734072262691
+            },
+            {
+              "low": 0.8,
+              "n": 1,
+              "success_rate": 1.0,
+              "probability": 0.8608752375058666
+            },
+            {
+              "low": 0.9,
+              "n": 6,
+              "success_rate": 0.8333333333333334,
+              "probability": 0.9795518035695833
+            }
+          ],
+          "positive_count": 8,
+          "n": 100,
+          "both_classes_present": true,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              91,
+              1
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        {
+          "log_loss": 0.5882711038615533,
+          "brier": 0.18364615397148756,
+          "roc_auc": 0.3516260162601626,
+          "pr_auc_average_precision": 0.1440152392157331,
+          "balanced_accuracy": 0.4884823848238482,
+          "precision": 0.15384615384615385,
+          "recall": 0.1111111111111111,
+          "f1": 0.12903225806451613,
+          "accuracy": 0.73,
+          "ece": 0.15524091346114635,
+          "reliability": [
+            {
+              "low": 0.0,
+              "n": 21,
+              "success_rate": 0.3333333333333333,
+              "probability": 0.06651331141258339
+            },
+            {
+              "low": 0.1,
+              "n": 35,
+              "success_rate": 0.17142857142857143,
+              "probability": 0.15091153075290498
+            },
+            {
+              "low": 0.2,
+              "n": 21,
+              "success_rate": 0.14285714285714285,
+              "probability": 0.23789695685497073
+            },
+            {
+              "low": 0.3,
+              "n": 14,
+              "success_rate": 0.14285714285714285,
+              "probability": 0.3347052542716168
+            },
+            {
+              "low": 0.4,
+              "n": 6,
+              "success_rate": 0.0,
+              "probability": 0.442988817632689
+            },
+            {
+              "low": 0.5,
+              "n": 1,
+              "success_rate": 0.0,
+              "probability": 0.5965391696264054
+            },
+            {
+              "low": 0.6,
+              "n": 2,
+              "success_rate": 0.0,
+              "probability": 0.6332963664754999
+            }
+          ],
+          "positive_count": 18,
+          "n": 100,
+          "both_classes_present": true,
+          "threshold": 0.35,
+          "confusion": [
+            [
+              71,
+              11
+            ],
+            [
+              16,
+              2
+            ]
+          ]
+        },
+        {
+          "log_loss": 0.341186223553273,
+          "brier": 0.11117875473236177,
+          "roc_auc": 0.8892773892773893,
+          "pr_auc_average_precision": 0.6994361607806079,
+          "balanced_accuracy": 0.8484848484848485,
+          "precision": 0.59375,
+          "recall": 0.8636363636363636,
+          "f1": 0.7037037037037037,
+          "accuracy": 0.84,
+          "ece": 0.08225545449593057,
+          "reliability": [
+            {
+              "low": 0.0,
+              "n": 55,
+              "success_rate": 0.03636363636363636,
+              "probability": 0.021987464696817064
+            },
+            {
+              "low": 0.1,
+              "n": 13,
+              "success_rate": 0.07692307692307693,
+              "probability": 0.13679200185992094
+            },
+            {
+              "low": 0.2,
+              "n": 8,
+              "success_rate": 0.625,
+              "probability": 0.2281721795634175
+            },
+            {
+              "low": 0.3,
+              "n": 7,
+              "success_rate": 0.42857142857142855,
+              "probability": 0.3413478311504473
+            },
+            {
+              "low": 0.4,
+              "n": 5,
+              "success_rate": 0.6,
+              "probability": 0.4519501554806597
+            },
+            {
+              "low": 0.5,
+              "n": 2,
+              "success_rate": 0.5,
+              "probability": 0.5404770888455689
+            },
+            {
+              "low": 0.6,
+              "n": 5,
+              "success_rate": 0.4,
+              "probability": 0.6408514813126762
+            },
+            {
+              "low": 0.7,
+              "n": 2,
+              "success_rate": 1.0,
+              "probability": 0.7348488758358388
+            },
+            {
+              "low": 0.8,
+              "n": 1,
+              "success_rate": 1.0,
+              "probability": 0.8327097665029087
+            },
+            {
+              "low": 0.9,
+              "n": 2,
+              "success_rate": 1.0,
+              "probability": 0.9258405251885704
+            }
+          ],
+          "positive_count": 22,
+          "n": 100,
+          "both_classes_present": true,
+          "threshold": 0.2,
+          "confusion": [
+            [
+              65,
+              13
+            ],
+            [
+              3,
+              19
+            ]
+          ]
+        }
+      ],
+      "top1_weakest": 0.61
+    }
+  },
+  "thresholds": {
+    "weakness": [
+      0.5,
+      0.35,
+      0.2
+    ]
+  },
+  "task": "weakness",
+  "family": "histgb",
+  "seconds": 28.044094899960328
+}

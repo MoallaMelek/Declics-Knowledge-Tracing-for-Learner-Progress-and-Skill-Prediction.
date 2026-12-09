@@ -1,6 +1,3 @@
 @echo off
-rem Double-click to start DECLIC and open the home page in the default browser.
-rem The PowerShell execution policy is relaxed for this one process only.
-cd /d "%~dp0"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Launch.ps1" -Open %*
-if errorlevel 1 pause
+rem Former entry point: it used to start the previous application (Launch.ps1). It now starts the final version.
+call "%~dp0Lancer VERSION FINALE.cmd" %*

@@ -1,0 +1,10 @@
+{
+  "frozen_utc": "2026-12-07T17:27:32Z",
+  "scope": "Additional practical control across BOTH allowed representations, not a new architecture or fit",
+  "fresh_populations": "Reuse only already-authorized new1000 confirmations; do not generate another population",
+  "code_sha256": "352a78e94f54ac046334f15d4a03df3d455f371fd08e884c5ee90a82f769ae36",
+  "rule": "For each favourable regime/task select minimum VALIDATION MAE among all12 new ML fits (2representations x3families x2configs) plus3 pre-existing ordered ML controls; ties by path",
+  "fresh_population_existed_at_declaration": false,
+  "uncertainty": "Paired learner bootstrap5000, seed1917, Bonferroni across all favourable regime/task cells. Mean per-seed errors, not averaged forecasts.",
+  "primary_unchanged": "Original matched-representation contrasts stay intact. Final strongest-ML claim requires upper paired CI below0 in this separate family."
+}

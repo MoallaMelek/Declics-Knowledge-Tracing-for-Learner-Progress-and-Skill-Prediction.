@@ -17,6 +17,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -28,6 +29,9 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from . import dl_shadow
+from . import coaching
+from . import multimodal_predictor as mmp
 from . import learning_catalog as cat
 from . import learning_model as lm
 from .data import ROOT
@@ -85,7 +89,25 @@ def connect(write=False):
         correct INTEGER, score REAL, result TEXT, response_ms INTEGER, replays INTEGER, invalid_attempts INTEGER NOT NULL DEFAULT 0,
         UNIQUE(session, seq));
       CREATE INDEX IF NOT EXISTS items_learner ON items(learner, answered_at);
+      CREATE TABLE IF NOT EXISTS dl_predictions(item_id TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+        learner TEXT NOT NULL, computed_at TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, reason TEXT,
+        item_key TEXT, p REAL, p_min REAL, p_max REAL, members TEXT, history_n INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS dl_predictions_learner ON dl_predictions(learner);
+      CREATE TABLE IF NOT EXISTS coordination_analyses(id TEXT PRIMARY KEY,
+        learner TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE, created_at TEXT NOT NULL, instrument TEXT NOT NULL,
+        piece TEXT NOT NULL, attempt INTEGER NOT NULL, reference_sha256 TEXT NOT NULL, reference TEXT NOT NULL,
+        audio TEXT NOT NULL, notes TEXT NOT NULL, summary TEXT NOT NULL, model_sha256 TEXT NOT NULL, schema TEXT NOT NULL);
+      CREATE INDEX IF NOT EXISTS coordination_learner ON coordination_analyses(learner, created_at);
+      CREATE TABLE IF NOT EXISTS fusion_reports(analysis_id TEXT PRIMARY KEY REFERENCES coordination_analyses(id) ON DELETE CASCADE,
+        learner TEXT NOT NULL, computed_at TEXT NOT NULL, cutoff TEXT NOT NULL, version TEXT NOT NULL, report TEXT NOT NULL);
     ''')
+    # Whether the neural estimate was on screen before the answer (exposed vs unexposed observations).
+    conn.execute('''CREATE TABLE IF NOT EXISTS mm_predictions(item_id TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+        learner TEXT NOT NULL, computed_at TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, reason TEXT, p REAL,
+        members TEXT, modalities TEXT, latency_ms REAL, history_n INTEGER NOT NULL, shown_before INTEGER)''')
+    if 'shown_before' not in {r[1] for r in conn.execute('PRAGMA table_info(dl_predictions)')}:
+        conn.execute('ALTER TABLE dl_predictions ADD COLUMN shown_before INTEGER')
+        conn.commit()
     try:
         if write:
             conn.execute('BEGIN IMMEDIATE')
@@ -128,6 +150,7 @@ class Answer(Strict):
     response: dict
     response_ms: int | None = Field(default=None, ge=0, le=3_600_000)
     replays: int = Field(default=0, ge=0, le=50)
+    estimate_shown: bool | None = None
 
 
 # ---------------------------------------------------------------- helpers
@@ -157,7 +180,7 @@ def _history(conn, learner_id, before=None):
         out.append({'id': r['id'], 'session': r['session'], 'exercise': r['exercise'], 'level': r['level'], 'skill': r['skill'],
                     'correct': bool(r['correct']), 'score': r['score'], 'answered_at': r['answered_at'], 'created_at': r['created_at'],
                     'cents': (served.get('detail') or {}).get('cents'), 'result': json.loads(r['result']) if r['result'] else None,
-                    'prediction': json.loads(r['prediction']), 'response_ms': r['response_ms']})
+                    'prediction': json.loads(r['prediction']), 'response_ms': r['response_ms'], 'served': served})
     return out
 
 
@@ -189,12 +212,19 @@ def mastery(history):
                 entry['status'] = 'mesure'
             elif items:
                 c = cat.chance(ex['id'], lv['level'])
+                entry['required'] = cat.mastery_min(window, c)   # correct answers needed out of W (9/10 with 2 choices)
                 first = next((items[i - 1]['answered_at'] for i in range(window, len(items) + 1) if _meets(items[i - window:i], window, c)), None)
                 entry['mastered_at'] = first
                 entry['status'] = 'maitrise' if _meets(items[-window:], window, c) else 'a_consolider' if first else 'en_cours'
                 recent = items[-window:]
                 entry['recent'] = {'count': len(recent), 'successes': sum(h['correct'] for h in recent)}
             out[(ex['id'], lv['level'])] = entry
+        # Levels are ordered by difficulty: mastering a level validates every easier level of the
+        # same exercise, even one never practised (you do not have to go back and redo it).
+        top = max((lv['level'] for lv in ex['levels'] if out[(ex['id'], lv['level'])]['status'] == 'maitrise'), default=None)
+        for lv in ex['levels']:
+            e = out[(ex['id'], lv['level'])]
+            e['covered_by'] = top if top is not None and lv['level'] < top and e['status'] != 'maitrise' else None
     return out
 
 
@@ -234,7 +264,7 @@ def frontier(history, m=None):
         if ex['mastery_window'] is None:
             continue
         levels = [lv['level'] for lv in ex['levels']]
-        level = next((l for l in levels if m[(ex['id'], l)]['status'] != 'maitrise'), None)
+        level = next((l for l in levels if m[(ex['id'], l)]['status'] != 'maitrise' and not m[(ex['id'], l)].get('covered_by')), None)
         placed = None
         reference = threshold and threshold['placement_cents']
         if ex['id'] == 'hauteur-comparaison' and reference:
@@ -266,7 +296,10 @@ def plan_session(history, kind, exercise=None, level=None, now=None):
             raise HTTPException(422, 'Exercice ou niveau inconnu.')
         if exercise == 'hauteur-seuil':
             return [{'exercise': exercise, 'level': 1, 'count': 12, 'reason': 'Mesure choisie dans la bibliothèque'}]
-        return [{'exercise': exercise, 'level': level, 'count': 4 if exercise in SLOW else 8, 'reason': 'Exercice choisi dans la bibliothèque'}]
+        # One chosen session holds exactly the answers the mastery rule looks at: a perfect session
+        # can validate the level by itself.
+        return [{'exercise': exercise, 'level': level, 'count': cat.EXERCISE_BY_ID[exercise]['mastery_window'],
+                 'reason': 'Exercice choisi dans la bibliothèque'}]
     m = mastery(history)
     f = frontier(history, m)
     last_seen = {}
@@ -347,6 +380,76 @@ def _item_public(row, include_result=False):
     return out
 
 
+def _neural_before(conn, item_id):
+    """The stored pre-answer estimate of one item and the sentence shown above the question."""
+    row = conn.execute('SELECT * FROM dl_predictions WHERE item_id=?', (item_id,)).fetchone()
+    if row is None:
+        return {'status': 'missing', 'before': coaching.before_text(None, 0, dl_shadow.MIN_HISTORY)}
+    out = dl_shadow.public(row)
+    out['history_n'] = row['history_n']
+    out['computed_at'] = row['computed_at']
+    out['before'] = coaching.before_text(out, row['history_n'], dl_shadow.MIN_HISTORY)
+    return out
+
+
+# ---------------------------------------------------------------- primary experimental estimate (MultimodalGRU, Elo fallback)
+DECISION_POLICY = {
+    'decisions': 'règles pédagogiques (prérequis, frontière, maîtrise) ; estimations de référence : formule Elo',
+    'multimodal_decisions': False,
+    'reason': ('MultimodalGRU est la prédiction principale affichée, mais il ne pilote pas les décisions : sur l’historique réel '
+               'disponible (365 réponses communes), sa perte logarithmique est 0,639 contre 0,514 pour Elo (IC 95 % de la '
+               'différence [+0,047 ; +0,207]) et il surestime fortement certains exercices. Voir artifacts/multimodal-gru/replay-real-history.json.'),
+    'switch': 'DECLIC_DECISION_ENGINE=multimodal est refusé tant que cette évaluation n’est pas favorable ; rien à annuler pour revenir à Elo.',
+}
+
+
+def mm_analyses(conn, learner_id):
+    """The learner's OWN GraphNet results: individual analyses, and only their own track in collective ones."""
+    out = [{'id': r['id'], 'at': r['created_at'], 'offsets': [n['offset_ms'] for n in json.loads(r['notes'])], 'source': 'individuelle'}
+           for r in conn.execute('SELECT id, created_at, notes FROM coordination_analyses WHERE learner=?', (learner_id,))]
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ensemble_analyses'").fetchone():
+        for r in conn.execute('SELECT id, created_at, members FROM ensemble_analyses'):
+            for m in json.loads(r['members']):
+                if m.get('learner') == learner_id:
+                    out.append({'id': f"{r['id']}:{m['key']}", 'at': r['created_at'], 'offsets': [n['offset_ms'] for n in m['notes']],
+                                'source': 'collective (ta piste seulement)'})
+    return out
+
+
+def _record_mm(item_id, learner_id, exercise, level, skill, created, served):
+    try:
+        with connect() as conn:
+            history = _history(conn, learner_id, before=created)
+            analyses = mm_analyses(conn, learner_id)
+        e = mmp.estimate(history, {'exercise': exercise, 'level': level, 'skill': skill, 'created_at': created, 'served': served}, analyses)
+        with connect(write=True) as conn:
+            conn.execute('INSERT OR IGNORE INTO mm_predictions(item_id,learner,computed_at,model,status,reason,p,members,modalities,latency_ms,history_n) '
+                         'VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+                         (item_id, learner_id, _iso(_now()), e['model'], e['status'], e['reason'], e['p'],
+                          json.dumps(e['members']) if e['members'] else None, json.dumps(e['modalities'], ensure_ascii=False) if e['modalities'] else None,
+                          e['latency_ms'], e['history_n']))
+    except Exception:
+        logging.getLogger(__name__).warning('Estimation MultimodalGRU non enregistrée', exc_info=True)
+
+
+def _primary(conn, item_row):
+    """What is shown before the answer: MultimodalGRU when it answered, else the Elo formula (explicit fallback)."""
+    mm = conn.execute('SELECT * FROM mm_predictions WHERE item_id=?', (item_row['id'],)).fetchone()
+    if mm and mm['status'] == 'ok':
+        mods = json.loads(mm['modalities']) if mm['modalities'] else None
+        return {'status': 'ok', 'p': mm['p'], 'source': 'multimodal', 'model': mm['model'], 'members': json.loads(mm['members']),
+                'modalities': mods, 'latency_ms': mm['latency_ms'], 'history_n': mm['history_n'],
+                'before': {'state': 'ok', 'title': 'Probabilité de réussite — MultimodalGRU', 'text': f"Chance estimée de réussite : {coaching.pct(mm['p'])}", 'p': mm['p']}}
+    elo = json.loads(item_row['prediction'])
+    why = mmp.REASONS.get(mm['reason']) if mm else 'Estimation du réseau non enregistrée.'
+    if elo.get('status') == 'ok':
+        return {'status': 'ok', 'p': elo['p'], 'source': 'elo', 'model': elo.get('model'), 'fallback_reason': why,
+                'before': {'state': 'ok', 'title': 'Probabilité de réussite — formule Elo (repli)', 'text': f"Chance estimée de réussite : {coaching.pct(elo['p'])}",
+                           'p': elo['p'], 'detail': f'Le réseau ne répond pas ici : {why}'}}
+    return {'status': 'abstained', 'p': None, 'source': None, 'fallback_reason': why,
+            'before': {'state': 'building', 'text': 'Ton profil d’apprentissage se construit.', 'detail': 'Aucun modèle ne peut encore estimer cette question.'}}
+
+
 def _progress_of(conn, session):
     total = sum(b['count'] for b in session['plan'])
     answered = conn.execute('SELECT COUNT(*) FROM items WHERE session=? AND answered_at IS NOT NULL', (session['id'],)).fetchone()[0]
@@ -359,7 +462,7 @@ def _session_public(conn, s):
     blocks = [dict(b, title=cat.EXERCISE_BY_ID[b['exercise']]['title'], skill=cat.EXERCISE_BY_ID[b['exercise']]['skill']) for b in s['plan']]
     return {'id': s['id'], 'learner': s['learner'], 'kind': s['kind'], 'status': s['status'], 'created_at': s['created_at'],
             'finished_at': s['finished_at'], 'plan': blocks, 'progress': _progress_of(conn, s),
-            'current_item': _item_public(current) if current else None}
+            'current_item': (_item_public(current) | {'neural': _neural_before(conn, current['id']), 'primary': _primary(conn, current)}) if current else None}
 
 
 # ---------------------------------------------------------------- endpoints
@@ -367,7 +470,7 @@ def _session_public(conn, s):
 def catalog():
     return {'schema': SCHEMA, 'skills': cat.SKILLS, 'exercises': [cat.card(e) for e in cat.EXERCISES],
             'references': cat.REFERENCES, 'prerequisites': {k: [{'exercise': e, 'level': l} for e, l in v] for k, v in PREREQUISITES.items()},
-            'mastery_rule': "Un niveau est maîtrisé quand, sur les W dernières réponses à ce niveau, au moins 80 % sont justes ET ce score est très improbable au hasard (test binomial, p < 0,05). W = 10 pour les exercices à choix, 6 pour clavier et tapotement.",
+            'mastery_rule': "Un niveau est maîtrisé quand, sur les W dernières réponses à ce niveau, au moins 80 % sont justes ET ce score est très improbable au hasard (test binomial, p < 0,05). W = 10 pour les exercices à choix, 6 pour clavier et tapotement ; une séance choisie dans la bibliothèque compte exactement W questions. Maîtriser un niveau valide aussi les niveaux plus faciles du même exercice.",
             'teacher_approved': False}
 
 
@@ -415,6 +518,7 @@ def delete_learner(learner_id: str):
 
 @router.post('/learners/{learner_id}/sessions')
 def start_session(learner_id: str, body: NewSession):
+    dl_shadow.warm(); mmp.warm()  # background load: the first question never waits for PyTorch
     with connect(write=True) as conn:
         _learner(conn, learner_id)
         active = conn.execute("SELECT * FROM sessions WHERE learner=? AND status='active' ORDER BY created_at DESC", (learner_id,)).fetchall()
@@ -441,6 +545,10 @@ def get_session(session_id: str):
         return _session_public(conn, _session(conn, session_id))
 
 
+class _Raced(Exception):
+    pass
+
+
 @router.post('/sessions/{session_id}/next')
 def next_item(session_id: str):
     with connect(write=True) as conn:
@@ -451,35 +559,86 @@ def next_item(session_id: str):
             raise HTTPException(409, 'Cette séance a été interrompue ; commencez-en une nouvelle.')
         open_item = conn.execute('SELECT * FROM items WHERE session=? AND answered_at IS NULL ORDER BY seq LIMIT 1', (session_id,)).fetchone()
         if open_item:
-            return {'status': 'item', 'item': _item_public(open_item), 'progress': _progress_of(conn, s)}
-        seq = conn.execute('SELECT COUNT(*) FROM items WHERE session=?', (session_id,)).fetchone()[0]
-        index, block, _ = _block_of(s['plan'], seq)
-        if block is None:
-            return {'status': 'complete', 'progress': _progress_of(conn, s)}
-        exercise, level = block['exercise'], block['level']
-        ex = cat.EXERCISE_BY_ID[exercise]
-        cents = None
-        if exercise == 'hauteur-seuil':
-            prior = conn.execute('SELECT served, correct FROM items WHERE session=? AND exercise=? AND answered_at IS NOT NULL ORDER BY seq',
-                                 (session_id, exercise)).fetchall()
-            trials = [(json.loads(r['served'])['detail']['cents'], bool(r['correct'])) for r in prior]
-            cents = cat.staircase_threshold(trials)['next_cents'] if trials else 200.0
-        seed = random.SystemRandom().randrange(2 ** 31)
-        served, answer = cat.generate(exercise, level, random.Random(seed), cents=cents)
-        created = _iso(_now())
-        history = _history(conn, s['learner'])
-        try:
-            prediction = lm.predict(history, ex['skill'], exercise, level, cents)
-        except Exception as exc:  # the item stays usable; the failure is recorded, never replaced by a value
-            prediction = {'status': 'error', 'reason': 'reference_model_error', 'detail': type(exc).__name__, 'model': lm.MODEL_ID}
-        prediction['created_at'] = created
-        served = {**served, 'block': index, 'block_reason': block['reason']}
-        iid = 'item-' + uuid.uuid4().hex[:16]
-        conn.execute('INSERT INTO items(id,session,learner,seq,block,exercise,level,skill,created_at,served,answer,prediction) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
-                     (iid, session_id, s['learner'], seq, index, exercise, level, ex['skill'], created,
-                      json.dumps(served, ensure_ascii=False), json.dumps(answer), json.dumps(prediction)))
-        row = conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone()
-        return {'status': 'item', 'item': _item_public(row), 'progress': _progress_of(conn, s)}
+            pending = None
+            if not conn.execute('SELECT 1 FROM dl_predictions WHERE item_id=?', (open_item['id'],)).fetchone():
+                # Estimate never stored (crash between the two steps): compute it now from the same strictly earlier answers.
+                cents_open = (json.loads(open_item['served']).get('detail') or {}).get('cents')
+                pending = (open_item['id'], s['learner'], _history(conn, s['learner'], before=open_item['created_at']), open_item['exercise'],
+                           open_item['level'], open_item['skill'], cents_open, open_item['created_at'])
+            response = {'status': 'item', 'item': _item_public(open_item), 'progress': _progress_of(conn, s)}
+            iid = open_item['id']
+    if open_item:
+        if pending:
+            _record_neural(*pending)
+        with connect() as conn:
+            has_mm = conn.execute('SELECT 1 FROM mm_predictions WHERE item_id=?', (iid,)).fetchone()
+        if not has_mm:
+            _record_mm(iid, s['learner'], open_item['exercise'], open_item['level'], open_item['skill'], open_item['created_at'],
+                       json.loads(open_item['served']))
+        with connect() as conn:
+            response['item']['neural'] = _neural_before(conn, iid)
+            response['item']['primary'] = _primary(conn, conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone())
+        return response
+    try:
+        with connect(write=True) as conn:
+            s = _session(conn, session_id)
+            if s['status'] != 'active' or conn.execute('SELECT 1 FROM items WHERE session=? AND answered_at IS NULL', (session_id,)).fetchone():
+                raise _Raced  # another request changed the session between the two transactions
+            seq = conn.execute('SELECT COUNT(*) FROM items WHERE session=?', (session_id,)).fetchone()[0]
+            index, block, _ = _block_of(s['plan'], seq)
+            if block is None:
+                return {'status': 'complete', 'progress': _progress_of(conn, s)}
+            exercise, level = block['exercise'], block['level']
+            ex = cat.EXERCISE_BY_ID[exercise]
+            cents = None
+            if exercise == 'hauteur-seuil':
+                prior = conn.execute('SELECT served, correct FROM items WHERE session=? AND exercise=? AND answered_at IS NOT NULL ORDER BY seq',
+                                     (session_id, exercise)).fetchall()
+                trials = [(json.loads(r['served'])['detail']['cents'], bool(r['correct'])) for r in prior]
+                cents = cat.staircase_threshold(trials)['next_cents'] if trials else 200.0
+            seed = random.SystemRandom().randrange(2 ** 31)
+            served, answer = cat.generate(exercise, level, random.Random(seed), cents=cents)
+            created = _iso(_now())
+            history = _history(conn, s['learner'])
+            try:
+                prediction = lm.predict(history, ex['skill'], exercise, level, cents)
+            except Exception as exc:  # the item stays usable; the failure is recorded, never replaced by a value
+                prediction = {'status': 'error', 'reason': 'reference_model_error', 'detail': type(exc).__name__, 'model': lm.MODEL_ID}
+            prediction['created_at'] = created
+            served = {**served, 'block': index, 'block_reason': block['reason']}
+            iid = 'item-' + uuid.uuid4().hex[:16]
+            conn.execute('INSERT INTO items(id,session,learner,seq,block,exercise,level,skill,created_at,served,answer,prediction) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                         (iid, session_id, s['learner'], seq, index, exercise, level, ex['skill'], created,
+                          json.dumps(served, ensure_ascii=False), json.dumps(answer), json.dumps(prediction)))
+            row = conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone()
+            response = {'status': 'item', 'item': _item_public(row), 'progress': _progress_of(conn, s)}
+    except _Raced:
+        return next_item(session_id)
+    # Experimental neural estimate, outside the transaction: it can never block or change the question.
+    # It is stored once (INSERT OR IGNORE on the item id) and then only read: a reload shows the same figure.
+    _record_neural(iid, s['learner'], history, exercise, level, ex['skill'], cents, created)
+    _record_mm(iid, s['learner'], exercise, level, ex['skill'], created, served)
+    with connect() as conn:
+        response['item']['neural'] = _neural_before(conn, iid)
+        response['item']['primary'] = _primary(conn, conn.execute('SELECT * FROM items WHERE id=?', (iid,)).fetchone())
+    return response
+
+
+def _record_neural(item_id, learner_id, history, exercise, level, skill, cents, created):
+    try:
+        e = dl_shadow.estimate(history, exercise, level, skill, cents, created, wait=True)
+        with connect(write=True) as conn:
+            conn.execute('INSERT OR IGNORE INTO dl_predictions(item_id,learner,computed_at,model,status,reason,item_key,'
+                         'p,p_min,p_max,members,history_n) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+                         (item_id, learner_id, _iso(_now()), e['model'], e['status'], e['reason'], e['item_key'],
+                          e['p'], e['p_min'], e['p_max'], json.dumps(e['members']) if e['members'] else None,
+                          e['history_n']))
+    except Exception:
+        logging.getLogger(__name__).warning('Estimation neuronale non enregistrée', exc_info=True)
+
+
+def _neural_of(conn, item_id):
+    return dl_shadow.public(conn.execute('SELECT * FROM dl_predictions WHERE item_id=?', (item_id,)).fetchone())
 
 
 @router.post('/items/{item_id}/answer')
@@ -492,7 +651,8 @@ def answer_item(item_id: str, body: Answer):
         stored_response = json.dumps(body.response, sort_keys=True)
         if row['answered_at']:
             if row['response'] == stored_response:
-                return {'idempotent': True, 'item': _item_public(row, include_result=True), 'result': json.loads(row['result']), 'progress': _progress_of(conn, s)}
+                return {'idempotent': True, 'item': _item_public(row, include_result=True), 'result': json.loads(row['result']), 'progress': _progress_of(conn, s),
+                        'neural': _neural_of(conn, item_id)}
             raise HTTPException(409, 'Cette question a déjà reçu une réponse ; elle ne peut pas être modifiée.')
         if s['status'] != 'active':
             raise HTTPException(409, 'Cette séance est terminée ou a été interrompue.')
@@ -507,6 +667,14 @@ def answer_item(item_id: str, body: Answer):
         created = datetime.fromisoformat(row['created_at'])
         if answered <= created:  # a prediction must strictly precede its outcome
             answered = created + timedelta(microseconds=1)
+        primary = _primary(conn, row)
+        shown = bool(body.estimate_shown) and primary['status'] == 'ok'
+        # The EnhancedGRU estimate is no longer displayed: recorded as unexposed. The displayed one (MultimodalGRU) carries the flag.
+        conn.execute('UPDATE dl_predictions SET shown_before=0 WHERE item_id=? AND shown_before IS NULL', (item_id,))
+        conn.execute('UPDATE mm_predictions SET shown_before=? WHERE item_id=? AND shown_before IS NULL', (int(shown and primary['source'] == 'multimodal'), item_id))
+        same = [h['correct'] for h in _history(conn, row['learner']) if h['exercise'] == row['exercise']]
+        result['coach'] = coaching.message(item_id, result['correct'], primary, shown, same)
+        result['coach']['source'] = primary['source']
         prediction = json.loads(row['prediction'])
         result['prediction'] = {'status': prediction['status'], 'p': prediction.get('p'), 'baseline': prediction.get('baseline'),
                                 'n_skill': prediction.get('n_skill'), 'needed': prediction.get('needed')}
@@ -518,7 +686,8 @@ def answer_item(item_id: str, body: Answer):
         if progress['answered'] >= progress['total']:
             conn.execute("UPDATE sessions SET status='terminee', finished_at=? WHERE id=?", (_iso(answered), s['id']))
             progress['complete'] = True
-        return {'idempotent': False, 'item': _item_public(row, include_result=True), 'result': result, 'progress': progress}
+        return {'idempotent': False, 'item': _item_public(row, include_result=True), 'result': result, 'progress': progress,
+                'neural': _neural_of(conn, item_id), 'primary': _primary(conn, row)}
 
 
 @router.post('/sessions/{session_id}/finish')
@@ -531,12 +700,34 @@ def finish_session(session_id: str):
     return session_summary(session_id)
 
 
+def newly_mastered(history, session_id):
+    """(exercise, level) whose criterion became met through an answer of this session and still held at its last answer.
+
+    Only answers given up to the end of the session are read, so a summary never changes afterwards."""
+    mine = [i for i, h in enumerate(history) if h['session'] == session_id]
+    if not mine:
+        return []
+    past = history[:mine[-1] + 1]
+    out = []
+    for ex in cat.EXERCISES:
+        window = ex['mastery_window']
+        if window is None:
+            continue
+        for lv in ex['levels']:
+            items = [h for h in past if h['exercise'] == ex['id'] and h['level'] == lv['level']]
+            c = cat.chance(ex['id'], lv['level'])
+            held = [_meets(items[max(0, i - window):i], window, c) for i in range(len(items) + 1)]
+            if held[-1] and any(items[i - 1]['session'] == session_id and held[i] and not held[i - 1]
+                                for i in range(1, len(items) + 1)):
+                out.append((ex['id'], lv['level']))
+    return out
+
+
 @router.get('/sessions/{session_id}/summary')
 def session_summary(session_id: str):
     with connect() as conn:
         s = _session(conn, session_id)
         rows = conn.execute('SELECT * FROM items WHERE session=? ORDER BY seq', (session_id,)).fetchall()
-        history_before = _history(conn, s['learner'], before=s['created_at'])
         history_all = _history(conn, s['learner'])
     answered = [r for r in rows if r['answered_at']]
     by_block = []
@@ -544,9 +735,7 @@ def session_summary(session_id: str):
         mine = [r for r in answered if r['block'] == i]
         by_block.append({'exercise': b['exercise'], 'title': cat.EXERCISE_BY_ID[b['exercise']]['title'], 'level': b['level'],
                          'reason': b['reason'], 'answered': len(mine), 'planned': b['count'], 'correct': sum(r['correct'] for r in mine)})
-    before, after = mastery(history_before), mastery(history_all)
-    newly = [{'exercise': e, 'title': cat.EXERCISE_BY_ID[e]['title'], 'level': l} for (e, l), v in after.items()
-             if v['status'] == 'maitrise' and before[(e, l)]['status'] != 'maitrise']
+    newly = [{'exercise': e, 'title': cat.EXERCISE_BY_ID[e]['title'], 'level': l} for e, l in newly_mastered(history_all, session_id)]
     predictions = []
     for r in answered:
         p = json.loads(r['prediction'])
@@ -678,6 +867,19 @@ def progress(learner_id: str):
     }
 
 
+@router.get('/learners/{learner_id}/timeline')
+def timeline(learner_id: str):
+    """Read-only list of answered items in time order, for the learner's own charts.
+
+    Presentation data only: nothing is computed from it on the server and nothing is written."""
+    with connect() as conn:
+        _learner(conn, learner_id)
+        history = _history(conn, learner_id)
+    return {'thresholds': {'strength_above_chance': STRENGTH_ABOVE_CHANCE, 'weakness_above_chance': WEAKNESS_ABOVE_CHANCE},
+            'attempts': [{'session': h['session'], 'exercise': h['exercise'], 'level': h['level'],
+                          'correct': h['correct'], 'at': h['answered_at']} for h in history]}
+
+
 def neural_compatibility():
     """Why the trained O08 networks abstain on DÉCLIC learner data (checked against the registry)."""
     try:
@@ -696,11 +898,103 @@ def neural_compatibility():
     return out
 
 
+@router.get('/learners/{learner_id}/neural')
+def neural_view(learner_id: str):
+    """The experimental network on this learner: what it announced before each answer, and what happened."""
+    dl_shadow.warm()
+    with connect() as conn:
+        _learner(conn, learner_id)
+        rows = conn.execute('''SELECT d.*, i.exercise, i.level, i.skill, i.correct, i.answered_at, i.prediction
+                                 FROM dl_predictions d JOIN items i ON i.id = d.item_id
+                                WHERE d.learner=? ORDER BY d.computed_at''', (learner_id,)).fetchall()
+    abstentions, paired, recent = {}, [], []
+    for r in rows:
+        if r['status'] != 'ok':
+            abstentions[r['reason']] = abstentions.get(r['reason'], 0) + 1
+            continue
+        reference = json.loads(r['prediction'])
+        elo = reference.get('p') if reference.get('status') == 'ok' else None
+        # Only forecasts written strictly before the answer count.
+        answered = r['answered_at'] is not None and r['computed_at'] < r['answered_at']
+        entry = {'exercise': r['exercise'], 'level': r['level'], 'skill': r['skill'], 'neural': r['p'], 'reference': elo,
+                 'correct': bool(r['correct']) if answered else None, 'at': r['computed_at']}
+        recent.append(entry)
+        if answered and elo is not None:
+            paired.append((int(r['correct']), r['p'], elo))
+    comparison = None
+    if paired:
+        eps = 1e-6
+        def log_loss(index):
+            return -sum(math.log(max(row[index], eps)) if row[0] else math.log(max(1 - row[index], eps)) for row in paired) / len(paired)
+        def brier(index):
+            return sum((row[index] - row[0]) ** 2 for row in paired) / len(paired)
+        # A loss on a handful of questions is noise: the interface shows it from 30 on.
+        comparison = {'n': len(paired), 'minimum': 30, 'observed_success': sum(r[0] for r in paired) / len(paired),
+                      'neural': {'log_loss': log_loss(1), 'brier': brier(1)}, 'reference': {'log_loss': log_loss(2), 'brier': brier(2)},
+                      'note': 'Un seul apprenant : ces chiffres décrivent son historique, ils ne valident aucun modèle.'}
+    return {'model': dl_shadow.model_card(), 'forecasts': sum(r['status'] == 'ok' for r in rows),
+            'abstentions': [{'reason': k, 'label': dl_shadow.REASONS.get(k, k), 'count': v} for k, v in sorted(abstentions.items())],
+            'comparison': comparison, 'recent': recent[-12:][::-1]}
+
+
+@router.get('/learners/{learner_id}/multimodal')
+def multimodal_view(learner_id: str):
+    """The primary experimental estimate on this learner: MultimodalGRU announced before each answer vs Elo, same questions."""
+    mmp.warm()
+    with connect() as conn:
+        _learner(conn, learner_id)
+        rows = conn.execute('''SELECT m.*, i.exercise, i.level, i.correct, i.answered_at, i.prediction FROM mm_predictions m
+                               JOIN items i ON i.id=m.item_id WHERE m.learner=? ORDER BY m.computed_at''', (learner_id,)).fetchall()
+    paired, recent, abst = [], [], {}
+    for r in rows:
+        if r['status'] != 'ok':
+            abst[r['reason']] = abst.get(r['reason'], 0) + 1; continue
+        ref = json.loads(r['prediction']); elo = ref.get('p') if ref.get('status') == 'ok' else None
+        answered = r['answered_at'] is not None and r['computed_at'] < r['answered_at']
+        mods = json.loads(r['modalities']) if r['modalities'] else {}
+        recent.append({'exercise': r['exercise'], 'level': r['level'], 'multimodal': r['p'], 'reference': elo,
+                       'correct': bool(r['correct']) if answered else None, 'shown': r['shown_before'],
+                       'coordination': bool((mods.get('coordination') or {}).get('available')), 'at': r['computed_at']})
+        if answered and elo is not None:
+            paired.append((int(r['correct']), r['p'], elo))
+    eps = 1e-6
+    ll = lambda i: -sum(math.log(max(x[i], eps)) if x[0] else math.log(max(1 - x[i], eps)) for x in paired) / len(paired)
+    comparison = {'n': len(paired), 'minimum': 30, 'multimodal': {'log_loss': ll(1)}, 'reference': {'log_loss': ll(2)}} if paired else None
+    return {'model': mmp.card(), 'policy': DECISION_POLICY, 'forecasts': len(recent), 'comparison': comparison,
+            'abstentions': [{'reason': k, 'label': mmp.REASONS.get(k, k), 'count': v} for k, v in abst.items()], 'recent': recent[-12:][::-1]}
+
+
+@router.get('/models')
+def models():
+    replay = ROOT / 'artifacts' / 'multimodal-gru' / 'replay-real-history.json'
+    repro = ROOT / 'artifacts' / 'multimodal-gru' / 'reproduction.json'
+    load = lambda f: json.loads(f.read_text(encoding='utf-8')) if f.is_file() else None
+    import csv
+    art = ROOT / 'artifacts' / 'multimodal-gru'
+    rows = lambda f: list(csv.DictReader(open(art / f, encoding='utf-8'))) if (art / f).is_file() else []
+    return {'primary': mmp.card(), 'reference': dl_shadow.model_card(), 'decision_policy': DECISION_POLICY,
+            'kaggle_reproduction': load(repro), 'real_history_replay': load(replay),
+            'benchmark': {'metrics': load(art / 'metrics.json'), 'paired_bootstrap': rows('paired_bootstrap.csv'),
+                          'recent_answer_sensitivity': rows('recent_answer_sensitivity_summary.csv'), 'conclusion': (art / 'conclusion.md').read_text(encoding='utf-8') if (art / 'conclusion.md').is_file() else None,
+                          'figures': sorted(f.name for f in (ROOT / 'web' / 'assets' / 'multimodal-gru').glob('*.png'))}}
+
+
 @router.get('/learners/{learner_id}/export')
 def export(learner_id: str):
     with connect() as conn:
         learner = _learner(conn, learner_id)
         history = _history(conn, learner_id)
+        multimodal = {r['item_id']: {'model': r['model'], 'status': r['status'], 'reason': r['reason'], 'p': r['p'], 'computed_at': r['computed_at'],
+                                     'shown_before': r['shown_before'], 'modalities': json.loads(r['modalities']) if r['modalities'] else None}
+                      for r in conn.execute('SELECT * FROM mm_predictions WHERE learner=?', (learner_id,))}
+        neural = {r['item_id']: dl_shadow.public(r) | {'item_key': r['item_key'], 'computed_at': r['computed_at']}
+                  for r in conn.execute('SELECT * FROM dl_predictions WHERE learner=?', (learner_id,))}
+        takes = [{'time': r['created_at'], 'instrument': r['instrument'], 'piece': r['piece'], 'attempt': r['attempt'],
+                  'reference_sha256': r['reference_sha256'], 'audio_sha256': json.loads(r['audio'])['sha256'],
+                  'features': json.loads(r['summary']), 'model_sha256': r['model_sha256'], 'provenance': r['schema']}
+                 for r in conn.execute('SELECT * FROM coordination_analyses WHERE learner=? ORDER BY created_at', (learner_id,))]
+        fusion = [json.loads(r['report']) for r in
+                  conn.execute('SELECT report FROM fusion_reports WHERE learner=? ORDER BY cutoff', (learner_id,))]
     vocab = [s['id'] for s in cat.SKILLS]
     items = sorted({f"{h['exercise']}@{h['level']}" for h in history})
     rows = [{'learner': learner_id, 'time': h['answered_at'], 'exercise': f"{h['exercise']}@{h['level']}",
@@ -708,9 +1002,13 @@ def export(learner_id: str):
     check = encode_check(rows, vocab, items)
     return {'schema': 'declic-learner-export-v1', 'learner': {'id': learner_id, 'name': learner['name']},
             'skill_vocabulary': vocab, 'item_vocabulary': items,
-            'attempts': [{k: h[k] for k in ('exercise', 'level', 'skill', 'correct', 'score', 'answered_at', 'created_at', 'response_ms')} | {'prediction': h['prediction']} for h in history],
-            'o08_prepared_rows': rows, 'encode_check': check,
-            'limitations': ["Format compatible avec l’encodeur O08 (cloud_training.encode) ; aucun réseau n’est entraîné sur ces compétences.",
+            'attempts': [{k: h[k] for k in ('exercise', 'level', 'skill', 'correct', 'score', 'answered_at', 'created_at', 'response_ms')} | {'prediction': h['prediction'], 'neural_shadow': neural.get(h['id']), 'multimodal': multimodal.get(h['id'])} for h in history],
+            'o08_prepared_rows': rows, 'encode_check': check, 'neural_model': dl_shadow.model_card(),
+            'coordination_features': {'status': 'enregistrées, non utilisées par un modèle de progression : aucune validation longitudinale',
+                                      'takes': takes},
+            'fusion_reports': {'status': 'bilans croisés par règles explicites (declic-fusion-v1), sans effet sur la maîtrise ni les séances',
+                               'reports': fusion},
+            'limitations': ["Format compatible avec l’encodeur O08 (cloud_training.encode). Le réseau expérimental n’a appris que sur des apprenants simulés ; il n’influence ni les séances ni les conseils.",
                             'Un seul apprenant ne suffit pas à entraîner ni à valider un réseau : il faut de nombreux apprenants et une partition par apprenant.']}
 
 

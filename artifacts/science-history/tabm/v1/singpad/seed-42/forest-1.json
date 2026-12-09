@@ -1,0 +1,87 @@
+{
+  "name": "forest",
+  "config": 1,
+  "validation": {
+    "concept_group_targets": 55506,
+    "label_weight": 132333.0,
+    "mae": 0.254953708630758,
+    "rmse": 0.31643637151829646,
+    "log_loss": 0.524949794758725,
+    "brier": 0.17178067827599713,
+    "mae_note": 0.3456280917820967,
+    "roc_auc": 0.643153028103064,
+    "pr_auc": 0.8384741224623129,
+    "calibration": [
+      {
+        "lower": 0.0,
+        "label_weight": 2.0,
+        "prediction": 0.051714085558920625,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.1,
+        "label_weight": 85.0,
+        "prediction": 0.16469389525025663,
+        "observed": 0.17647058823529413
+      },
+      {
+        "lower": 0.2,
+        "label_weight": 482.0,
+        "prediction": 0.2625495183641714,
+        "observed": 0.3755186721991701
+      },
+      {
+        "lower": 0.3,
+        "label_weight": 1647.0,
+        "prediction": 0.3586137545246229,
+        "observed": 0.4238008500303582
+      },
+      {
+        "lower": 0.4,
+        "label_weight": 4764.0,
+        "prediction": 0.45755302038321083,
+        "observed": 0.5451301427371956
+      },
+      {
+        "lower": 0.5,
+        "label_weight": 11305.0,
+        "prediction": 0.557300195899757,
+        "observed": 0.6187527642636002
+      },
+      {
+        "lower": 0.6,
+        "label_weight": 24119.0,
+        "prediction": 0.6543848920548818,
+        "observed": 0.7087773124922261
+      },
+      {
+        "lower": 0.7,
+        "label_weight": 38620.0,
+        "prediction": 0.7528087791046292,
+        "observed": 0.7844640082858623
+      },
+      {
+        "lower": 0.8,
+        "label_weight": 40629.0,
+        "prediction": 0.846578708133196,
+        "observed": 0.8377513598661055
+      },
+      {
+        "lower": 0.9,
+        "label_weight": 10680.0,
+        "prediction": 0.9259163256530974,
+        "observed": 0.878183520599251
+      }
+    ],
+    "precision": 0.780212679393393,
+    "recall": 0.9655165605409941,
+    "f1": 0.8630298965797183,
+    "balanced_accuracy": 0.5389313584327498,
+    "threshold": 0.5,
+    "ece": 0.035361542439549365
+  },
+  "seconds": 63.36750870000105,
+  "checkpoint_sha256": "6032355d95000471428341cd11f387cb046bda49e7c5800a7d05900bc6369759",
+  "checkpoint_bytes": 59908443,
+  "path": "artifacts\\tabm\\v1\\singpad\\seed-42\\forest-1.json"
+}

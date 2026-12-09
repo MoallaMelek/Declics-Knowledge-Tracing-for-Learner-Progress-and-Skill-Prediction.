@@ -1,0 +1,33 @@
+{
+  "frozen_utc": "2026-12-07T03:16:49Z",
+  "parent_protocol_sha256": "7e85e0c1a2138f17deb11a28ea98acd0ab690b356fceb383da91457ce4c1c5a6",
+  "parent_code_sha256": {
+    "__init__.py": "01dbd756ee047dfe38c6261b6e729f30f0a2d0ca53278e2f349ba270f58f3982",
+    "catalog.py": "0e0b533cc62003bafd2420acbe6010dcfb5319dfb6503949cba3a9949e2c6e44",
+    "generator.py": "49ad88cd37fbbf0b4a9420dbbddf4341cb376ca20640c067160974f342f534f4",
+    "features.py": "c7af063e0f1d1e5dc3be185059bf646b0a6b7ba30f48efc1b6624df322bff304",
+    "models.py": "b60405b00be12ccf8c9a48c71736e782a24b894844ff25186dd491551d0ceee3",
+    "experiment.py": "601d734a455f9e8d9620785c317626d58257fd02dd4e90ff84f33c1485b4a245",
+    "extensions.py": "a85d7c098f8177bbb52cd4ebabf9be5eac05938cde002a997c475ca10e96f971"
+  },
+  "code_sha256": {
+    "__init__.py": "01dbd756ee047dfe38c6261b6e729f30f0a2d0ca53278e2f349ba270f58f3982",
+    "catalog.py": "0e0b533cc62003bafd2420acbe6010dcfb5319dfb6503949cba3a9949e2c6e44",
+    "generator.py": "49ad88cd37fbbf0b4a9420dbbddf4341cb376ca20640c067160974f342f534f4",
+    "features.py": "18a51c3ff8625d86e886a21042c9a2334cea770138bde4e9ffe9324100884aa3",
+    "models.py": "b60405b00be12ccf8c9a48c71736e782a24b894844ff25186dd491551d0ceee3",
+    "experiment.py": "a855b0af49da918881c819b20fecc36674029a362d0756e97652762edc1d8d08",
+    "extensions.py": "a85d7c098f8177bbb52cd4ebabf9be5eac05938cde002a997c475ca10e96f971"
+  },
+  "reason": "Correct order-ablation identifiability before running this ablation: permute older complete records, preserve latest observation, recompute cumulative counts in permuted order. No generator, core non-shuffled features, hyperparameters or targets changed. Core A/B results have been observed; correction responds to code inspection, not test performance.",
+  "affected_experiments": [
+    "shuffled only"
+  ],
+  "unaffected": [
+    "all unshuffled core cells",
+    "all generation",
+    "learning curves",
+    "ordinary history truncation"
+  ],
+  "order_ablation_interpretation": "Order among older events, conditioning on identical most-recent outcome; cumulative counts no longer identify original temporal rank."
+}

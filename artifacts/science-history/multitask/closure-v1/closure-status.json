@@ -1,0 +1,9 @@
+{
+  "decision": "retain competency specialist; stop MT expansion",
+  "architecture_corrections": 0,
+  "new_model_fits": 0,
+  "independent_confirmation_executed": false,
+  "csv_rows": 104,
+  "validation_protocol_sha256": "AEDEF43A5474376C0D38959820D3416C21F475223D5D7B3C8B856BAFEB4EC035",
+  "report_sha256": "33D21AAB082DDDD146887AD5D9E414E876692571543C7F086571CB78BC7BF702"
+}

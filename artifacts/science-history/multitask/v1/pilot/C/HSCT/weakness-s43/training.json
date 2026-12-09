@@ -1,0 +1,539 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "performance": 0.997152699248478,
+        "success": 1.0060366731805863,
+        "skills": 1.2182513452265173,
+        "weakness": 0.9988683048496309
+      },
+      "validation": {
+        "performance": 0.830260694026947,
+        "success": 0.7218805551528931,
+        "skills": 1.3322255611419678,
+        "weakness": 0.8861894607543945
+      },
+      "selection_score": 0.22154736518859863,
+      "preclip_gradient_norm_mean": 0.039158308440271544,
+      "preclip_gradient_norm_max": 0.06307211518287659,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": {
+        "norms": {
+          "weakness": 0.15934215486049652
+        },
+        "cosines": {}
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "performance": 0.869583364517866,
+        "success": 1.0272338606632474,
+        "skills": 1.207506947808783,
+        "weakness": 0.9407247071975444
+      },
+      "validation": {
+        "performance": 0.5726677179336548,
+        "success": 0.7781850695610046,
+        "skills": 1.3863391876220703,
+        "weakness": 0.7793368697166443
+      },
+      "selection_score": 0.19483421742916107,
+      "preclip_gradient_norm_mean": 0.048767376910237706,
+      "preclip_gradient_norm_max": 0.0894620269536972,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "performance": 0.6563484528120069,
+        "success": 1.1243177162194806,
+        "skills": 1.406098871929055,
+        "weakness": 0.8099249277223292
+      },
+      "validation": {
+        "performance": 0.6522074937820435,
+        "success": 0.8552986979484558,
+        "skills": 1.5219438076019287,
+        "weakness": 0.6967620849609375
+      },
+      "selection_score": 0.17419052124023438,
+      "preclip_gradient_norm_mean": 0.16476352994932847,
+      "preclip_gradient_norm_max": 0.5058160424232483,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "performance": 0.6169805217557245,
+        "success": 1.1422235950481716,
+        "skills": 1.413952954625248,
+        "weakness": 0.7740476695015102
+      },
+      "validation": {
+        "performance": 0.6118268966674805,
+        "success": 0.8379542827606201,
+        "skills": 1.538448452949524,
+        "weakness": 0.6829152703285217
+      },
+      "selection_score": 0.17072881758213043,
+      "preclip_gradient_norm_mean": 0.1081236353253617,
+      "preclip_gradient_norm_max": 0.2221556454896927,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": {
+        "norms": {
+          "weakness": 0.1353016495704651
+        },
+        "cosines": {}
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "performance": 0.6172083864727047,
+        "success": 1.1223257611792892,
+        "skills": 1.441222685708191,
+        "weakness": 0.769372268431224
+      },
+      "validation": {
+        "performance": 0.6488040089607239,
+        "success": 0.821829617023468,
+        "skills": 1.5635042190551758,
+        "weakness": 0.6800441145896912
+      },
+      "selection_score": 0.1700110286474228,
+      "preclip_gradient_norm_mean": 0.13039138431058211,
+      "preclip_gradient_norm_max": 0.22957800328731537,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "performance": 0.6196397405165397,
+        "success": 1.120878378399624,
+        "skills": 1.4446201017263205,
+        "weakness": 0.7583541119341488
+      },
+      "validation": {
+        "performance": 0.7966084480285645,
+        "success": 0.8262718319892883,
+        "skills": 1.6049946546554565,
+        "weakness": 0.7077526450157166
+      },
+      "selection_score": 0.17693816125392914,
+      "preclip_gradient_norm_mean": 0.12888760338811314,
+      "preclip_gradient_norm_max": 0.2851541340351105,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 7,
+      "train": {
+        "performance": 0.6549912713986898,
+        "success": 1.1175170092715974,
+        "skills": 1.477093896443445,
+        "weakness": 0.7631421350348567
+      },
+      "validation": {
+        "performance": 0.7641124725341797,
+        "success": 0.8141863346099854,
+        "skills": 1.6235674619674683,
+        "weakness": 0.700056791305542
+      },
+      "selection_score": 0.1750141978263855,
+      "preclip_gradient_norm_mean": 0.21177234237684922,
+      "preclip_gradient_norm_max": 0.467794805765152,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 8,
+      "train": {
+        "performance": 0.6342571936953639,
+        "success": 1.1061743675165976,
+        "skills": 1.469408517141356,
+        "weakness": 0.7526760701600097
+      },
+      "validation": {
+        "performance": 0.6746485829353333,
+        "success": 0.8198567032814026,
+        "skills": 1.6370782852172852,
+        "weakness": 0.6673175692558289
+      },
+      "selection_score": 0.16682939231395721,
+      "preclip_gradient_norm_mean": 0.11589492484927177,
+      "preclip_gradient_norm_max": 0.4706364572048187,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": {
+        "norms": {
+          "weakness": 1.879015326499939
+        },
+        "cosines": {}
+      }
+    },
+    {
+      "epoch": 9,
+      "train": {
+        "performance": 0.6526746798442585,
+        "success": 1.1148465959904938,
+        "skills": 1.5108033503925893,
+        "weakness": 0.7512027019858077
+      },
+      "validation": {
+        "performance": 0.673048198223114,
+        "success": 0.8112525343894958,
+        "skills": 1.6656454801559448,
+        "weakness": 0.66108638048172
+      },
+      "selection_score": 0.16527159512043,
+      "preclip_gradient_norm_mean": 0.18838511757990895,
+      "preclip_gradient_norm_max": 0.37002986669540405,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "performance": 0.6412340028627062,
+        "success": 1.1059680489610577,
+        "skills": 1.5184316521061367,
+        "weakness": 0.7420676194452551
+      },
+      "validation": {
+        "performance": 0.6763707995414734,
+        "success": 0.8168811202049255,
+        "skills": 1.6664832830429077,
+        "weakness": 0.6658794283866882
+      },
+      "selection_score": 0.16646985709667206,
+      "preclip_gradient_norm_mean": 0.1656879129655221,
+      "preclip_gradient_norm_max": 0.446521520614624,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 11,
+      "train": {
+        "performance": 0.6488780852518393,
+        "success": 1.1132325049205618,
+        "skills": 1.5279227322958362,
+        "weakness": 0.7336234435093226
+      },
+      "validation": {
+        "performance": 0.7095345854759216,
+        "success": 0.8201399445533752,
+        "skills": 1.6935666799545288,
+        "weakness": 0.6613326668739319
+      },
+      "selection_score": 0.16533316671848297,
+      "preclip_gradient_norm_mean": 0.1103846632382449,
+      "preclip_gradient_norm_max": 0.3229953944683075,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 12,
+      "train": {
+        "performance": 0.6508196215672496,
+        "success": 1.1144610964421806,
+        "skills": 1.5370544021245938,
+        "weakness": 0.7303946966923903
+      },
+      "validation": {
+        "performance": 0.7131245136260986,
+        "success": 0.8166793584823608,
+        "skills": 1.6960910558700562,
+        "weakness": 0.6543310284614563
+      },
+      "selection_score": 0.16358275711536407,
+      "preclip_gradient_norm_mean": 0.157772869529093,
+      "preclip_gradient_norm_max": 0.3059130012989044,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": {
+        "norms": {
+          "weakness": 0.1916186511516571
+        },
+        "cosines": {}
+      }
+    },
+    {
+      "epoch": 13,
+      "train": {
+        "performance": 0.6653170449820699,
+        "success": 1.1150008478417661,
+        "skills": 1.5546183360803192,
+        "weakness": 0.7275430435029775
+      },
+      "validation": {
+        "performance": 0.7634534239768982,
+        "success": 0.8250162601470947,
+        "skills": 1.7332971096038818,
+        "weakness": 0.6710933446884155
+      },
+      "selection_score": 0.16777333617210388,
+      "preclip_gradient_norm_mean": 0.18841875958092072,
+      "preclip_gradient_norm_max": 0.34545814990997314,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 14,
+      "train": {
+        "performance": 0.6652258469955665,
+        "success": 1.1129270829277997,
+        "skills": 1.5603398193628626,
+        "weakness": 0.7235835138964236
+      },
+      "validation": {
+        "performance": 0.8138443827629089,
+        "success": 0.821404218673706,
+        "skills": 1.7493796348571777,
+        "weakness": 0.6918216943740845
+      },
+      "selection_score": 0.17295542359352112,
+      "preclip_gradient_norm_mean": 0.18634692776729078,
+      "preclip_gradient_norm_max": 0.46830061078071594,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "performance": 0.6721473830901633,
+        "success": 1.1172460753564188,
+        "skills": 1.5718865896615302,
+        "weakness": 0.7183119072444288
+      },
+      "validation": {
+        "performance": 0.7149355411529541,
+        "success": 0.8189470171928406,
+        "skills": 1.719834566116333,
+        "weakness": 0.6576390862464905
+      },
+      "selection_score": 0.16440977156162262,
+      "preclip_gradient_norm_mean": 0.20807623403037295,
+      "preclip_gradient_norm_max": 0.47182777523994446,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 16,
+      "train": {
+        "performance": 0.6746583217300548,
+        "success": 1.1187483512186316,
+        "skills": 1.5813431942536333,
+        "weakness": 0.7079903521226062
+      },
+      "validation": {
+        "performance": 0.703869640827179,
+        "success": 0.816755473613739,
+        "skills": 1.7223728895187378,
+        "weakness": 0.6569080352783203
+      },
+      "selection_score": 0.16422700881958008,
+      "preclip_gradient_norm_mean": 0.16021438184029915,
+      "preclip_gradient_norm_max": 0.3718929886817932,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 17,
+      "train": {
+        "performance": 0.6761602011409094,
+        "success": 1.1207599708786626,
+        "skills": 1.5672942979366276,
+        "weakness": 0.7037098893391922
+      },
+      "validation": {
+        "performance": 0.715915322303772,
+        "success": 0.8209325671195984,
+        "skills": 1.708441972732544,
+        "weakness": 0.6507896780967712
+      },
+      "selection_score": 0.1626974195241928,
+      "preclip_gradient_norm_mean": 0.19964515154852586,
+      "preclip_gradient_norm_max": 0.3528858721256256,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 18,
+      "train": {
+        "performance": 0.674095898570183,
+        "success": 1.121944974237909,
+        "skills": 1.5615074759351872,
+        "weakness": 0.6966067695719322
+      },
+      "validation": {
+        "performance": 0.6839604377746582,
+        "success": 0.8256538510322571,
+        "skills": 1.6900277137756348,
+        "weakness": 0.6644159555435181
+      },
+      "selection_score": 0.16610398888587952,
+      "preclip_gradient_norm_mean": 0.20020052308545394,
+      "preclip_gradient_norm_max": 0.4246647357940674,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": {
+        "norms": {
+          "weakness": 0.2821716368198395
+        },
+        "cosines": {}
+      }
+    },
+    {
+      "epoch": 19,
+      "train": {
+        "performance": 0.6681790870831851,
+        "success": 1.1203325086157228,
+        "skills": 1.5699683408610685,
+        "weakness": 0.6913163991179979
+      },
+      "validation": {
+        "performance": 0.7723361253738403,
+        "success": 0.8246675729751587,
+        "skills": 1.7081295251846313,
+        "weakness": 0.6661278009414673
+      },
+      "selection_score": 0.16653195023536682,
+      "preclip_gradient_norm_mean": 0.2292963297051542,
+      "preclip_gradient_norm_max": 0.4169389009475708,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 20,
+      "train": {
+        "performance": 0.693598745982831,
+        "success": 1.1247368834132776,
+        "skills": 1.5498323395940041,
+        "weakness": 0.6839909441433829
+      },
+      "validation": {
+        "performance": 0.7169954776763916,
+        "success": 0.8232427835464478,
+        "skills": 1.6740297079086304,
+        "weakness": 0.6445814967155457
+      },
+      "selection_score": 0.1611453741788864,
+      "preclip_gradient_norm_mean": 0.24846228255945094,
+      "preclip_gradient_norm_max": 0.447200745344162,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 21,
+      "train": {
+        "performance": 0.6889430322900081,
+        "success": 1.123073812290031,
+        "skills": 1.5588233443810895,
+        "weakness": 0.6698937980217258
+      },
+      "validation": {
+        "performance": 0.8237835764884949,
+        "success": 0.8120732307434082,
+        "skills": 1.7102437019348145,
+        "weakness": 0.661898136138916
+      },
+      "selection_score": 0.165474534034729,
+      "preclip_gradient_norm_mean": 0.1683237999677658,
+      "preclip_gradient_norm_max": 0.3700600862503052,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 22,
+      "train": {
+        "performance": 0.7105754603711647,
+        "success": 1.1262798624996435,
+        "skills": 1.5556280961933433,
+        "weakness": 0.6601163317444538
+      },
+      "validation": {
+        "performance": 0.7280740141868591,
+        "success": 0.8108274340629578,
+        "skills": 1.663322925567627,
+        "weakness": 0.6471374034881592
+      },
+      "selection_score": 0.1617843508720398,
+      "preclip_gradient_norm_mean": 0.18254782653906765,
+      "preclip_gradient_norm_max": 0.35997483134269714,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 23,
+      "train": {
+        "performance": 0.713901298975617,
+        "success": 1.113766517022502,
+        "skills": 1.5498305027770634,
+        "weakness": 0.6543032560005169
+      },
+      "validation": {
+        "performance": 0.8130157589912415,
+        "success": 0.8170321583747864,
+        "skills": 1.6701561212539673,
+        "weakness": 0.6450244188308716
+      },
+      "selection_score": 0.1612561047077179,
+      "preclip_gradient_norm_mean": 0.22958855813040452,
+      "preclip_gradient_norm_max": 0.34316304326057434,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": null
+    },
+    {
+      "epoch": 24,
+      "train": {
+        "performance": 0.7485833483982401,
+        "success": 1.1239063873047062,
+        "skills": 1.5466508921262274,
+        "weakness": 0.6407877448496238
+      },
+      "validation": {
+        "performance": 0.8106977939605713,
+        "success": 0.8233125805854797,
+        "skills": 1.6616092920303345,
+        "weakness": 0.6396830677986145
+      },
+      "selection_score": 0.15992076694965363,
+      "preclip_gradient_norm_mean": 0.17171532704549677,
+      "preclip_gradient_norm_max": 0.34998705983161926,
+      "zero_gradient_batches": 0,
+      "gradient_diagnostic": {
+        "norms": {
+          "weakness": 0.24244341254234314
+        },
+        "cosines": {}
+      }
+    }
+  ],
+  "seconds": 6.7247291000094265,
+  "selection_score": 0.15992076694965363,
+  "scales": {
+    "performance": 0.013145535252988338,
+    "success": 0.2452632039785385,
+    "skills": [
+      0.01750952936708927,
+      0.016193395480513573,
+      0.0160573348402977
+    ],
+    "weakness": [
+      0.529640257358551,
+      0.6346373558044434,
+      0.5716350674629211
+    ]
+  },
+  "seed": 43,
+  "mode": "weakness",
+  "parameters": 5952,
+  "architecture": {
+    "features": 23,
+    "context": 12,
+    "hidden": 24,
+    "mode": "weakness"
+  }
+}

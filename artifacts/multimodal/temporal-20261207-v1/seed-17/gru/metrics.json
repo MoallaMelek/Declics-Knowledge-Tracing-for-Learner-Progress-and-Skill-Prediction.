@@ -1,0 +1,54 @@
+{
+  "config": {
+    "protocol": "phase7-exploratory-v1",
+    "condition": "gru",
+    "seed": 17,
+    "dataset_sha256": "9e4b6fe3d11381de02d197fe6dbd84676d6e48e25d9d0d364bb43d0a400dc52e",
+    "splits": {
+      "train": {
+        "count": 699,
+        "sha256": "520a953733b843925ba30ac32954af17c5177109939d05bdcda71df70dfe66f6"
+      },
+      "validation": {
+        "count": 150,
+        "sha256": "62187ac332a4f7101d2223e4d1ef8185e22a9db8787bb0a78bce54e4bb7a9e9e"
+      },
+      "test": {
+        "count": 150,
+        "sha256": "65e698a0f870b8a813145c8ba0f0c6f51c100dfec3a664d6239bf9f240a9140d"
+      }
+    },
+    "epochs": 8,
+    "K": 1,
+    "hidden": 48,
+    "context": 64,
+    "source_sha256": "d398b59b89968cfd7ec89f89bd7cef5fa884fa60622a7d7124b17787805c1077",
+    "core_sha256": {
+      "cloud_training.py": "05df4f7d63fe61a06759623ce5e2fb655f30bb6d5e87f6192f853522f6dd88e0",
+      "models.py": "5149efbe2a856e2f1c435f241cae549ba53b0d62582d10549ddb885ec417bb71",
+      "models_v2.py": "c5cb91565789c08631173dea532c97658378093734a5fbb343a19705bff7a0f0"
+    },
+    "device": "cpu",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5"
+  },
+  "source": "yousician",
+  "epochs_completed": 8,
+  "trainable_parameters": 12781,
+  "validation": {
+    "concept_group_targets": 1746,
+    "label_weight": 1746.0,
+    "mae": 0.09769152159048383,
+    "rmse": 0.14933565969498636
+  },
+  "test": {
+    "concept_group_targets": 1704,
+    "label_weight": 1704.0,
+    "mae": 0.08744913112031112,
+    "rmse": 0.1275455886947931
+  },
+  "selection": "minimum validation loss; test never used",
+  "status": "exploratory_research_only",
+  "individual_uncertainty": "not validated",
+  "model_sha256": "a07f777ca5fa7428ae4730835294233111f1653bd61bc3487cce1f3dd1483ff1"
+}

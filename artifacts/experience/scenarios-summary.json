@@ -1,0 +1,100 @@
+{
+  "database": "temporary, deleted after the run (never the real learner database)",
+  "model": "declic-gru-a1x5-9f0fb7c265ab",
+  "rows": 90,
+  "frozen_on_reload": true,
+  "stored_predictions": 90,
+  "shown_before_answer": 55,
+  "per_scenario": {
+    "reussites_successives": {
+      "n_forecasts": 9,
+      "first": 0.85089,
+      "last": 0.858956,
+      "min": 0.85089,
+      "max": 0.858956
+    },
+    "echecs_successifs": {
+      "n_forecasts": 9,
+      "first": 0.796984,
+      "last": 0.77162,
+      "min": 0.77162,
+      "max": 0.796984
+    },
+    "historique_mixte": {
+      "n_forecasts": 9,
+      "first": 0.830611,
+      "last": 0.820686,
+      "min": 0.818173,
+      "max": 0.834104
+    },
+    "autre_competence_rythme": {
+      "n_forecasts": 7,
+      "first": 0.506685,
+      "last": 0.456011,
+      "min": 0.446144,
+      "max": 0.506685
+    },
+    "difficulte_superieure": {
+      "n_forecasts": 7,
+      "first": 0.605654,
+      "last": 0.597941,
+      "min": 0.596629,
+      "max": 0.608185
+    },
+    "jumeau_reussit": {
+      "n_forecasts": 7,
+      "first": 0.830611,
+      "last": 0.83827,
+      "min": 0.830611,
+      "max": 0.83827
+    },
+    "jumeau_echoue": {
+      "n_forecasts": 7,
+      "first": 0.830611,
+      "last": 0.803992,
+      "min": 0.803992,
+      "max": 0.834104
+    }
+  },
+  "twins": {
+    "identical_until_question": 7,
+    "pairs": [
+      {
+        "question": 7,
+        "success_twin": 0.834104,
+        "failure_twin": 0.834104,
+        "difference": 0.0
+      },
+      {
+        "question": 8,
+        "success_twin": 0.836,
+        "failure_twin": 0.826733,
+        "difference": 0.009266999999999914
+      },
+      {
+        "question": 9,
+        "success_twin": 0.837022,
+        "failure_twin": 0.81994,
+        "difference": 0.01708200000000004
+      },
+      {
+        "question": 10,
+        "success_twin": 0.837615,
+        "failure_twin": 0.813864,
+        "difference": 0.023750999999999967
+      },
+      {
+        "question": 11,
+        "success_twin": 0.838007,
+        "failure_twin": 0.808595,
+        "difference": 0.029411999999999994
+      },
+      {
+        "question": 12,
+        "success_twin": 0.83827,
+        "failure_twin": 0.803992,
+        "difference": 0.03427799999999992
+      }
+    ]
+  }
+}

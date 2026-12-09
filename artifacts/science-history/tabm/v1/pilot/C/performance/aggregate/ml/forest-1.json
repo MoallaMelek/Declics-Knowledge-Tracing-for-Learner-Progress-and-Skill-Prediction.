@@ -1,0 +1,33 @@
+{
+  "regime": "C",
+  "task": "performance",
+  "representation": "aggregate",
+  "kind": "forest",
+  "config": 1,
+  "metrics": {
+    "performance": {
+      "mae": 0.06319315622751319,
+      "rmse": 0.08037523374929864,
+      "bias": 0.01542493062045446,
+      "signed_error_quantiles": [
+        -0.15081260252103867,
+        -0.07560180516395561,
+        0.007657828143580181,
+        0.12628571479849587,
+        0.20636740008267385
+      ],
+      "absolute_error_quantiles": [
+        9.734294944674371e-05,
+        0.05232789871886423,
+        0.14093340069822657,
+        0.19691844087321864,
+        0.20636740008267385
+      ]
+    }
+  },
+  "thresholds": {},
+  "seconds": 2.4728446999797598,
+  "path": "artifacts\\tabm\\v1\\pilot\\C\\performance\\aggregate\\ml\\forest-1.json",
+  "checkpoint_sha256": "a353b6a5cefd5015eaa409616bfb021b132fcd6cc321db25e0a5a93c8ee098a5",
+  "checkpoint_bytes": 501225
+}

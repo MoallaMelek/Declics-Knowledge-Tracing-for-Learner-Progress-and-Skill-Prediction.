@@ -7,8 +7,10 @@
 <link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
 <title>DÉCLIC · Laboratoire</title>
 <meta name="description" content="Inspecter le modèle O08 : état réel du système, calcul d'une prévision, bancs d'essai Phase 7, modèles évalués, limites et anciennes interfaces.">
+<script src="/web/ds/theme.js?v=14.6"></script>
 <link rel="stylesheet" href="/web/declic.css?v=9.0">
-<link rel="stylesheet" href="/web/labo.css?v=9.1">
+<link rel="stylesheet" href="/web/labo.css?v=14.6">
+<link rel="stylesheet" href="/web/ds/glass-lab.css?v=1.0">
 <link rel="stylesheet" href="/web/lab/explain.css?v=1">
 </head>
 <body>
@@ -27,6 +29,7 @@
 </header>
 
 <main id="main" tabindex="-1">
+
   <section class="wrap page-head lab-head">
     <div>
       <h1>Inspecter le modèle et ses preuves</h1>
@@ -44,6 +47,10 @@
       <a href="#tools-title">Outils de recherche</a>
       <a href="#archives">Anciennes interfaces</a>
     </nav>
+  </section>
+  <section class="wrap lab-featured" aria-label="Études récentes">
+    <a class="lab-feature is-models" href="/web/modeles.html"><span class="lab-feature-k">Nouveau</span><strong>Modèles prédictifs d’O08</strong><span>Benchmark final MultimodalGRU, reproduction locale, rejeu sur un historique réel, et qui décide dans Pupitre.</span></a>
+    <a class="lab-feature is-violin" href="/web/multimodal.html"><span class="lab-feature-k">Données réelles</span><strong>Étude multimodale Violin AR</strong><span>Données réelles et GRU.</span></a>
   </section>
 
 
@@ -133,12 +140,22 @@
     <div id="limits" class="limits-grid"><p class="loading">Chargement…</p></div>
   </section>
 
+  <section class="wrap block" aria-labelledby="integration-title">
+    <div class="block-head">
+      <h2 id="integration-title">Coordination, OMR et prochain modèle</h2>
+      <p class="sub">Ce qui fonctionne sur les fichiers reçus, ce qui reste à relier à un apprenant et ce que les expériences permettent réellement d'affirmer.</p>
+    </div>
+    <div id="integration" aria-live="polite"><p class="loading">Vérification des producteurs et des résultats conservés.</p></div>
+    <div id="coordination-control" aria-live="polite"></div>
+  </section>
+
   <section class="wrap block" aria-labelledby="tools-title">
     <div class="block-head">
       <h2 id="tools-title">Outils de recherche</h2>
       <p class="sub">Ce qui sert à tester les modèles plutôt qu’à apprendre.</p>
     </div>
     <ul class="archive-list">
+      <li><div><h3><a href="/web/multimodal.html">Laboratoire multimodal — Violin AR</a></h3><p>Résultats exploratoires et prévisions hors participant. Le contrôle URMP de coordination ne remplace pas les observations encore manquantes sur ces 11 participants.</p></div><span class="label">Données réelles</span></li>
       <li><div><h3><a href="/web/living.html">Rejeu O08 · réseaux entraînés sur données réelles</a></h3><p>Le réseau EnhancedGRU servi rejoue des parcours du jeu de test SingPAD (chant) et Yousician (ukulélé) : prévision, reçu signé, révélation, calcul couche par couche. C’est la vérification des modèles O08 sur des données compatibles. Nécessite les données privées préparées.</p></div><span class="label">Données réelles</span></li>
       <li><div><h3><a href="/web/temporal.html">Temporal Intelligence Lab · l’effet des pauses</a></h3><p>Explorez les durées de reprise, comparez les variantes du GRU et consultez les résultats appariés sur SingPAD.</p></div><span class="label">Étude O08</span></li>
       <li><div><h3><a href="/web/simulation.html">Élèves virtuels · Elo, GRU et méthode naïve</a></h3><p>Étude de simulation : des centaines d’élèves simulés font les vrais exercices de DÉCLIC pendant huit semaines. Leur niveau caché est connu, ce qui permet de comparer les prévisions d’Elo, d’un GRU entraîné sur ces élèves et d’une méthode naïve. Ce ne sont pas de vrais élèves.</p></div><span class="label">Données synthétiques</span></li>
@@ -169,6 +186,6 @@
   </div>
 </footer>
 <script src="/web/lab/explain.js?v=1" defer></script>
-<script src="/web/labo.js?v=9.1" defer></script>
+<script src="/web/labo.js?v=9.2" defer></script>
 </body>
 </html>

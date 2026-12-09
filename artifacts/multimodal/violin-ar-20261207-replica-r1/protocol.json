@@ -1,0 +1,45 @@
+{
+  "target": "median_finite_PD",
+  "primary": "T4 given T1-T3",
+  "secondary": "all 66 next-trial transitions",
+  "split": "leave one participant out; next two remaining sorted participants for validation; other eight train",
+  "conditions": [
+    "H",
+    "HS"
+  ],
+  "blocked_conditions": [
+    "HC",
+    "HSC"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_seed": 42,
+  "hidden": 12,
+  "epochs": 150,
+  "patience": 25,
+  "lr": 0.01,
+  "weight_decay": 0.03,
+  "loss": "MSE on observed finite PD; Softplus output",
+  "selection": "lowest validation T4 MAE; no refit on validation; same train people for ML and DL",
+  "ridge_alpha": 1.0,
+  "tree_max_iter": 100,
+  "tree_max_leaf_nodes": 3,
+  "tree_min_samples_leaf": 5,
+  "tree_l2": 1.0,
+  "tree_learning_rate": 0.05,
+  "S_scope": "initial meter/key, violin part rank and PDF page count; verified PDF metadata, not full OMR",
+  "common_context": "query trial number, condition and fragment identity for every ML and DL model",
+  "missing_labels": "finite-only medians, no imputed target; report coverage",
+  "calendar_time": "unavailable; no invented inter-session intervals",
+  "uncertainty": "paired errors grouped by eleven people; bootstrap exploratory only",
+  "claim": "no general DL superiority, no pedagogical causality, no automatic OMR benefit from four references",
+  "dataset_sha256": "e8a0e7da449859a4409d4021c41c5919c2058d5c10609e6fa73bbc1d2af244fe",
+  "implementation_sha256": {
+    "experiment.py": "af317e0bdb05dc4080f9a621e999375df69e51eb87cb34a1272c4b15785671ab",
+    "longitudinal.py": "2b60e7789655f3818c5080ba7477e859535b75fa3a53cf65cef042248cbf0d28",
+    "models.py": "7c1f404aa69cad701c3d6fe0303f68dcc9dc1ba7a3b3287b2105adc0da6c3da6"
+  }
+}

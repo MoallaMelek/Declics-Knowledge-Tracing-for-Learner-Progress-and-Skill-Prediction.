@@ -1,0 +1,37 @@
+{
+  "version": "synthetic-musical-longitudinal-v1",
+  "provenance": "SYNTHETIC",
+  "config": {
+    "regime": "A",
+    "n_learners": 200,
+    "max_attempts": 100,
+    "seed": 21301,
+    "population": "test",
+    "catalog_seed": 20261207,
+    "tolerance_ms": 80.0,
+    "trial_success_fraction": 0.6,
+    "observation_missing": null,
+    "observation_noise_ms": null
+  },
+  "regime_parameters": {
+    "learning": 0.0,
+    "forgetting": 0.0,
+    "difficulty": 0.1,
+    "order": 0.0,
+    "drift": 0.02,
+    "missing": 0.02,
+    "noise_ms": 3.0,
+    "label": "Persistence-dominant stable latent ability"
+  },
+  "config_sha256": "84a98cd951a2f5ebac435ce0acbe4704aa71b68e9c982adfd740e4c2b0dd4b20",
+  "catalog_sha256": "934f7bb80af3c9fb9a67e3a50c28afd27ce8f26d961c1e14e04ddd4b70bc45c9",
+  "roles": {
+    "observations": "past results, observed notation, noisy timing, availability and synthetic calendar",
+    "truth": "latent skills, actual simulated event correctness, true omissions and pitch errors"
+  },
+  "primary_target": "next_true_correct_fraction",
+  "source_of_target": "simulated actual events, NOT detector observations or a neural model",
+  "timing_sign": "positive = late; negative = early",
+  "note_tolerance_ms": 80.0,
+  "numbers_are": "experimental hypotheses, not fitted human musical parameters"
+}

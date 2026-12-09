@@ -1,0 +1,84 @@
+{
+  "piece": "Dance (URMP 03), duo",
+  "score": "Sco_03_Dance_fl_cl.mid",
+  "tempo_common": 124.2,
+  "start_common": 2.99,
+  "tempo_fit_points": 119,
+  "tempo_fit_residual_ms": 53.1,
+  "tracks": [
+    {
+      "name": "Flûte",
+      "instrument": "flute",
+      "part": "P1",
+      "recording": "piste_1_flute.wav",
+      "notes_analysed": 57,
+      "within_80": 0.842,
+      "alignment_suspect": false,
+      "network_vs_human_mae_ms": 22.9,
+      "network_vs_human_within80_percent": 96.5
+    },
+    {
+      "name": "Clarinette",
+      "instrument": "clarinette",
+      "part": "P2",
+      "recording": "piste_2_clarinette.wav",
+      "notes_analysed": 62,
+      "within_80": 0.758,
+      "alignment_suspect": false,
+      "network_vs_human_mae_ms": 34.8,
+      "network_vs_human_within80_percent": 87.1
+    }
+  ],
+  "collective_network": {
+    "common_attacks": 43,
+    "spread_median_ms": 20.9,
+    "spread_p90_ms": 126.5,
+    "within_tolerance": 0.813953488372093,
+    "group_offset_ms": -3.2,
+    "unstable_passages": [
+      {
+        "measure": "8",
+        "attacks": 3,
+        "spread_median_ms": 140.2
+      }
+    ]
+  },
+  "collective_human_annotations": {
+    "common_attacks": 43,
+    "spread_median_ms": 17.0,
+    "spread_p90_ms": 41.0,
+    "within_tolerance": 1.0,
+    "group_offset_ms": 9.6,
+    "unstable_passages": []
+  },
+  "relative_network": {
+    "m1": {
+      "attacks": 43,
+      "median_ms": -4.6,
+      "same_side": 0.558,
+      "significant": false
+    },
+    "m2": {
+      "attacks": 43,
+      "median_ms": 4.5,
+      "same_side": 0.558,
+      "significant": false
+    }
+  },
+  "relative_human": {
+    "m1": {
+      "attacks": 43,
+      "median_ms": 0.0,
+      "same_side": 0.535,
+      "significant": false
+    },
+    "m2": {
+      "attacks": 43,
+      "median_ms": 0.0,
+      "same_side": 0.512,
+      "significant": false
+    }
+  },
+  "conclusion_network": "Le groupe semble jouer ensemble : sur les attaques communes, l’étendue médiane (21 ms) reste dans la marge d’erreur du réseau.",
+  "conclusion_human": "Le groupe semble jouer ensemble : sur les attaques communes, l’étendue médiane (17 ms) reste dans la marge d’erreur du réseau."
+}

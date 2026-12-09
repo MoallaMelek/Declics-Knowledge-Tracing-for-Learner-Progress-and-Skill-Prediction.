@@ -1,0 +1,59 @@
+{
+  "unique_tests": 691,
+  "passed": 691,
+  "failed": 0,
+  "runs": [
+    {
+      "file": "final.xml",
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "2",
+        "skipped": "0",
+        "tests": "690",
+        "time": "167.868",
+        "timestamp": "2026-12-08T00:01:49.559821+01:00",
+        "hostname": "local-validation"
+      }
+    },
+    {
+      "file": "windows-launcher-corrected-env.xml",
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2",
+        "time": "81.104",
+        "timestamp": "2026-12-08T00:11:28.470888+01:00",
+        "hostname": "local-validation"
+      }
+    },
+    {
+      "file": "integration-final.xml",
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "42",
+        "time": "17.019",
+        "timestamp": "2026-12-08T00:09:50.338785+01:00",
+        "hostname": "local-validation"
+      }
+    },
+    {
+      "file": "last-checks.xml",
+      "tests": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2",
+        "time": "9.694",
+        "timestamp": "2026-12-08T00:18:29.271373+01:00",
+        "hostname": "local-validation"
+      }
+    }
+  ]
+}

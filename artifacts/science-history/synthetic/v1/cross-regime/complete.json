@@ -1,0 +1,644 @@
+{
+  "results": {
+    "A": {
+      "last": {
+        "mae": 0.07141001522541046,
+        "rmse": 0.09081568568944931,
+        "learner_bootstrap_mae_ci95": [
+          0.06437550727277994,
+          0.07925365902483464
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.057503681629896164,
+        "rmse": 0.07250431180000305,
+        "learner_bootstrap_mae_ci95": [
+          0.0513722057454288,
+          0.06359402183443308
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.05880531296133995,
+        "rmse": 0.07454994320869446,
+        "learner_bootstrap_mae_ci95": [
+          0.05198430716991424,
+          0.06517043896019459
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.05757766589522362,
+        "rmse": 0.07191513478755951,
+        "learner_bootstrap_mae_ci95": [
+          0.051359874103218316,
+          0.06362731233239174
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.07136260718107224,
+        "rmse": 0.08774276077747345,
+        "learner_bootstrap_mae_ci95": [
+          0.06479708012193441,
+          0.07830767780542373
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.053922859316363564,
+        "rmse": 0.06624569120500909,
+        "learner_bootstrap_mae_ci95": [
+          0.048393416991171063,
+          0.059037736893072346
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.05412880194307913,
+        "rmse": 0.06833489656573867,
+        "learner_bootstrap_mae_ci95": [
+          0.04837037507221203,
+          0.05972783869588256
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "B": {
+      "last": {
+        "mae": 0.06407985836267471,
+        "rmse": 0.08413536101579666,
+        "learner_bootstrap_mae_ci95": [
+          0.056685286480933426,
+          0.07163755670189857
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.06310252845287323,
+        "rmse": 0.07634635269641876,
+        "learner_bootstrap_mae_ci95": [
+          0.05700581222772598,
+          0.0689467778429389
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.06432587653398514,
+        "rmse": 0.07695109397172928,
+        "learner_bootstrap_mae_ci95": [
+          0.05881121624261141,
+          0.07039058469235897
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.06607645750045776,
+        "rmse": 0.07932889461517334,
+        "learner_bootstrap_mae_ci95": [
+          0.06004978194832802,
+          0.07232564520090819
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.058028481900691986,
+        "rmse": 0.07726147025823593,
+        "learner_bootstrap_mae_ci95": [
+          0.05123130865395069,
+          0.06515565495938062
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.053972313552371746,
+        "rmse": 0.06583811811632542,
+        "learner_bootstrap_mae_ci95": [
+          0.04890293269508244,
+          0.05905340124234811
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.051235832260259746,
+        "rmse": 0.06311132549599358,
+        "learner_bootstrap_mae_ci95": [
+          0.04641043105585379,
+          0.05620137436137704
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "C": {
+      "last": {
+        "mae": 0.08706539124250412,
+        "rmse": 0.10874363780021667,
+        "learner_bootstrap_mae_ci95": [
+          0.07762428186833858,
+          0.09631401821970939
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.0675223171710968,
+        "rmse": 0.08380137383937836,
+        "learner_bootstrap_mae_ci95": [
+          0.06054509505629539,
+          0.0747158521786332
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.0689682736992836,
+        "rmse": 0.08531957119703293,
+        "learner_bootstrap_mae_ci95": [
+          0.061428167205303905,
+          0.07647765260189772
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.06859684735536575,
+        "rmse": 0.08439833670854568,
+        "learner_bootstrap_mae_ci95": [
+          0.06144967507570982,
+          0.07609420083463192
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.08439937233924866,
+        "rmse": 0.10295484215021133,
+        "learner_bootstrap_mae_ci95": [
+          0.07612779904156923,
+          0.092640633136034
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.06731046729239713,
+        "rmse": 0.08430917674794901,
+        "learner_bootstrap_mae_ci95": [
+          0.059999523661336734,
+          0.07445659432824438
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.06607854610871655,
+        "rmse": 0.08313682612226916,
+        "learner_bootstrap_mae_ci95": [
+          0.058756916857776585,
+          0.07364318453328558
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "D": {
+      "last": {
+        "mae": 0.11927790939807892,
+        "rmse": 0.14711487293243408,
+        "learner_bootstrap_mae_ci95": [
+          0.10766980554908515,
+          0.1319968905299902
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.09761461615562439,
+        "rmse": 0.1240038201212883,
+        "learner_bootstrap_mae_ci95": [
+          0.08783151563256979,
+          0.10870962888002396
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.1020483747124672,
+        "rmse": 0.12590450048446655,
+        "learner_bootstrap_mae_ci95": [
+          0.09237092193216086,
+          0.11245003417134285
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.10581183433532715,
+        "rmse": 0.1315021514892578,
+        "learner_bootstrap_mae_ci95": [
+          0.09510253723710775,
+          0.1165226174518466
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.09356352686882019,
+        "rmse": 0.11912782490253448,
+        "learner_bootstrap_mae_ci95": [
+          0.08296256680041551,
+          0.10386868678033352
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.10998370586552682,
+        "rmse": 0.1344179127329708,
+        "learner_bootstrap_mae_ci95": [
+          0.09890839844316833,
+          0.12096769858762646
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.09787152766824439,
+        "rmse": 0.12217840648145901,
+        "learner_bootstrap_mae_ci95": [
+          0.087395160998742,
+          0.10775441786674171
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "E": {
+      "last": {
+        "mae": 0.08253064751625061,
+        "rmse": 0.10897231847047806,
+        "learner_bootstrap_mae_ci95": [
+          0.07174848448485135,
+          0.0924965973943472
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.08059141039848328,
+        "rmse": 0.10848887264728546,
+        "learner_bootstrap_mae_ci95": [
+          0.07126653213053942,
+          0.09098073765635491
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.08236780017614365,
+        "rmse": 0.10903380066156387,
+        "learner_bootstrap_mae_ci95": [
+          0.07312877681106329,
+          0.09232184067368507
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.08273746818304062,
+        "rmse": 0.11146510392427444,
+        "learner_bootstrap_mae_ci95": [
+          0.0729527086019516,
+          0.09286471288651228
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.08593545109033585,
+        "rmse": 0.1111682578921318,
+        "learner_bootstrap_mae_ci95": [
+          0.07633710410445929,
+          0.09542612805962562
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.0851233558943132,
+        "rmse": 0.11519714525781054,
+        "learner_bootstrap_mae_ci95": [
+          0.07560460496066193,
+          0.09584504031606572
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.0825756393805698,
+        "rmse": 0.11007168266509472,
+        "learner_bootstrap_mae_ci95": [
+          0.073318301817494,
+          0.092255633007555
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "F": {
+      "last": {
+        "mae": 0.11602279543876648,
+        "rmse": 0.14277194440364838,
+        "learner_bootstrap_mae_ci95": [
+          0.10434059742838145,
+          0.12764933817088603
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.10098270326852798,
+        "rmse": 0.12457606196403503,
+        "learner_bootstrap_mae_ci95": [
+          0.09101645052433013,
+          0.11085054297000169
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.10337419807910919,
+        "rmse": 0.1285279095172882,
+        "learner_bootstrap_mae_ci95": [
+          0.09300383981317281,
+          0.11373916082084179
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.10580781102180481,
+        "rmse": 0.13167282938957214,
+        "learner_bootstrap_mae_ci95": [
+          0.09494722746312619,
+          0.11634238623082638
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.09746932238340378,
+        "rmse": 0.12488719075918198,
+        "learner_bootstrap_mae_ci95": [
+          0.08615375887602568,
+          0.1082080652937293
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.1010606889629213,
+        "rmse": 0.12636227292350002,
+        "learner_bootstrap_mae_ci95": [
+          0.09070311987371912,
+          0.11112084159040134
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.09086689706509966,
+        "rmse": 0.11479571996946741,
+        "learner_bootstrap_mae_ci95": [
+          0.08122043202647583,
+          0.10035539004398587
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "G": {
+      "last": {
+        "mae": 0.10314594209194183,
+        "rmse": 0.12941119074821472,
+        "learner_bootstrap_mae_ci95": [
+          0.09217157736420631,
+          0.11435556635260583
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.08839882165193558,
+        "rmse": 0.11381643265485764,
+        "learner_bootstrap_mae_ci95": [
+          0.07861914727836847,
+          0.09764069691300392
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.09333179146051407,
+        "rmse": 0.12138928472995758,
+        "learner_bootstrap_mae_ci95": [
+          0.08275285474956036,
+          0.10409369152039288
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.08959915488958359,
+        "rmse": 0.11696407943964005,
+        "learner_bootstrap_mae_ci95": [
+          0.07951187770813703,
+          0.10001338087022303
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.10299253463745117,
+        "rmse": 0.12860962748527527,
+        "learner_bootstrap_mae_ci95": [
+          0.09251070618629456,
+          0.11393184550106525
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.09220259026793265,
+        "rmse": 0.11989529044156916,
+        "learner_bootstrap_mae_ci95": [
+          0.0816442308884517,
+          0.10318868292919997
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.08714434051700666,
+        "rmse": 0.11029479994208759,
+        "learner_bootstrap_mae_ci95": [
+          0.07788109097381134,
+          0.09677620232849726
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    },
+    "H": {
+      "last": {
+        "mae": 0.1295996904373169,
+        "rmse": 0.15668904781341553,
+        "learner_bootstrap_mae_ci95": [
+          0.11774485800415277,
+          0.143290027230978
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s42": {
+        "mae": 0.11498671770095825,
+        "rmse": 0.14310400187969208,
+        "learner_bootstrap_mae_ci95": [
+          0.10290772560983896,
+          0.1272869698703289
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s43": {
+        "mae": 0.11451415717601776,
+        "rmse": 0.14201515913009644,
+        "learner_bootstrap_mae_ci95": [
+          0.10240747034549713,
+          0.12639962434768676
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "gru_s44": {
+        "mae": 0.12907178699970245,
+        "rmse": 0.16030630469322205,
+        "learner_bootstrap_mae_ci95": [
+          0.11508727632462978,
+          0.14223269037902356
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "ridge": {
+        "mae": 0.12675413489341736,
+        "rmse": 0.15567462146282196,
+        "learner_bootstrap_mae_ci95": [
+          0.11473853662610053,
+          0.14077529944479467
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "forest": {
+        "mae": 0.12364339465260574,
+        "rmse": 0.15210272897508118,
+        "learner_bootstrap_mae_ci95": [
+          0.11120175220407508,
+          0.1360995393180581
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      },
+      "histgb": {
+        "mae": 0.11668714382751112,
+        "rmse": 0.14415634742698996,
+        "learner_bootstrap_mae_ci95": [
+          0.10481737660439457,
+          0.12849830688041272
+        ],
+        "n_queries": 200,
+        "n_learners": 200
+      }
+    }
+  },
+  "declaration": {
+    "scope": "Exploratory supplementary cross-regime evaluation, frozen C HSCT models; no fitting or selection on these new cohorts",
+    "utc_declared_before_generation": "2026-12-07T03:31:14Z",
+    "cohorts": {
+      "A": {
+        "seed": 21301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "B": {
+        "seed": 22301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "C": {
+        "seed": 23301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "D": {
+        "seed": 24301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "E": {
+        "seed": 25301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "F": {
+        "seed": 26301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "G": {
+        "seed": 27301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      },
+      "H": {
+        "seed": 28301,
+        "n": 200,
+        "attempts": 100,
+        "population": "test"
+      }
+    },
+    "source_models": "runs/core/C/HSCT/n500-l20",
+    "query_index": 59,
+    "history": 20,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "reason": "Master prompt asks for held-out generative regimes; fresh independent cohorts avoid recycling already inspected main tests for this supplementary diagnostic."
+  },
+  "provenance": "SYNTHETIC"
+}

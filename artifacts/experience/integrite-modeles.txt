@@ -1,0 +1,13 @@
+Intégrité des modèles EnhancedGRU (declic-gru-a1x5)
+
+Empreintes SHA-256 de model.pt relevées AVANT toute modification (tag avant-experience-bb1d8b5) :
+A1-fold0 302ea0aa3a0e2eb0b7ed84f657734d2ae76cb0f1233bdfe8689e1f1b79651d65
+A1-fold1 5fec4fa9545ce1417859a6d29217da95eb8038ca1cbbda01b7c90942fa6965aa
+A1-fold2 5d6dcd49ffe480670a96d6523af4a109ff66c8529a274e132f0e9dc6a0cdaa6c
+A1-fold3 f9b31f694e14b285e4a6c8c63fa510c2c903a527b6fdfc99500857d86d3ad698
+A1-fold4 beea07cb169078f87cfcf1b8da9a550956526dd3036d5f6001977e2c5f1d1fa7
+
+APRÈS : voir hashes-after.txt (identiques). Les 36 model.pt du dossier sont suivis par git et
+`git status` n'y signale aucune modification. dl_shadow vérifie aussi chaque empreinte contre
+config.json avant chargement (statut "ready" au lancement de l'instance de test).
+Aucun entraînement, aucune modification des poids.

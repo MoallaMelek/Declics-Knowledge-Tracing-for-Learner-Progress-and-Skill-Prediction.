@@ -1,0 +1,370 @@
+{
+  "provenance": "SYNTHETIC",
+  "classification": {
+    "constant": {
+      "log_loss": 0.3152131633096331,
+      "brier": 0.08621155855934763,
+      "roc_auc": 0.5,
+      "accuracy": 0.905,
+      "f1": 0.9501312335958005,
+      "ece_10_equal_width": 0.015380460310004618,
+      "reliability": [
+        {
+          "low": 0.8,
+          "n": 200,
+          "success_rate": 0.905,
+          "mean_probability": 0.8896195396899954
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "logistic": {
+      "log_loss": 0.1912303637246871,
+      "brier": 0.04861114794900308,
+      "roc_auc": 0.8985170107589416,
+      "accuracy": 0.95,
+      "f1": 0.972972972972973,
+      "ece_10_equal_width": 0.05871822010876786,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 4,
+          "success_rate": 0.0,
+          "mean_probability": 0.046235657025410874
+        },
+        {
+          "low": 0.1,
+          "n": 1,
+          "success_rate": 0.0,
+          "mean_probability": 0.1878956913644955
+        },
+        {
+          "low": 0.2,
+          "n": 2,
+          "success_rate": 0.5,
+          "mean_probability": 0.2546307389778795
+        },
+        {
+          "low": 0.4,
+          "n": 4,
+          "success_rate": 0.0,
+          "mean_probability": 0.45195191128873985
+        },
+        {
+          "low": 0.5,
+          "n": 3,
+          "success_rate": 1.0,
+          "mean_probability": 0.5600968437337869
+        },
+        {
+          "low": 0.6000000000000001,
+          "n": 4,
+          "success_rate": 0.25,
+          "mean_probability": 0.6561892335091281
+        },
+        {
+          "low": 0.7000000000000001,
+          "n": 5,
+          "success_rate": 1.0,
+          "mean_probability": 0.7571507339194663
+        },
+        {
+          "low": 0.8,
+          "n": 8,
+          "success_rate": 1.0,
+          "mean_probability": 0.8577670434178705
+        },
+        {
+          "low": 0.9,
+          "n": 169,
+          "success_rate": 0.9644970414201184,
+          "mean_probability": 0.9868383618295467
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "gru_success_s42": {
+      "log_loss": 0.20839647801053046,
+      "brier": 0.056813081065635075,
+      "roc_auc": 0.8714742657749346,
+      "accuracy": 0.925,
+      "f1": 0.96,
+      "ece_10_equal_width": 0.02827569283545013,
+      "reliability": [
+        {
+          "low": 0.1,
+          "n": 1,
+          "success_rate": 0.0,
+          "mean_probability": 0.19742141664028168
+        },
+        {
+          "low": 0.2,
+          "n": 1,
+          "success_rate": 0.0,
+          "mean_probability": 0.2922687530517578
+        },
+        {
+          "low": 0.30000000000000004,
+          "n": 3,
+          "success_rate": 0.0,
+          "mean_probability": 0.3289836049079895
+        },
+        {
+          "low": 0.4,
+          "n": 1,
+          "success_rate": 1.0,
+          "mean_probability": 0.44502994418144226
+        },
+        {
+          "low": 0.5,
+          "n": 2,
+          "success_rate": 0.0,
+          "mean_probability": 0.5244573354721069
+        },
+        {
+          "low": 0.6000000000000001,
+          "n": 5,
+          "success_rate": 0.6,
+          "mean_probability": 0.6394734382629395
+        },
+        {
+          "low": 0.7000000000000001,
+          "n": 3,
+          "success_rate": 0.3333333333333333,
+          "mean_probability": 0.7947516441345215
+        },
+        {
+          "low": 0.8,
+          "n": 12,
+          "success_rate": 0.8333333333333334,
+          "mean_probability": 0.8654020428657532
+        },
+        {
+          "low": 0.9,
+          "n": 172,
+          "success_rate": 0.9651162790697675,
+          "mean_probability": 0.9686521291732788
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "gru_success_s43": {
+      "log_loss": 0.20354385150127846,
+      "brier": 0.05530580608386582,
+      "roc_auc": 0.894155277697005,
+      "accuracy": 0.93,
+      "f1": 0.9621621621621622,
+      "ece_10_equal_width": 0.03149723868817089,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 1,
+          "success_rate": 0.0,
+          "mean_probability": 0.05806156247854233
+        },
+        {
+          "low": 0.1,
+          "n": 2,
+          "success_rate": 0.0,
+          "mean_probability": 0.14321303367614746
+        },
+        {
+          "low": 0.30000000000000004,
+          "n": 2,
+          "success_rate": 0.5,
+          "mean_probability": 0.3727707266807556
+        },
+        {
+          "low": 0.4,
+          "n": 6,
+          "success_rate": 0.3333333333333333,
+          "mean_probability": 0.4374878406524658
+        },
+        {
+          "low": 0.5,
+          "n": 1,
+          "success_rate": 1.0,
+          "mean_probability": 0.5912727117538452
+        },
+        {
+          "low": 0.6000000000000001,
+          "n": 3,
+          "success_rate": 0.3333333333333333,
+          "mean_probability": 0.652868390083313
+        },
+        {
+          "low": 0.7000000000000001,
+          "n": 6,
+          "success_rate": 0.6666666666666666,
+          "mean_probability": 0.7689285278320312
+        },
+        {
+          "low": 0.8,
+          "n": 6,
+          "success_rate": 0.8333333333333334,
+          "mean_probability": 0.873738706111908
+        },
+        {
+          "low": 0.9,
+          "n": 173,
+          "success_rate": 0.9653179190751445,
+          "mean_probability": 0.9818048477172852
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "gru_success_s44": {
+      "log_loss": 0.20119005470118775,
+      "brier": 0.053748542049058254,
+      "roc_auc": 0.9101482989241059,
+      "accuracy": 0.93,
+      "f1": 0.9625668449197861,
+      "ece_10_equal_width": 0.04971914017572996,
+      "reliability": [
+        {
+          "low": 0.0,
+          "n": 1,
+          "success_rate": 0.0,
+          "mean_probability": 0.04505075886845589
+        },
+        {
+          "low": 0.1,
+          "n": 3,
+          "success_rate": 0.0,
+          "mean_probability": 0.1321239471435547
+        },
+        {
+          "low": 0.30000000000000004,
+          "n": 1,
+          "success_rate": 0.0,
+          "mean_probability": 0.38681814074516296
+        },
+        {
+          "low": 0.4,
+          "n": 2,
+          "success_rate": 0.5,
+          "mean_probability": 0.48326030373573303
+        },
+        {
+          "low": 0.5,
+          "n": 1,
+          "success_rate": 1.0,
+          "mean_probability": 0.5635920763015747
+        },
+        {
+          "low": 0.6000000000000001,
+          "n": 4,
+          "success_rate": 0.5,
+          "mean_probability": 0.6503491997718811
+        },
+        {
+          "low": 0.7000000000000001,
+          "n": 6,
+          "success_rate": 0.16666666666666666,
+          "mean_probability": 0.7602118849754333
+        },
+        {
+          "low": 0.8,
+          "n": 7,
+          "success_rate": 1.0,
+          "mean_probability": 0.8584381341934204
+        },
+        {
+          "low": 0.9,
+          "n": 175,
+          "success_rate": 0.9657142857142857,
+          "mean_probability": 0.9856691360473633
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    }
+  },
+  "skills": {
+    "constant": {
+      "mae_per_skill": [
+        0.12036339938640594,
+        0.11525485664606094,
+        0.11419583112001419
+      ],
+      "correlation_per_skill": [
+        null,
+        null,
+        null
+      ],
+      "weakness_precision": 0.0,
+      "weakness_recall": 0.0,
+      "weakness_f1": 0.0,
+      "weakest_skill_top1": 0.37
+    },
+    "window_ridge": {
+      "mae_per_skill": [
+        0.0503244586288929,
+        0.14240583777427673,
+        0.07501420378684998
+      ],
+      "correlation_per_skill": [
+        0.8888804841339334,
+        -0.032724389838613116,
+        0.7590801543460218
+      ],
+      "weakness_precision": 0.5189873417721519,
+      "weakness_recall": 0.41,
+      "weakness_f1": 0.4581005586592179,
+      "weakest_skill_top1": 0.54
+    },
+    "gru_probe_s42": {
+      "mae_per_skill": [
+        0.06963232159614563,
+        0.11281517893075943,
+        0.1160215362906456
+      ],
+      "correlation_per_skill": [
+        0.7729002777051438,
+        0.14280557453435477,
+        0.00829254316393611
+      ],
+      "weakness_precision": 0.7692307692307693,
+      "weakness_recall": 0.1,
+      "weakness_f1": 0.17699115044247787,
+      "weakest_skill_top1": 0.49
+    },
+    "gru_probe_s43": {
+      "mae_per_skill": [
+        0.07159634679555893,
+        0.11015752702951431,
+        0.11475890129804611
+      ],
+      "correlation_per_skill": [
+        0.7650434908560563,
+        0.18899401840381427,
+        0.04950808028272053
+      ],
+      "weakness_precision": 0.7,
+      "weakness_recall": 0.07,
+      "weakness_f1": 0.12727272727272726,
+      "weakest_skill_top1": 0.46
+    },
+    "gru_probe_s44": {
+      "mae_per_skill": [
+        0.0714396983385086,
+        0.11057152599096298,
+        0.11277623474597931
+      ],
+      "correlation_per_skill": [
+        0.7639600137457679,
+        0.15360331654159068,
+        0.125765664771154
+      ],
+      "weakness_precision": 0.8571428571428571,
+      "weakness_recall": 0.12,
+      "weakness_f1": 0.21052631578947367,
+      "weakest_skill_top1": 0.45
+    }
+  },
+  "limitation": "Latent-skill probes use synthetic train truth as auxiliary supervision. They do not validate human skills or train the prediction encoder."
+}

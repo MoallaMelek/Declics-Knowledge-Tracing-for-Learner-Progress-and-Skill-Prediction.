@@ -1,0 +1,48 @@
+{
+  "notebook_sha256": "406e107cd83f616c2d3bccf358c585c74cbf418d92f347f0ff543a7c519fc095",
+  "definitions": [
+    {
+      "cell": 38,
+      "name": "fit_len",
+      "sha256": "6fd8befa1e993860b02f5e889de7e73cf3fc1a5cd1f049f46d7a75fb25722988"
+    },
+    {
+      "cell": 38,
+      "name": "load16k",
+      "sha256": "07d4a69feb11b960a68d2c6d21860ae743000d5bfe53ca5a168ad628c12256a3"
+    },
+    {
+      "cell": 38,
+      "name": "feat_audio",
+      "sha256": "52b93c6393cc2394a6bbbe7c60e224d33b66919e5b0f1552236d4dc597ecb4b8"
+    },
+    {
+      "cell": 38,
+      "name": "feat_chroma",
+      "sha256": "849e4fee302759ea74d2bc4ab2b82197833d8557647fb32eeabf33cb95c9d38e"
+    },
+    {
+      "cell": 51,
+      "name": "build_etype",
+      "sha256": "664935ac52e622a7cae68c4a97af2a005ec18e7a2790f62fa436bedacd189db7"
+    },
+    {
+      "cell": 52,
+      "name": "RGATLayer",
+      "sha256": "a61e7dc70b48aad1b8849fe6033a07b988ff3f8fa6362b4dd673cb4d71683b28"
+    },
+    {
+      "cell": 52,
+      "name": "PointerAttn",
+      "sha256": "23c18e4198f6c642aa15c2a63041af577fa6d73eab28cccd18a84238e940ac25"
+    },
+    {
+      "cell": 52,
+      "name": "DeclicGraphNet",
+      "sha256": "ec60d8c5e5fd3a8dc9934f1bfe0fcd28dc9b0a6b2549ada191769ebbb62aad5f"
+    }
+  ],
+  "native_source_modified": false,
+  "training_code_executed": false,
+  "wrapper_environment": "CPU; exact numeric settings from cells 34/38/51; no random model inference"
+}

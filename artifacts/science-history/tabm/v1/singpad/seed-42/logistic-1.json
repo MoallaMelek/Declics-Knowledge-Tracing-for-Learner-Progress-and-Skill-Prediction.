@@ -1,0 +1,81 @@
+{
+  "name": "logistic",
+  "config": 1,
+  "validation": {
+    "concept_group_targets": 55506,
+    "label_weight": 132333.0,
+    "mae": 0.24910765702786497,
+    "rmse": 0.3094404752639651,
+    "log_loss": 0.5126438457812408,
+    "brier": 0.16740210878792045,
+    "mae_note": 0.33871814227144775,
+    "roc_auc": 0.6636432402971888,
+    "pr_auc": 0.8518282474540618,
+    "calibration": [
+      {
+        "lower": 0.1,
+        "label_weight": 2.0,
+        "prediction": 0.19048786840556964,
+        "observed": 0.5
+      },
+      {
+        "lower": 0.2,
+        "label_weight": 124.0,
+        "prediction": 0.2629122751989466,
+        "observed": 0.1693548387096774
+      },
+      {
+        "lower": 0.3,
+        "label_weight": 1019.0,
+        "prediction": 0.36418334046495104,
+        "observed": 0.3395485770363101
+      },
+      {
+        "lower": 0.4,
+        "label_weight": 3653.0,
+        "prediction": 0.45717814673392587,
+        "observed": 0.46400218998083764
+      },
+      {
+        "lower": 0.5,
+        "label_weight": 8252.0,
+        "prediction": 0.5559165140426197,
+        "observed": 0.5714978187106156
+      },
+      {
+        "lower": 0.6,
+        "label_weight": 18104.0,
+        "prediction": 0.6569018070091376,
+        "observed": 0.6621188687582855
+      },
+      {
+        "lower": 0.7,
+        "label_weight": 44528.0,
+        "prediction": 0.7546071576388754,
+        "observed": 0.767696730147323
+      },
+      {
+        "lower": 0.8,
+        "label_weight": 54020.0,
+        "prediction": 0.8464062030100785,
+        "observed": 0.8497223250647908
+      },
+      {
+        "lower": 0.9,
+        "label_weight": 2631.0,
+        "prediction": 0.9083473296967514,
+        "observed": 0.9285442797415432
+      }
+    ],
+    "precision": 0.7780766064217666,
+    "recall": 0.9796337430277902,
+    "f1": 0.8672988681553992,
+    "balanced_accuracy": 0.5338757670612886,
+    "threshold": 0.5,
+    "ece": 0.008315426884821233
+  },
+  "seconds": 1.9221805999986827,
+  "checkpoint_sha256": "2e06bc2a1b67894c4cdbb6d7bcc6039e989b47c76523d2116bbe4ac2f1dadfba",
+  "checkpoint_bytes": 1112,
+  "path": "artifacts\\tabm\\v1\\singpad\\seed-42\\logistic-1.json"
+}

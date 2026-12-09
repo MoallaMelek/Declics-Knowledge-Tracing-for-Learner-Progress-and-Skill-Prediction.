@@ -1,0 +1,14 @@
+{
+  "files": {
+    "axis7\\tabm_benchmark\\pilot.py": {
+      "corrected": "607db3de371e5cc125a8ed6d1d59abe8f4383f63ad91992364a81710003c0784",
+      "original": "96de5f918bd098a7fbe772846f0b59b82e5c2637acb5abffcd77b14c132cc54f"
+    },
+    "axis7\\tabm_benchmark\\confirmation.py": {
+      "corrected": "f291a0b831c03c87ae5f6441b919c09ace1b09ce967b13acaaf3c887fda56e8e",
+      "original": "8441b649cdc520fc201a4f371c749c43613b9973b207d338bad7dfeb31fbf3e6"
+    }
+  },
+  "reason": "Before any new confirmation: correct generator four-return interface and enforce learner identity disjointness; allow only these exact audited corrections. No architecture, hyperparameters, budgets or selection thresholds changed.",
+  "utc": "2026-12-07T17:15:46.8674996Z"
+}

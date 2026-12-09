@@ -1,0 +1,178 @@
+{
+  "version": "synthetic-musical-longitudinal-v1",
+  "target": "next_true_correct_fraction",
+  "tolerance_ms": 80,
+  "success_threshold": 0.6,
+  "regimes": {
+    "A": {
+      "learning": 0.0,
+      "forgetting": 0.0,
+      "difficulty": 0.1,
+      "order": 0.0,
+      "drift": 0.02,
+      "missing": 0.02,
+      "noise_ms": 3.0,
+      "label": "Persistence-dominant stable latent ability"
+    },
+    "B": {
+      "learning": 1.0,
+      "forgetting": 0.0,
+      "difficulty": 0.7,
+      "order": 0.2,
+      "drift": 0.1,
+      "missing": 0.03,
+      "noise_ms": 6.0,
+      "label": "Progressive practice"
+    },
+    "C": {
+      "learning": 0.8,
+      "forgetting": 0.15,
+      "difficulty": 0.8,
+      "order": 1.0,
+      "drift": 0.35,
+      "missing": 0.05,
+      "noise_ms": 7.0,
+      "label": "Interleaving, repetitions and fatigue"
+    },
+    "D": {
+      "learning": 0.3,
+      "forgetting": 0.0,
+      "difficulty": 1.8,
+      "order": 0.1,
+      "drift": 0.1,
+      "missing": 0.03,
+      "noise_ms": 5.0,
+      "label": "Structural exercise demand dominates"
+    },
+    "E": {
+      "learning": 0.4,
+      "forgetting": 0.0,
+      "difficulty": 0.6,
+      "order": 0.3,
+      "drift": 1.5,
+      "missing": 0.04,
+      "noise_ms": 5.0,
+      "label": "Persistent continuous timing drift"
+    },
+    "F": {
+      "learning": 0.8,
+      "forgetting": 2.0,
+      "difficulty": 0.7,
+      "order": 0.2,
+      "drift": 0.2,
+      "missing": 0.04,
+      "noise_ms": 6.0,
+      "label": "Irregular practice and forgetting"
+    },
+    "G": {
+      "learning": 0.7,
+      "forgetting": 0.5,
+      "difficulty": 0.8,
+      "order": 0.3,
+      "drift": 0.3,
+      "missing": 0.4,
+      "noise_ms": 25.0,
+      "label": "Noisy and capture-dependent missing observations"
+    },
+    "H": {
+      "learning": 0.8,
+      "forgetting": 0.6,
+      "difficulty": 1.0,
+      "order": 0.5,
+      "drift": 0.4,
+      "missing": 0.1,
+      "noise_ms": 10.0,
+      "label": "OOD families and shifted test population"
+    }
+  },
+  "train_learners": 500,
+  "validation_learners": 100,
+  "test_learners": 200,
+  "attempts_max": 100,
+  "main_history": 20,
+  "train_query_indices": [
+    9,
+    19,
+    39,
+    59,
+    79,
+    99
+  ],
+  "main_test_query_index": 59,
+  "conditions": [
+    "H",
+    "HS",
+    "HC",
+    "HSC",
+    "HT",
+    "HSCT"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs_max": 14,
+  "patience": 4,
+  "hidden": 24,
+  "optimizer": "AdamW lr=.003 wd=.001; batch128; gradient norm2; MSE; validation checkpoint",
+  "primary_metric": "MAE; learner-cluster bootstrap; all negative results retained",
+  "selection": "All predefined architectures reported; no test-based selection; fixed ML hyperparameters",
+  "learning_curve": {
+    "regime": "C",
+    "nested_train_sizes": [
+      100,
+      500,
+      1000,
+      5000,
+      10000
+    ],
+    "test_cohort": "C/test common n200",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "history_ablation": {
+    "regime": "C",
+    "lengths": [
+      1,
+      4,
+      10,
+      20,
+      50
+    ],
+    "same_query_index": 59,
+    "condition": "HSCT",
+    "train_n": 500
+  },
+  "order_ablation": "C HSCT shuffled same whole records including masks/items; train and test; same query/last baseline",
+  "robustness": "Frozen C HSCT models under observation-only deletion/noise; truth unchanged; G naturally noisy; H unseen families plus shift",
+  "secondary_tasks": "Separate success classifiers; latent-skill probes trained only on train truth as auxiliary labels, never feature inputs; weakness threshold .45",
+  "budget_rule": "Pilot is excluded; prioritize all8x6 main cells. Record any resource-limited extension omissions, do not select by favourable test results.",
+  "dependencies": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5"
+  },
+  "resources": {
+    "cpu_count": 12,
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "torch_threads": 2,
+    "cuda": false,
+    "ram_total_bytes": 25439191040,
+    "ram_available_bytes": 6824734720
+  },
+  "code_sha256": {
+    "__init__.py": "01dbd756ee047dfe38c6261b6e729f30f0a2d0ca53278e2f349ba270f58f3982",
+    "catalog.py": "0e0b533cc62003bafd2420acbe6010dcfb5319dfb6503949cba3a9949e2c6e44",
+    "generator.py": "49ad88cd37fbbf0b4a9420dbbddf4341cb376ca20640c067160974f342f534f4",
+    "features.py": "c7af063e0f1d1e5dc3be185059bf646b0a6b7ba30f48efc1b6624df322bff304",
+    "models.py": "b60405b00be12ccf8c9a48c71736e782a24b894844ff25186dd491551d0ceee3",
+    "experiment.py": "601d734a455f9e8d9620785c317626d58257fd02dd4e90ff84f33c1485b4a245",
+    "extensions.py": "a85d7c098f8177bbb52cd4ebabf9be5eac05938cde002a997c475ca10e96f971"
+  },
+  "frozen_utc": "2026-12-07T03:11:30Z"
+}

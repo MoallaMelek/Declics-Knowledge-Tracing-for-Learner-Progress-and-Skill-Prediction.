@@ -1,0 +1,15 @@
+{
+  "name": "MultimodalGRU",
+  "seed": 42,
+  "hidden": 48,
+  "item_count": 54,
+  "K": 9,
+  "context": 256,
+  "epochs": 18,
+  "validation_logloss": 0.48468753854580005,
+  "train_seconds": 1.3883732029999578,
+  "parameters": 23969,
+  "dtype": "float32",
+  "selected_by": "validation_logloss",
+  "synthetic": true
+}

@@ -1,0 +1,225 @@
+{
+  "config": {
+    "version": "synthetic-musical-longitudinal-v1",
+    "regime": "E",
+    "condition": "HSCT",
+    "train_n": 500,
+    "history": 20,
+    "tag": "core",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "variants": [
+      "enhanced",
+      "residual",
+      "time"
+    ],
+    "epochs": 14,
+    "shuffle": false,
+    "mask_features": true,
+    "train_times": [
+      9,
+      19,
+      39,
+      59,
+      79,
+      99
+    ],
+    "test_times": [
+      59
+    ],
+    "ml": true
+  },
+  "metrics": {
+    "last": {
+      "mae": 0.08702900260686874,
+      "rmse": 0.11496585607528687,
+      "learner_bootstrap_mae_ci95": [
+        0.07622089050710201,
+        0.09654014874249697
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "history_mean": {
+      "mae": 0.09026892046630383,
+      "rmse": 0.11952071201516214,
+      "learner_bootstrap_mae_ci95": [
+        0.080135586572811,
+        0.10075948018729686
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "ema": {
+      "mae": 0.07833115756511688,
+      "rmse": 0.10175437480211258,
+      "learner_bootstrap_mae_ci95": [
+        0.06954588368535042,
+        0.0865548251196742
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "constant": {
+      "mae": 0.12122564017772675,
+      "rmse": 0.15312093496322632,
+      "learner_bootstrap_mae_ci95": [
+        0.10869215577840804,
+        0.1339244544506073
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "ridge": {
+      "mae": 0.09566321223974228,
+      "rmse": 0.11768137663602829,
+      "learner_bootstrap_mae_ci95": [
+        0.08618562016636133,
+        0.10544231683015823
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "forest": {
+      "mae": 0.0733077200186876,
+      "rmse": 0.09765334535902125,
+      "learner_bootstrap_mae_ci95": [
+        0.06421771315396185,
+        0.08195707160718028
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "histgb": {
+      "mae": 0.07073117696289087,
+      "rmse": 0.09591282707478285,
+      "learner_bootstrap_mae_ci95": [
+        0.06203749400454155,
+        0.07892252034143993
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "ridge_residual": {
+      "mae": 0.09696163237094879,
+      "rmse": 0.11938086152076721,
+      "learner_bootstrap_mae_ci95": [
+        0.08683332111686468,
+        0.10688828472048044
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_enhanced_s42": {
+      "mae": 0.07590580731630325,
+      "rmse": 0.09971760213375092,
+      "learner_bootstrap_mae_ci95": [
+        0.06715646553784609,
+        0.08514671679586172
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_enhanced_s43": {
+      "mae": 0.07509076595306396,
+      "rmse": 0.09852323681116104,
+      "learner_bootstrap_mae_ci95": [
+        0.06581830289214849,
+        0.08396451324224471
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_enhanced_s44": {
+      "mae": 0.07459872215986252,
+      "rmse": 0.0960061103105545,
+      "learner_bootstrap_mae_ci95": [
+        0.06647699307650327,
+        0.08298193179070949
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_residual_s42": {
+      "mae": 0.07909982651472092,
+      "rmse": 0.10047809779644012,
+      "learner_bootstrap_mae_ci95": [
+        0.07055077571421861,
+        0.08777065314352513
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_residual_s43": {
+      "mae": 0.07999461144208908,
+      "rmse": 0.10145479440689087,
+      "learner_bootstrap_mae_ci95": [
+        0.07126561142504215,
+        0.08840038813650608
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_residual_s44": {
+      "mae": 0.08161303400993347,
+      "rmse": 0.10429053008556366,
+      "learner_bootstrap_mae_ci95": [
+        0.07241678144782782,
+        0.08972738478332758
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_time_s42": {
+      "mae": 0.07565341144800186,
+      "rmse": 0.09952279180288315,
+      "learner_bootstrap_mae_ci95": [
+        0.06700800489634276,
+        0.08492788709700108
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_time_s43": {
+      "mae": 0.07470349222421646,
+      "rmse": 0.09826687723398209,
+      "learner_bootstrap_mae_ci95": [
+        0.06546656768769026,
+        0.08361343517899514
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    },
+    "gru_time_s44": {
+      "mae": 0.07437321543693542,
+      "rmse": 0.09593106061220169,
+      "learner_bootstrap_mae_ci95": [
+        0.0662411492317915,
+        0.08254564050585031
+      ],
+      "n_queries": 200,
+      "n_learners": 200
+    }
+  },
+  "training_seconds": {
+    "ridge": 0.20527549996040761,
+    "forest": 11.470201099989936,
+    "histgb": 7.92162899998948,
+    "gru_enhanced_s42": 4.0806348999612965,
+    "gru_enhanced_s43": 4.264713299984578,
+    "gru_enhanced_s44": 4.494397200003732,
+    "gru_residual_s42": 4.02465450001182,
+    "gru_residual_s43": 4.146014900004957,
+    "gru_residual_s44": 4.175818299991079,
+    "gru_time_s42": 4.371574999997392,
+    "gru_time_s43": 4.454394999949727,
+    "gru_time_s44": 4.314238200022373
+  },
+  "train_queries": 2129,
+  "test_queries": 200,
+  "provenance": "SYNTHETIC",
+  "complete": true
+}

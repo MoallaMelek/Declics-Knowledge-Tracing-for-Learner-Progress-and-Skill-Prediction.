@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DÉCLIC — laboratoire multimodal</title><link rel="icon" href="/web/favicon.svg">
+<script src="/web/ds/theme.js?v=14.6"></script>
+<link rel="stylesheet" href="/web/declic.css?v=9.0"><link rel="stylesheet" href="/web/labo.css?v=9.0">
+<link rel="stylesheet" href="/web/multimodal.css?v=3"><link rel="stylesheet" href="/web/ds/glass-lab.css?v=1.0"></head>
+<body><a class="skip" href="#main">Aller au contenu</a>
+<header class="site-bar"><div class="wrap"><a class="wordmark" href="/"><b>déclic</b><span>apprentissage musical</span></a>
+<nav class="site-nav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/web/labo.html">Laboratoire</a><a href="/web/living.html">Rejeu O08 historique</a><a href="/web/multimodal.html" aria-current="page">Multimodal</a></nav></div></header>
+<main id="main" tabindex="-1"><section class="wrap page-head"><p class="eyebrow">O08 · expérience académique réelle</p>
+<h1>Du geste observé au prochain essai</h1><p class="lede">Onze violonistes, quatre essais par séquence. On relie les ressources, on lit le passé et on teste ce qu’un petit GRU peut réellement prévoir.</p>
+<p class="mm-notice">PD mesure la ressemblance du geste avec un avatar expert. Une faible distance est une plus grande ressemblance ; ce n’est pas une note de maîtrise musicale.</p>
+<div id="overview" class="mm-stats" aria-live="polite">Chargement des données préparées…</div>
+<nav class="mm-toc" aria-label="Sections de la page"><a href="#chain-title">Chaîne</a><a href="#learner-title">Séquence</a><a href="#media-title">Partition et audio</a><a href="#gru-title">GRU</a><a href="#results-title">Résultats</a><a href="#timing-title">Étude temporelle</a><a href="#limits-title">Limites</a></nav></section>
+
+<section class="wrap block" aria-labelledby="chain-title"><div class="block-head"><h2 id="chain-title">La chaîne réellement disponible</h2><p class="sub">Ces états sont relus à chaque chargement depuis le jeu de données actif : ils changeront seuls après un raccordement réel.</p></div>
+<ol class="route mm-chain"><li><h3>Partition · contribution OMR</h3><p>PDF d’origine et métadonnées de notation vérifiées. Import du vrai Score, MIDI et MusicXML du collègue.</p><span id="state-omr" class="mm-state">Lecture de l’état…</span></li>
+<li><h3>Performance · contribution coordination</h3><p>88 audios décodés. Prétraitement original et ordre des 90 canaux du GraphNet prêts.</p><span id="state-coordination" class="mm-state">Lecture de l’état…</span></li>
+<li><h3>Intelligence O08</h3><p>Historique gestuel observé, masques et petit GRU entraîné séparément. Les anciens modèles restent dans leur domaine.</p><span id="state-o08" class="mm-state">Lecture de l’état…</span></li></ol>
+<div class="sheet pad"><h3>État détaillé des raccordements</h3><div id="producers" class="mm-table-scroll" aria-live="polite"></div>
+<p class="fine">Les transcriptions optiques testées restent en revue. Les conditions avec coordination ne produisent aucune valeur de substitution. Les références symboliques ne sont jamais présentées comme des réussites OMR.</p></div></section>
+
+<section class="wrap block" aria-labelledby="learner-title"><div class="block-head"><h2 id="learner-title">Suivre une vraie séquence</h2><p class="sub">La prévision s’appuie uniquement sur les essais visibles à gauche. Le modèle de ce participant a été entraîné sur d’autres personnes.</p></div>
+<div class="sheet pad"><div class="mm-controls">
+<label>Participant<select id="learner" aria-label="Participant"></select></label>
+<label>Condition avatar<select id="condition"><option value="3D">3D</option><option value="2D">2D</option></select></label>
+<label>Informations<select id="information"><option value="H">H · historique</option><option value="HS">HS · historique + notation initiale</option><option value="HC">HC · coordination indisponible</option><option value="HSC">HSC · coordination indisponible</option></select></label>
+<label>Essais observés <output id="cutoff-label">3</output><input id="cutoff" type="range" min="1" max="3" step="1" value="3"></label></div>
+<div id="selection-status" class="mm-status" role="status"></div>
+<div class="mm-columns"><div><h3>Historique observé</h3><div id="history-chart" class="mm-chart"></div><div id="history-table"></div></div>
+<div class="mm-forecast"><h3>Essai suivant</h3><div id="forecast" aria-live="polite"></div><button id="reveal" class="btn btn-secondary" type="button" disabled>Révéler le résultat réel</button><div id="revealed" aria-live="polite"></div></div></div>
+<div id="description" class="mm-notice"></div><details><summary>Provenance, éligibilité et données réellement utilisées</summary><p class="fine">Réponse brute de l’API : les identifiants techniques restent en anglais car ce sont les noms utilisés dans le code.</p><pre id="provenance"></pre></details></div></section>
+
+<section class="wrap block" aria-labelledby="media-title"><div class="block-head"><h2 id="media-title">Même participant, même fragment</h2><p class="sub">La correspondance des fichiers est vérifiée. L’alignement note à note avec le PDF reste à confirmer.</p></div>
+<div class="mm-columns"><div class="sheet pad"><h3 id="score-title">Partition publiée</h3>
+<figure class="mm-score"><img id="score-preview" alt="Première page de la partition du fragment sélectionné" width="1190" height="1684"><figcaption id="score-caption">Aperçu en attente.</figcaption></figure>
+<a id="score-link" target="_blank" rel="noopener">Ouvrir le PDF original complet</a></div>
+<div class="sheet pad"><h3>Écouter l’essai observé</h3><p id="audio-title"></p><audio id="audio" controls preload="metadata"></audio><p id="audio-duration" class="fine" aria-live="polite"></p>
+<h3>Référence de l’expert</h3><p id="expert-title" class="fine"></p><audio id="expert-audio" controls preload="metadata"></audio><p id="expert-duration" class="fine" aria-live="polite"></p>
+<div id="score-features"></div>
+<h3>Diagnostic d’alignement audio → expert</h3><div id="alignment-record" aria-live="polite"></div>
+<p class="fine">Les régions gestuelles ne sont pas des notes. Pas de tempo calendaire inventé ni d’erreur d’attaque déduite du PD.</p></div></div></section>
+
+<section class="wrap block" aria-labelledby="gru-title"><div class="block-head"><h2 id="gru-title">À l’intérieur du GRU entraîné</h2><p class="sub">Activations exactes du checkpoint évalué, calculées sur l’historique sélectionné. Douze dimensions d’état caché ; aucune animation fictive.</p></div>
+<div class="sheet pad"><div id="gru-trace"></div><details><summary>Lire les portes et l’équation</summary>
+<p>À chaque essai passé t, le GRU reçoit x<sub>t</sub> (PD, dSI, couverture, rang de l’essai, variation de PD, normalisés sur les personnes d’entraînement) et son état précédent h<sub>t−1</sub>.</p>
+<ul class="mm-equations"><li><b>r · réinitialisation</b> : r = σ(W<sub>ir</sub>x<sub>t</sub> + b<sub>ir</sub> + W<sub>hr</sub>h<sub>t−1</sub> + b<sub>hr</sub>) décide quelle part de l’état passé entre dans le candidat.</li>
+<li><b>z · mise à jour</b> : z = σ(W<sub>iz</sub>x<sub>t</sub> + b<sub>iz</sub> + W<sub>hz</sub>h<sub>t−1</sub> + b<sub>hz</sub>) règle la part de l’ancien état conservée.</li>
+<li><b>n · candidat</b> : n = tanh(W<sub>in</sub>x<sub>t</sub> + b<sub>in</sub> + r ⊙ (W<sub>hn</sub>h<sub>t−1</sub> + b<sub>hn</sub>)).</li>
+<li><b>h · état caché</b> : h<sub>t</sub> = (1 − z) ⊙ n + z ⊙ h<sub>t−1</sub>.</li>
+<li><b>Tête</b> : PD̂ = Softplus(W<sub>2</sub> tanh(W<sub>1</sub>[h<sub>T</sub> ; contexte ; embedding du fragment] + b<sub>1</sub>) + b<sub>2</sub>), toujours positive.</li></ul>
+<p>Ces dimensions ne sont pas des compétences musicales nommées. Bleu : valeur positive ; orange : valeur négative ; l’intensité suit la valeur absolue.</p></details></div></section>
+
+<section class="wrap block" aria-labelledby="results-title"><div class="block-head"><h2 id="results-title">Comparer ML, DL et ablations</h2><p class="sub">Test principal : 22 prévisions T4, regroupées en 11 participants. MAE en unités PD ; plus faible est meilleur. Les trois graines mesurent la variabilité d’optimisation.</p></div>
+<div class="sheet pad"><h3>Résultats pré-enregistrés (v1)</h3><div id="results" class="mm-table-scroll"></div><div id="matrix" class="mm-table-scroll"></div><p class="mm-notice">HS emploie seulement le contexte initial de notation vérifié. Avec quatre fragments et leur identité déjà fournie à H, ces variables sont redondantes : cette comparaison ne prouve pas un bénéfice de reconnaissance OMR.</p><p id="comparison"></p>
+<h3>Variabilité sur les trois graines</h3><p class="fine">Recalculée depuis les prédictions sauvegardées de v1, sans réentraînement. Trois graines ne sont pas trois cohortes.</p><div id="seed-table" class="mm-table-scroll"></div>
+<h3>Comparaisons post-hoc avec la persistance</h3><p class="fine">Non prévues dans le protocole pré-enregistré : descriptives et exploratoires. Une différence positive signifie que le modèle fait pire que la dernière valeur observée.</p><div id="posthoc-table" class="mm-table-scroll"></div>
+<details><summary>Erreur de chaque participant (test principal T4)</summary><div id="participants-table" class="mm-table-scroll"></div><p class="fine">Moyenne des graines = moyenne des trois erreurs du GRU, pas un modèle d’ensemble. La valeur la plus faible de chaque ligne est en gras.</p></details>
+<p id="analysis-check" class="fine"></p></div></section>
+
+<section class="wrap block" aria-labelledby="timing-title"><div class="block-head"><h2 id="timing-title">Étude temporelle (Time-Aware GRU) sur Yousician</h2><p class="sub">Six entraînements réels : GRU standard contre GRU avec intervalles passés, graines 42, 17 et 83, huit époques. Violin AR n’a pas de dates : aucune décroissance calendaire n’y est revendiquée.</p></div>
+<div class="sheet pad"><div class="mm-columns"><div id="timing-chart" class="mm-chart mm-chart-tall"></div><div id="timing-summary"></div></div><div id="timing-table" class="mm-table-scroll"></div><ul id="timing-reading"></ul></div></section>
+
+<section class="wrap block" aria-labelledby="limits-title"><div class="block-head"><h2 id="limits-title">Ce qu’on peut défendre</h2></div><div class="sheet pad"><ul id="limits"></ul>
+<p>Les compétences affichées restent descriptives. Une tendance de PD n’établit ni compétence musicale générale, ni efficacité pédagogique causale. Les résultats SingPAD, Yousician et AMME restent conservés séparément.</p>
+<p><a href="/web/living.html">Revoir les modèles O08 historiques</a> · <a href="/web/labo.html">Retour au laboratoire</a></p></div></section>
+</main><footer class="site-foot"><div class="wrap"><p>DÉCLIC · O08 — données réelles, preuves et limites explicites.</p></div></footer>
+<script src="/web/multimodal.js?v=2" defer></script></body></html>

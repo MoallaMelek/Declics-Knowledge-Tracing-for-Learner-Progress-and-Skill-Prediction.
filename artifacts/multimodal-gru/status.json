@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "seconds": 111.67908288900003,
+  "main_models": [
+    "Elo",
+    "EnhancedGRU",
+    "TimeAwareGRU",
+    "MultimodalGRU"
+  ],
+  "ml_control": true,
+  "seeds": [
+    42,
+    83
+  ],
+  "n": 1000,
+  "test_attempts": 22747,
+  "winner": "MultimodalGRU",
+  "synthetic": true
+}

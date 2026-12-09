@@ -1,0 +1,240 @@
+{
+  "gru_enhanced_s42": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.03482848548706763,
+        "validation_loss": 0.0075342413038015366
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.007757547612781832,
+        "validation_loss": 0.007744480390101671
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.006492234079908348,
+        "validation_loss": 0.0066619012504816055
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.006166795107663282,
+        "validation_loss": 0.006589685101062059
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0060377102070913,
+        "validation_loss": 0.006554724182933569
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.005981008744362844,
+        "validation_loss": 0.006529099773615599
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.005917016323925662,
+        "validation_loss": 0.006509747356176376
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.005840381956603045,
+        "validation_loss": 0.006503726821392775
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.005760683847626357,
+        "validation_loss": 0.00648470688611269
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.005683304720393187,
+        "validation_loss": 0.006516458000987768
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.005592133561378585,
+        "validation_loss": 0.006494932342320681
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.005482619333308944,
+        "validation_loss": 0.006518078967928886
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.005388583310707533,
+        "validation_loss": 0.006601122207939625
+      }
+    ],
+    "seed": 42,
+    "variant": "enhanced",
+    "task": "fraction",
+    "seconds": 3.1092248000204563,
+    "hidden": 24,
+    "features": 22,
+    "context": 11
+  },
+  "gru_enhanced_s43": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.037175452309237446,
+        "validation_loss": 0.008610233664512634
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.008340510643140842,
+        "validation_loss": 0.008071113377809525
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.006452848129280232,
+        "validation_loss": 0.006770089268684387
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.006027012072523354,
+        "validation_loss": 0.006730927154421806
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0059179905640120555,
+        "validation_loss": 0.006692245602607727
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.005890573317590671,
+        "validation_loss": 0.006693370174616575
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.005837368729192887,
+        "validation_loss": 0.006675078999251127
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.005828135346931745,
+        "validation_loss": 0.006681365892291069
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.005761968708299874,
+        "validation_loss": 0.0066570108756423
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.005717241158281718,
+        "validation_loss": 0.006660151295363903
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.005678803679987047,
+        "validation_loss": 0.006653355900198221
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.005636452927799623,
+        "validation_loss": 0.006653604097664356
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0055863994782145675,
+        "validation_loss": 0.006657732184976339
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.005549401005946787,
+        "validation_loss": 0.0067088408395648
+      }
+    ],
+    "seed": 43,
+    "variant": "enhanced",
+    "task": "fraction",
+    "seconds": 2.774371799954679,
+    "hidden": 24,
+    "features": 22,
+    "context": 11
+  },
+  "gru_enhanced_s44": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.026725641902822162,
+        "validation_loss": 0.008919719606637955
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.008382370424754143,
+        "validation_loss": 0.007463472429662943
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0065786906885444574,
+        "validation_loss": 0.0068244244903326035
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.006283326815132039,
+        "validation_loss": 0.0067030880600214005
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.006149640423414365,
+        "validation_loss": 0.006610873155295849
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.006040641191208178,
+        "validation_loss": 0.006538751535117626
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0059617302357567676,
+        "validation_loss": 0.0064696576446294785
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.00587977911671691,
+        "validation_loss": 0.006392464507371187
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.005774473876457163,
+        "validation_loss": 0.006337447091937065
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.005682497110149455,
+        "validation_loss": 0.006264616269618273
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.00559044432581705,
+        "validation_loss": 0.0062336851842701435
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.005497754877275787,
+        "validation_loss": 0.006154645700007677
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0054406534280279,
+        "validation_loss": 0.006100154481828213
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.005322033000677349,
+        "validation_loss": 0.006121235899627209
+      }
+    ],
+    "seed": 44,
+    "variant": "enhanced",
+    "task": "fraction",
+    "seconds": 3.4126350000151433,
+    "hidden": 24,
+    "features": 22,
+    "context": 11
+  }
+}

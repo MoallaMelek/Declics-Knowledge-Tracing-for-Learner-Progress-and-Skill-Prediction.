@@ -1,0 +1,32 @@
+{
+  "version": "closure-F-competencies-v1",
+  "utc": "2026-12-07T14:14:12Z",
+  "scope": "One final competency confirmation, not expansion of the rejected multitask benchmark; no training, no architectural correction.",
+  "pilot_multitask_gate": false,
+  "regime": "F",
+  "condition": "HSCT",
+  "n_train": 500,
+  "n_test": 1000,
+  "seed": 101001,
+  "attempts": 100,
+  "query_index": 59,
+  "history": 20,
+  "primary_candidate": "skills",
+  "candidate_seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_baseline_selected_on_validation": "skills-histgb",
+  "primary_metric": "mean absolute error across three skills, averaged by learner and across optimization seeds",
+  "primary_comparisons": 1,
+  "thresholds": "unchanged saved validation thresholds; no test tuning",
+  "secondary_controls": "Existing matched specialists and MT candidates, no new fitting; descriptive only",
+  "code_sha256": "5ab60e48608acf9509ccfd853036a5b7d3c1b4580d62cf952c894fc9806b5618",
+  "checkpoints": {
+    "42": "5cc1204dad60aac13f17771c2d6eb67a2677789733ca5bfbf67087eb0762c4bf",
+    "43": "dbea98bcfe899583ce908c3dc33de08a22bed1f5bea9f5be6ea874a7c65f2f67",
+    "44": "3c7857a71835495b521cd48f0a39abcaadad8523bb3e88b3e19af32c2608b4f1"
+  },
+  "ml_sha256": "851f16f9b66d0a12aef6facbd86d26698017628a25669ac0bb2227dcad581054"
+}

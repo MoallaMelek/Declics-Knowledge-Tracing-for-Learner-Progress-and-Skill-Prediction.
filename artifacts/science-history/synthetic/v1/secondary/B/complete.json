@@ -1,0 +1,178 @@
+{
+  "provenance": "SYNTHETIC",
+  "classification": {
+    "constant": {
+      "log_loss": 0.012625839923157831,
+      "brier": 0.00015741386934951148,
+      "roc_auc": null,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "ece_10_equal_width": 0.012546468401486988,
+      "reliability": [
+        {
+          "low": 0.9,
+          "n": 200,
+          "success_rate": 1.0,
+          "mean_probability": 0.987453531598513
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "logistic": {
+      "log_loss": 0.00027644010247053323,
+      "brier": 3.0190328941096227e-07,
+      "roc_auc": null,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "ece_10_equal_width": 0.0002762889420964143,
+      "reliability": [
+        {
+          "low": 0.9,
+          "n": 200,
+          "success_rate": 1.0,
+          "mean_probability": 0.9997237110579036
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "gru_success_s42": {
+      "log_loss": 0.011151078875495445,
+      "brier": 0.0001246004244775989,
+      "roc_auc": null,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "ece_10_equal_width": 0.011088252067565918,
+      "reliability": [
+        {
+          "low": 0.9,
+          "n": 200,
+          "success_rate": 1.0,
+          "mean_probability": 0.9889117479324341
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "gru_success_s43": {
+      "log_loss": 0.007301342651223884,
+      "brier": 5.4997695541896263e-05,
+      "roc_auc": null,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "ece_10_equal_width": 0.007273733615875244,
+      "reliability": [
+        {
+          "low": 0.9,
+          "n": 200,
+          "success_rate": 1.0,
+          "mean_probability": 0.9927262663841248
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    },
+    "gru_success_s44": {
+      "log_loss": 0.009439495964206786,
+      "brier": 8.996083806545486e-05,
+      "roc_auc": null,
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "ece_10_equal_width": 0.009394228458404541,
+      "reliability": [
+        {
+          "low": 0.9,
+          "n": 200,
+          "success_rate": 1.0,
+          "mean_probability": 0.9906057715415955
+        }
+      ],
+      "coverage": 1.0,
+      "n": 200
+    }
+  },
+  "skills": {
+    "constant": {
+      "mae_per_skill": [
+        0.13354447484016418,
+        0.11878092586994171,
+        0.11794928461313248
+      ],
+      "correlation_per_skill": [
+        null,
+        null,
+        null
+      ],
+      "weakness_precision": 0.0,
+      "weakness_recall": 0.0,
+      "weakness_f1": 0.0,
+      "weakest_skill_top1": 0.455
+    },
+    "window_ridge": {
+      "mae_per_skill": [
+        0.048127904534339905,
+        0.1269194483757019,
+        0.06347691267728806
+      ],
+      "correlation_per_skill": [
+        0.8846222429215691,
+        0.09139564072901596,
+        0.8048444236256166
+      ],
+      "weakness_precision": 0.4375,
+      "weakness_recall": 0.21212121212121213,
+      "weakness_f1": 0.2857142857142857,
+      "weakest_skill_top1": 0.635
+    },
+    "gru_probe_s42": {
+      "mae_per_skill": [
+        0.06535720080137253,
+        0.10667560249567032,
+        0.10588548332452774
+      ],
+      "correlation_per_skill": [
+        0.7803184109784173,
+        0.19075735993857995,
+        0.1799831155089749
+      ],
+      "weakness_precision": 1.0,
+      "weakness_recall": 0.030303030303030304,
+      "weakness_f1": 0.058823529411764705,
+      "weakest_skill_top1": 0.515
+    },
+    "gru_probe_s43": {
+      "mae_per_skill": [
+        0.07392380386590958,
+        0.10831544548273087,
+        0.10632212460041046
+      ],
+      "correlation_per_skill": [
+        0.723294387137709,
+        0.14258594636259375,
+        0.1986772993950145
+      ],
+      "weakness_precision": 0.0,
+      "weakness_recall": 0.0,
+      "weakness_f1": 0.0,
+      "weakest_skill_top1": 0.52
+    },
+    "gru_probe_s44": {
+      "mae_per_skill": [
+        0.06016862392425537,
+        0.10524856299161911,
+        0.10245691984891891
+      ],
+      "correlation_per_skill": [
+        0.8277033649416271,
+        0.15487607266213602,
+        0.26416565417825577
+      ],
+      "weakness_precision": 0.0,
+      "weakness_recall": 0.0,
+      "weakness_f1": 0.0,
+      "weakest_skill_top1": 0.52
+    }
+  },
+  "limitation": "Latent-skill probes use synthetic train truth as auxiliary supervision. They do not validate human skills or train the prediction encoder."
+}

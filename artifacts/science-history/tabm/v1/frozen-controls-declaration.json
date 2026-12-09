@@ -1,0 +1,332 @@
+{
+  "scope": "Existing frozen GRUs, secondary descriptive controls only; architecture input representations differ from tabular encoding",
+  "no_training": true,
+  "no_test_selection": true,
+  "checkpoints": [
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_enhanced_s42.pt",
+      "sha256": "f22ea8d449a2a9476dfc050830042b0d6ad1b8326f1b9b3b73d2cd08c103468b"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_enhanced_s43.pt",
+      "sha256": "11f7722f57f6564711a371cb3a379752d56cbffe92716d13089e59af311e49c8"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_enhanced_s44.pt",
+      "sha256": "41affd05729a6c22c6db5445406bfe844c1609b32f55cf45d2e5f89063bf44dc"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_residual_s42.pt",
+      "sha256": "c33fdcd4a7d889c13b471caa2a10d6b7bdf59ae92c8c157642b1f976ea05567d"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_residual_s43.pt",
+      "sha256": "58b98614f0950d214a675ed7e728cae2afec7553bc344e8fa616a6cd77974796"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_residual_s44.pt",
+      "sha256": "e518a82a0f457c3faed502e46ecfeec8e72e62ec4bb7c55626835dc19cac796e"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_time_s42.pt",
+      "sha256": "1b331df56b3ce36a9d0ee7a4fa1e2d20a9df1a57e7139444974f672bfe7f13c6"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_time_s43.pt",
+      "sha256": "d77347f604fb436c675e5b98a5c5f854c79501fb4ec87468157ea5fc3af34cd9"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\C\\HSCT\\n500-l20\\gru_time_s44.pt",
+      "sha256": "5eacd667e56faa8714e03114abbe76e3329d1b1fab407d71c31f13f1d24f383e"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\mt_derived-s42\\model.pt",
+      "sha256": "d53d84781cb0d20afbf8f8279c6fddec13407fdc139a443e95da03411affcc13"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\mt_derived-s43\\model.pt",
+      "sha256": "a7c96590a4fba5cd20030a8d1c76de2b8b93acfbd480440494aad478c56c19a5"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\mt_derived-s44\\model.pt",
+      "sha256": "6096cb62325f51c75f6dbb06d94063e90fb7633c7c7051ca716ecf6a7cd745c0"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\mt_direct-s42\\model.pt",
+      "sha256": "f2caa505836c2dd52760685648765f187f8c1c46442b4e4e4334fc66c1e7f4f9"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\mt_direct-s43\\model.pt",
+      "sha256": "7c5ddb64d48d4d1e2fb7f1fb3a4972c28966c911cdf3512bd807b5ebf97fa068"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\mt_direct-s44\\model.pt",
+      "sha256": "78faa3966f4458f520b9d126269b9803cbb9bf0b5929768a880723f3363b2438"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\performance-s42\\model.pt",
+      "sha256": "ba6c7aa142bc6dd9746b614eb5949517d175c90a194f9a98d07573d4bd858c24"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\performance-s43\\model.pt",
+      "sha256": "66609729574698119319aaa3924b5d1af59a496250b5764f422a10a149648e07"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\performance-s44\\model.pt",
+      "sha256": "5fac7e8488832dfada0cee4d2151e4ac49676925d1a3d26ef52e026b1d18519f"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\skills-s42\\model.pt",
+      "sha256": "53e2c7c0bcd6d9a63068c71646e87efe2d4b46d1c5c3a43c72ee865446d1d339"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\skills-s43\\model.pt",
+      "sha256": "a88596218fa264e73de39d19776870c9cf441a40923e53cae7e4facbb92122af"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\skills-s44\\model.pt",
+      "sha256": "6dcd32f4c4fb239d3db58b38dbe98aaa99add7b674ba675da47858096c5fb520"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\success-s42\\model.pt",
+      "sha256": "ddbccde5fc82f9c1b694856187096a748d439eae7f9552df8624c2dc645e583a"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\success-s43\\model.pt",
+      "sha256": "58c96662d1dfed917c54da974049ac94ee3a45945d40f73d549f44ba47af5164"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\success-s44\\model.pt",
+      "sha256": "7baacd8f4907d6a6c5eb0079cb4746fc932967628063f23292167e0a37506f3a"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\weakness-s42\\model.pt",
+      "sha256": "fb6ba43f732ecad2b867cc8dbfd682d45068e15d1f68ca325c99cfe5c8c307b0"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\weakness-s43\\model.pt",
+      "sha256": "7e2de1491968fc937cf7ed5f43216ffc43a32eb48b469a0fe9ba6a9fada4c615"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\C\\HSCT\\weakness-s44\\model.pt",
+      "sha256": "9b4ff106b0e26f63d970efeec9dc44efc6a3914424ea33920c98401688f2564a"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_enhanced_s42.pt",
+      "sha256": "f6ae39c9d0011897e9be0aac1d2cf06e8210b2632adb7dfcdbcf920b27cb7f1f"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_enhanced_s43.pt",
+      "sha256": "750b71268b0bbb6e9d91adbac591b6481447dd2a4643e0c6d90654a56ebb4617"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_enhanced_s44.pt",
+      "sha256": "004686c269e4f9ee8474edb28b041a35897b5f25b2c0337deaf7cbbb0c228362"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_residual_s42.pt",
+      "sha256": "429c8ec2c30a11e9807fcea41cb0918a88659653270a8ce6f15aa686828f77cb"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_residual_s43.pt",
+      "sha256": "2e2054ac91292cc2121a60f676a4528e05a45e7af70157c443c985a6c7cc1080"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_residual_s44.pt",
+      "sha256": "0742717a710971de23ae74df55cf6598ad0c9c30ca53545dc210e882eef832f1"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_time_s42.pt",
+      "sha256": "3afc52f9cdcc16ea8ae283272876c7df7ef7a38156aa14aa6c4e93dd2a4e4d08"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_time_s43.pt",
+      "sha256": "ca73b100b023dfcd0ce4e3cf0185e76d440f8a5b782659393fdd7fd74b96bc55"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\E\\HSCT\\n500-l20\\gru_time_s44.pt",
+      "sha256": "f6f86fddb9660c5e7d1e18e192befd47e1e494bad6e923364116ee7d4721c330"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\mt_derived-s42\\model.pt",
+      "sha256": "44a0c1b451d7f901f9b6dd6883b747a0e453bba35a8b22fd500fd549748ffc22"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\mt_derived-s43\\model.pt",
+      "sha256": "0efc9d8e06c6ab978f2420b420ecd0a34bc5525045a875d48a1f0a39782db172"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\mt_derived-s44\\model.pt",
+      "sha256": "001a3b2c645deec8453b77dfbdecf40d52633bba68bd0d2043f0dc1ae927a08f"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\mt_direct-s42\\model.pt",
+      "sha256": "a4c52bf5f1cc155a41ad068f7829b7b8db1052953866bfc953e9784c2c6e9f0e"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\mt_direct-s43\\model.pt",
+      "sha256": "d365958ff29f8eb45d970c94b4d0f3dffe84b9a41512f4b7df2f14e36fd6866c"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\mt_direct-s44\\model.pt",
+      "sha256": "e3697b7fd9a4c746eb9f90acd1d79bc4d097a969bae897811d22c2465dffcecb"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\performance-s42\\model.pt",
+      "sha256": "2e4d37de2416acc476fc698c796c0ad16c3efa9e7b185c0d382d1e46e262ff54"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\performance-s43\\model.pt",
+      "sha256": "51a5e5a887acebb163921b396dd8d4423f90fb3632e7b32c62fade78cf149a16"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\performance-s44\\model.pt",
+      "sha256": "85a1991dca436d0875d1449476adf3e5bf68db8de94e19bc74e5c169b6fa8262"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\skills-s42\\model.pt",
+      "sha256": "e2e549feb93a2e1a8d09bd521080d2ce1539b4b21f88e7c75fb81f54e755a965"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\skills-s43\\model.pt",
+      "sha256": "581ab10819e8e41a9675296e91734e822afb8368435319f3e11c1ff8ecbc3c86"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\skills-s44\\model.pt",
+      "sha256": "1b323aaf04abb6b7f748889c7f8bcf8b04b09c3c6cbbbc6dd5ab1fabe03f122a"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\success-s42\\model.pt",
+      "sha256": "77e9ddac097f1f759bd3e4271255c7e0ffc5dbb54f475f264827ab22a5579ed7"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\success-s43\\model.pt",
+      "sha256": "3d886475e63c0b33b50ed7c9612cc9f243bfe9c5f643ca1ced91150fa173ce5b"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\success-s44\\model.pt",
+      "sha256": "1538a8c1732b9519b0c62e6533d809b0932aadd34edd034e79157b22028a89ca"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\weakness-s42\\model.pt",
+      "sha256": "e361f2088bba876830c96d7b1a31a3f9a993733d18de6aa292055c1709dddd07"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\weakness-s43\\model.pt",
+      "sha256": "77b64b2fd833c64fcf5ba254cfa523e586cc8695fb254ecd14acfa157889dfad"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\E\\HSCT\\weakness-s44\\model.pt",
+      "sha256": "b5bd3d5ffad37aad86ce99d36a7e6e67dd1f55da99cc3134b04a423afc675f58"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_enhanced_s42.pt",
+      "sha256": "0d97c4df7a063948261924fe38253a330d61ac3fcdfa68ad90bc4b65c8adc2d0"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_enhanced_s43.pt",
+      "sha256": "8f9bbaa7e895e577017f2d0a2ec2ab4ac8abf0495bf275df3f0795165719b5d9"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_enhanced_s44.pt",
+      "sha256": "129b14e47897cb28518e0c10d184b5ba7285582398fa32eea24f95930e3ab711"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_residual_s42.pt",
+      "sha256": "504d669ce9c6eee97429e68e61f67b792e71daa490cb73cde7ccd92b259c686b"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_residual_s43.pt",
+      "sha256": "1f134ee7eb6e1022fad6b0f0da037e33406af5f1677bd6df9d64644a09651da2"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_residual_s44.pt",
+      "sha256": "ebbf8162f1cd91baedc6d0a97de65a9aecf19d323e4c7e5fffb4e9ae4cb3795c"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_time_s42.pt",
+      "sha256": "542507d2d4087f5cf89760afd904135fd35da604f2b459a2ea6cdf379a923fc5"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_time_s43.pt",
+      "sha256": "00f0a529cec17e9ecafbc332f47733fe9925277a6a567b5fdcc5194c16003c58"
+    },
+    {
+      "path": "artifacts\\synthetic\\v1\\runs\\core\\F\\HSCT\\n500-l20\\gru_time_s44.pt",
+      "sha256": "dba1b04d981d15a2997deab5477e451fe54fb607e436a8f10284c85106825a7e"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\mt_derived-s42\\model.pt",
+      "sha256": "584b7dafacb7a70defdf42f1fa212b7a27111ffe060d333881545d43ba2300b4"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\mt_derived-s43\\model.pt",
+      "sha256": "fa8b2b6b743d37e2035f8439c0533a5d43809a06e372ed20375d0ba23544d5c9"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\mt_derived-s44\\model.pt",
+      "sha256": "8b9e4c9576bf5e5498696ccf1f106a6b130104be7084ec7e82b5f832c59eeb12"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\mt_direct-s42\\model.pt",
+      "sha256": "0488c16442ea0a94541333f4dd4d730c91bcc41cd3953389ed934b1764b2669b"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\mt_direct-s43\\model.pt",
+      "sha256": "978c20c3a01bb9497d6ebbb69707c24a5cea42cdd59f2894441878332a640a0a"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\mt_direct-s44\\model.pt",
+      "sha256": "1e96a033e8a6f672531dff203628c48b201913269ced71b1e0d64e2fda29b657"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\performance-s42\\model.pt",
+      "sha256": "a1a9f2505bc5baaa6925363ae2363667bf29b93fecbf81fd071f3c9adb830e74"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\performance-s43\\model.pt",
+      "sha256": "4ba0d2a4672e161cf37f2b1c207456133cd4e16440688103df7900b6f24d81f6"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\performance-s44\\model.pt",
+      "sha256": "401e95e2c6c2911a512dc6886f33a8c602cff38b467dfbe2a0161a8af7ffa25f"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\skills-s42\\model.pt",
+      "sha256": "5cc1204dad60aac13f17771c2d6eb67a2677789733ca5bfbf67087eb0762c4bf"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\skills-s43\\model.pt",
+      "sha256": "dbea98bcfe899583ce908c3dc33de08a22bed1f5bea9f5be6ea874a7c65f2f67"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\skills-s44\\model.pt",
+      "sha256": "3c7857a71835495b521cd48f0a39abcaadad8523bb3e88b3e19af32c2608b4f1"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\success-s42\\model.pt",
+      "sha256": "1c0274360aa046813d7dcb72282082b8c3a65c28e212e79909e8fa14812eaf32"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\success-s43\\model.pt",
+      "sha256": "ce98345e448043536a922d9965cf85c130011aaf87f91d99b3a1ef0b33ea129e"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\success-s44\\model.pt",
+      "sha256": "968555c2d32d5ddbf8878d4db1af8aa0553594d3434dafe7cb9c3b69fb94b65e"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\weakness-s42\\model.pt",
+      "sha256": "fa284229b13b12862283b36dfed5b8da115ac7484e3a628b4bd41879e685190a"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\weakness-s43\\model.pt",
+      "sha256": "db8c87a26db55da310830c5a98a4b52fca660e456efeb8ad4af4df6f1733222d"
+    },
+    {
+      "path": "artifacts\\multitask\\v1\\pilot\\F\\HSCT\\weakness-s44\\model.pt",
+      "sha256": "19f42e05150d557569cbf20070da636e7c67e8615953639fbcdb780c8e760a88"
+    }
+  ],
+  "module_sha256": "1d71cba1b08a07b41ff32d52255b6d891c737bd3e74e06406ea56c574c18358b"
+}

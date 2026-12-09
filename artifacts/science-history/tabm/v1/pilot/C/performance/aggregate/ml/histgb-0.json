@@ -1,0 +1,33 @@
+{
+  "regime": "C",
+  "task": "performance",
+  "representation": "aggregate",
+  "kind": "histgb",
+  "config": 0,
+  "metrics": {
+    "performance": {
+      "mae": 0.06382356564393633,
+      "rmse": 0.08158077494512529,
+      "bias": 0.01446631456610028,
+      "signed_error_quantiles": [
+        -0.1751981037367627,
+        -0.08624720810292683,
+        0.01143412813232203,
+        0.13149428363278964,
+        0.19920659228592763
+      ],
+      "absolute_error_quantiles": [
+        0.0005596086807726497,
+        0.04728296227084233,
+        0.14291437709250285,
+        0.18701808175915427,
+        0.19920659228592763
+      ]
+    }
+  },
+  "thresholds": {},
+  "seconds": 1.0645087000448257,
+  "path": "artifacts\\tabm\\v1\\pilot\\C\\performance\\aggregate\\ml\\histgb-0.json",
+  "checkpoint_sha256": "cc3cec121e8a8abe6d5d16800395d894434caab08b8b552235d7dde8d3cf926d",
+  "checkpoint_bytes": 123822
+}

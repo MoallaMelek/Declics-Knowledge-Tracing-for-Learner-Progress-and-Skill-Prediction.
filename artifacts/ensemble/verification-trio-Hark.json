@@ -1,0 +1,123 @@
+{
+  "piece": "Hark the Herald (URMP 13), trio",
+  "score": "Sco_13_Hark_vn_vn_va.mid",
+  "tempo_common": 115.9,
+  "start_common": 3.11,
+  "tempo_fit_points": 149,
+  "tempo_fit_residual_ms": 147.7,
+  "tracks": [
+    {
+      "name": "Violon 1",
+      "instrument": "violon",
+      "part": "P1",
+      "recording": "piste_1_violon.wav",
+      "notes_analysed": 50,
+      "within_80": 0.36,
+      "alignment_suspect": false,
+      "network_vs_human_mae_ms": 20.8,
+      "network_vs_human_within80_percent": 96.0
+    },
+    {
+      "name": "Violon 2",
+      "instrument": "violon",
+      "part": "P2",
+      "recording": "piste_2_violon.wav",
+      "notes_analysed": 49,
+      "within_80": 0.408,
+      "alignment_suspect": false,
+      "network_vs_human_mae_ms": 53.4,
+      "network_vs_human_within80_percent": 87.8
+    },
+    {
+      "name": "Alto",
+      "instrument": "alto",
+      "part": "P3",
+      "recording": "piste_3_alto.wav",
+      "notes_analysed": 47,
+      "within_80": 0.34,
+      "alignment_suspect": false,
+      "network_vs_human_mae_ms": 28.3,
+      "network_vs_human_within80_percent": 93.6
+    }
+  ],
+  "collective_network": {
+    "common_attacks": 49,
+    "spread_median_ms": 46.6,
+    "spread_p90_ms": 139.9,
+    "within_tolerance": 0.7346938775510204,
+    "group_offset_ms": 9.9,
+    "unstable_passages": [
+      {
+        "measure": "1",
+        "attacks": 4,
+        "spread_median_ms": 307.9
+      },
+      {
+        "measure": "8",
+        "attacks": 3,
+        "spread_median_ms": 147.3
+      },
+      {
+        "measure": "7",
+        "attacks": 4,
+        "spread_median_ms": 87.9
+      }
+    ]
+  },
+  "collective_human_annotations": {
+    "common_attacks": 49,
+    "spread_median_ms": 46.0,
+    "spread_p90_ms": 89.8,
+    "within_tolerance": 0.8367346938775511,
+    "group_offset_ms": 22.0,
+    "unstable_passages": [
+      {
+        "measure": "7",
+        "attacks": 4,
+        "spread_median_ms": 81.0
+      }
+    ]
+  },
+  "relative_network": {
+    "m1": {
+      "attacks": 48,
+      "median_ms": 0.0,
+      "same_side": 0.812,
+      "significant": false
+    },
+    "m2": {
+      "attacks": 49,
+      "median_ms": 0.0,
+      "same_side": 0.673,
+      "significant": false
+    },
+    "m3": {
+      "attacks": 45,
+      "median_ms": 6.2,
+      "same_side": 0.533,
+      "significant": false
+    }
+  },
+  "relative_human": {
+    "m1": {
+      "attacks": 48,
+      "median_ms": 0.0,
+      "same_side": 0.708,
+      "significant": false
+    },
+    "m2": {
+      "attacks": 49,
+      "median_ms": 0.0,
+      "same_side": 0.816,
+      "significant": false
+    },
+    "m3": {
+      "attacks": 45,
+      "median_ms": 8.0,
+      "same_side": 0.533,
+      "significant": false
+    }
+  },
+  "conclusion_network": "Le groupe semble jouer ensemble : sur les attaques communes, l’étendue médiane (47 ms) reste dans la marge d’erreur du réseau.",
+  "conclusion_human": "Le groupe semble jouer ensemble : sur les attaques communes, l’étendue médiane (46 ms) reste dans la marge d’erreur du réseau."
+}

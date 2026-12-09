@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "name": "checkpoint-1796602478809954400.pt",
+      "sha256": "1a615e5d9c0afb4ac4dd2847690fae7cfad2490a5d9dc299c557b74c54593644"
+    },
+    {
+      "name": "checkpoint-1796602478682935800.pt",
+      "sha256": "94157de1303bdedcdde51fe8a316d043eb4be5e44a48dde185fc1350acc92389"
+    }
+  ]
+}
